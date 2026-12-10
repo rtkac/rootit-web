@@ -6,7 +6,7 @@ import { cn } from '#/lib/utils'
 import { m } from '#/paraglide/messages'
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full bg-amber px-3 py-2 text-ink transition-[transform,opacity] hover:opacity-90 active:scale-[0.98]'
+  'inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-br from-amber to-coral px-3 py-2 text-ink shadow-lg shadow-coral/30 transition-[transform,opacity] hover:opacity-90 active:scale-[0.98]'
 
 /** The one primary action of the page. */
 export function StoreButton({ compact, className }: { compact?: boolean; className?: string }) {

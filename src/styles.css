@@ -1,4 +1,6 @@
 @import '@fontsource-variable/manrope';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
@@ -8,18 +10,24 @@
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   --default-transition-duration: 300ms;
 
-  /* Rootit palette (app design system) on the allowed dark surfaces */
-  --color-background: #000000;
-  --color-surface: #181818;
-  --color-raised: #272727;
-  --color-line: #313131;
-  --color-foreground: #f2f7f3;
-  --color-muted: #a9b0ab;
-  --color-leaf: #35d07f;
-  --color-lime: #b8ff6a;
-  --color-mint: #8dffb8;
+  /* Light palette from the app's light Today screen */
+  --color-background: #fbf8f1;
+  --color-surface: #ffffff;
+  --color-raised: #f2ede2;
+  --color-line: #e7e1d3;
+  --color-foreground: #102419;
+  --color-muted: #4e6055;
+  --color-leaf: #22a862;
+  --color-forest: #0f6b3f;
+  --color-lime: #8fd63a;
+  --color-mint: #d8f3e3;
   --color-amber: #ffc15e;
   --color-coral: #ff8a5b;
+  --color-ember: #a44a0c;
+  --color-peach: #ffe4d3;
+  --color-butter: #fff0c2;
+  --color-lilac: #e9e3fd;
+  --color-sky: #d8eefc;
   --color-ink: #1a1008;
 }
 
@@ -30,9 +38,11 @@
 @utility heading-4 { font-size: var(--text-3xl); line-height: 2.25rem; font-weight: 600; letter-spacing: -0.025em; }
 @utility heading-5 { font-size: var(--text-2xl); line-height: 2rem; font-weight: 600; }
 @utility heading-6 { font-size: var(--text-xl); line-height: 1.75rem; font-weight: 600; }
+@utility heading-8 { font-size: var(--text-8xl); line-height: 1; font-weight: 600; letter-spacing: -0.025em; }
 @utility heading-7 { font-size: var(--text-7xl); line-height: 1; font-weight: 600; letter-spacing: -0.025em; }
 @utility body-7 { font-size: var(--text-4xl); line-height: 2.5rem; font-weight: 400; letter-spacing: -0.025em; }
 @utility body-8 { font-size: var(--text-5xl); line-height: 1; font-weight: 400; letter-spacing: -0.025em; }
+@utility title-1 { font-size: var(--text-xl); line-height: 1.75rem; font-weight: 500; }
 @utility title-2 { font-size: var(--text-lg); line-height: 1.75rem; font-weight: 500; }
 @utility title-3 { font-size: var(--text-base); line-height: 1.5rem; font-weight: 500; }
 @utility body-3 { font-size: var(--text-base); line-height: 1.5rem; font-weight: 400; }
@@ -40,23 +50,23 @@
 @utility body-6 { font-size: var(--text-sm); line-height: 1.25rem; font-weight: 400; }
 @utility button-md { font-size: var(--text-base); line-height: 1.5rem; font-weight: 600; }
 @utility button-sm { font-size: var(--text-sm); line-height: 1.25rem; font-weight: 600; }
+@utility caption-2 { font-size: var(--text-sm); line-height: 1.25rem; font-weight: 400; }
 @utility caption-3 { font-size: var(--text-xs); line-height: 1rem; font-weight: 600; }
+@utility caption-4 { font-size: var(--text-xs); line-height: 1rem; font-weight: 500; }
 @utility caption-5 { font-size: var(--text-xs); line-height: 1rem; font-weight: 400; }
 
 @layer base {
-  html { scroll-behavior: smooth; color-scheme: dark; }
+  html { scroll-behavior: smooth; color-scheme: light; }
   body { background: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   h1, h2, h3 { text-wrap: balance; }
   p, li, dd { text-wrap: pretty; }
   button, a { -webkit-tap-highlight-color: transparent; }
   button:not(:disabled) { cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--color-mint); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--color-forest); outline-offset: 2px; }
   section[id] { scroll-margin-top: 6rem; }
 }
 
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-@keyframes shimmer { 0%, 100% { opacity: 1; } 50% { opacity: 0.78; } }
-@keyframes breathe { 0%, 100% { transform: scale(0.72); } 50% { transform: scale(1); } }
 
 /* Rolling hero word, same timing as the app welcome screen: 5 words, 2.8s each */
 @keyframes roll {
@@ -66,14 +76,34 @@
 }
 .roll { animation: roll 14s infinite backwards; }
 
+/* Demo plant, with the timings of the design canvas */
+@keyframes plant-sway { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+@keyframes plant-glow { 0%, 100% { opacity: 0.72; transform: scale(1); } 50% { opacity: 1; transform: scale(1.07); } }
+@keyframes plant-shim { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.5); } }
+@keyframes plant-trail { 0% { transform: translateY(10px); opacity: 0; } 30% { opacity: 0.8; } 100% { transform: translateY(-36px); opacity: 0; } }
+.plant-sway { animation: plant-sway 6s ease-in-out infinite; transform-origin: 50% 100%; }
+.plant-glow { animation: plant-glow 5s ease-in-out infinite; }
+.plant-shim { animation: plant-shim 3.2s ease-in-out infinite; }
+.plant-trail { animation: plant-trail 5.5s ease-in infinite backwards; }
+
+/* The phone demo uses the app's own fonts and sizes from the design canvas, not the website's */
+.app { color-scheme: dark; color: #f2f7f3; font-family: 'Inter Variable', -apple-system, sans-serif; line-height: normal; --color-forest: #8dffb8; }
+.app-bg { background-color: #050a07; background-image: linear-gradient(180deg, transparent 78%, rgba(150, 50, 25, 0.3) 100%), radial-gradient(130% 58% at 50% 0%, #14603c 0%, #0a2f20 38%, transparent 72%); }
+.app h1, .app h2 { text-wrap: balance; }
+.ios-bar { font-family: -apple-system, 'SF Pro Text', 'Inter Variable', sans-serif; }
+
+
+/* Hero stickers drift a little */
+@keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+.float { animation: float 6s var(--ease-out-soft) infinite; }
+
+.phone-scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+
 .screen-in { animation: rise 500ms var(--ease-out-soft) both; }
-.shimmer { animation: shimmer 3.2s var(--ease-out-soft) infinite; }
-.breathe { animation: breathe 4s var(--ease-out-soft) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .shimmer, .breathe { animation: none; }
-  .roll { animation: none; opacity: 0; }
+  .breathe, .float, .plant-sway, .plant-glow, .plant-shim, .plant-trail, .plant-bob, .ring-glow, .sheet-up,   .roll { animation: none; opacity: 0; }
   .roll:first-child { opacity: 1; }
   @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
 }

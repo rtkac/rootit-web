@@ -1,21 +1,20 @@
+import { cn } from '#/lib/utils'
 import { m } from '#/paraglide/messages'
 
-// The app's welcome headline: a fixed lead and a rolling reward word.
+// The app's welcome headline: a fixed lead and a rolling reward word, here as a sticker.
+const STICKERS = ['bg-amber -rotate-2', 'bg-mint rotate-1', 'bg-lilac -rotate-1', 'bg-sky rotate-2', 'bg-peach -rotate-2']
+
 export function RollingHeadline() {
   const words = [m.hero_word1(), m.hero_word2(), m.hero_word3(), m.hero_word4(), m.hero_word5()]
   return (
-    <h1 className="w-full">
+    <h1 className="w-full text-center">
       <span className="sr-only">{m.hero_a11y()}</span>
-      <span aria-hidden className="flex flex-col gap-2">
-        <span className="body-7 sm:body-8">{m.hero_lead()}</span>
-        <span className="grid justify-items-center pb-4 lg:justify-items-start">
+      <span aria-hidden className="flex flex-col gap-3">
+        <span className="heading-2 md:heading-8">{m.hero_lead()}</span>
+        <span className="grid justify-items-center">
           {words.map((word, i) => (
-            <span
-              key={word}
-              className="roll heading-2 text-mint underline decoration-mint/65 decoration-dotted decoration-4 underline-offset-8 [grid-area:1/1] sm:heading-7"
-              style={{ animationDelay: `${i * 2.8}s` }}
-            >
-              {word}
+            <span key={word} className="roll [grid-area:1/1]" style={{ animationDelay: `${i * 2.8}s` }}>
+              <span className={cn('heading-2 inline-block rounded-3xl px-4 pt-1 pb-3 text-ink md:heading-8 md:px-8', STICKERS[i])}>{word}</span>
             </span>
           ))}
         </span>

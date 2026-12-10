@@ -1,249 +1,134 @@
-import { ChatCircleIcon, GameControllerIcon, ImagesIcon, LockSimpleIcon, PlayIcon } from '@phosphor-icons/react'
-import { useState } from 'react'
-
+import { cn } from '#/lib/utils'
 import { m } from '#/paraglide/messages'
-import { Plant, type PlantStage } from './plant'
-import { Back, Big, Glass, Minutes, Primary } from './ui'
-import { useCountdown } from './use-countdown'
+import { getLocale } from '#/paraglide/runtime'
+import { TODAY, TOMORROW, icon, type Entry } from './data'
+import { Plant } from './plant'
+import { Button, Meter, Svg, glass, muted } from './ui'
 
-export const ACTIVITIES = {
-  walk: m.d_walk,
-  reading: m.d_reading,
-  breathe: m.d_breathe,
-  focus: m.d_focus,
+// Pictures of the app's screens. Their buttons are drawn, not clickable.
+const scroll = 'phone-scroll absolute inset-0 px-[24px] pt-[58px] pb-[130px]'
+const SPENT = 30
+const LIMIT = 120
+
+function greeting() {
+  const hour = new Date().getHours()
+  return hour >= 5 && hour < 12 ? m.d_morning() : hour >= 12 && hour < 18 ? m.d_afternoon() : m.d_greeting()
 }
-export type ActivityId = keyof typeof ACTIVITIES
 
-const OPTIONS = [5, 10, 15]
-const EARN_CAP = 120
+// 24 hour sample times shown the way the visitor's language writes them (8:00 AM, 8:00).
+const clock = (time: string) => {
+  const [h, min] = time.split(':').map(Number)
+  return new Intl.DateTimeFormat(getLocale(), { hour: 'numeric', minute: '2-digit' }).format(new Date(2026, 0, 1, h, min))
+}
 
-export function Today({ balance, earned, stage, onEarn, onSpend }: { balance: number; earned: number; stage: PlantStage; onEarn: () => void; onSpend: () => void }) {
+function Row({ entry, children }: { entry: Entry; children: React.ReactNode }) {
+  const { id, name, time, minutes, done } = entry
   return (
-    <>
-      <div>
-        <p className="body-6 text-muted">{m.d_greeting()}</p>
-        <p className="heading-6">{m.d_growing()}</p>
-      </div>
-      <div className="flex flex-1 items-center justify-center">
-        <Plant stage={stage} />
-      </div>
-      <div className="text-center">
-        <p className="body-6 text-muted">{m.d_available()}</p>
-        <Big value={balance} unit={m.d_min()} />
-      </div>
-      <div className="flex flex-col gap-2">
-        <Primary onClick={onEarn}>{m.d_earn()}</Primary>
-        <Glass onClick={onSpend}>{m.d_spend()}</Glass>
-      </div>
-      <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
-        <div className="caption-5 flex justify-between text-muted">
-          <span>{m.d_earned_today()}</span>
-          <span>{m.d_of({ value: earned, total: EARN_CAP })}</span>
-        </div>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
-          <div
-            className="h-full origin-left rounded-full bg-linear-to-r from-leaf to-lime transition-transform duration-700"
-            style={{ transform: `scaleX(${Math.min(1, earned / EARN_CAP)})` }}
-          />
-        </div>
-      </div>
-    </>
+    <li className={cn('flex min-h-[68px] items-center gap-[12px] rounded-[22px] border py-[10px] pr-[12px] pl-[14px]', done ? 'border-[#fff]/[.07] bg-[#fff]/[.03]' : glass)}>
+      <span className="relative size-[48px] shrink-0">
+        <img src={icon(id)} alt="" width={48} height={48} className={cn(done && 'opacity-50')} />
+        {done && (
+          <span className="absolute -right-[4px] -bottom-[2px] flex size-[20px] items-center justify-center rounded-full border-2 border-[#0e1813] bg-[#8dffb8] text-[#06140c]">
+            <Svg d="M5 12.5l4.5 4.5L19 7.5" size={11} width={3.2} />
+          </span>
+        )}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className={cn('block text-[16px] font-semibold', done && 'text-[#f2f7f3]/60')}>{name()}</span>
+        <span className={cn('mt-[2px] block text-[13px]', done ? 'text-[#f2f7f3]/45' : muted)}>{done ? m.d_done_row({ minutes }) : `${clock(time)} · ${minutes} ${m.d_min()}`}</span>
+      </span>
+      {children}
+    </li>
   )
 }
 
-export function Pick({ onBack, onPick }: { onBack: () => void; onPick: (id: ActivityId) => void }) {
-  return (
-    <>
-      <Back onClick={onBack} />
-      <div>
-        <p className="heading-4">{m.d_earn_title()}</p>
-        <p className="body-6 mt-1 text-muted">{m.d_earn_sub()}</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        {(Object.keys(ACTIVITIES) as ActivityId[]).map((id) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => onPick(id)}
-            className="flex flex-col items-start gap-6 rounded-2xl border border-white/10 bg-white/5 p-3 text-left transition-[transform,background-color] hover:bg-white/10 active:scale-[0.98]"
-          >
-            <img src={`/img/icons/${id}.svg`} alt="" width={48} height={48} />
-            <span className="button-md">{ACTIVITIES[id]()}</span>
-          </button>
-        ))}
-      </div>
-    </>
-  )
-}
+const AddPlan = () => (
+  <Button className="mt-[10px] flex h-[52px] items-center justify-center gap-[8px] rounded-[22px] border border-dashed border-[#fff]/30 bg-[#fff]/[.04] text-[15px] font-semibold text-[#8dffb8]">
+    <Svg d="M12 5v14M5 12h14" size={16} width={2.2} />
+    {m.d_add_plan()}
+  </Button>
+)
 
-export function Length({ activity, onBack, onStart }: { activity: ActivityId; onBack: () => void; onStart: (minutes: number) => void }) {
-  const [minutes, setMinutes] = useState(5)
+const Section = ({ title, summary }: { title: string; summary: string }) => (
+  <p className="mx-[4px] mt-[26px] mb-[10px] flex items-baseline justify-between gap-2">
+    <span className="text-[12px] font-bold tracking-[2.4px] text-[#f2f7f3]/60 uppercase">{title}</span>
+    <span className={cn('text-[12px]', muted)}>{summary}</span>
+  </p>
+)
+
+export function Today() {
+  const done = TODAY.filter((e) => e.done).length
   return (
-    <>
-      <Back onClick={onBack} />
-      <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-        <img src={`/img/icons/${activity}.svg`} alt="" width={96} height={96} />
+    <div className={scroll}>
+      <div className="flex items-center justify-between gap-2">
         <div>
-          <p className="heading-5">{ACTIVITIES[activity]()}</p>
-          <p className="body-6 text-muted">{m.d_how_long()}</p>
+          <p className={cn('text-[14px]', muted)}>{greeting()}, Alex</p>
+          <p className="text-[22px] font-medium tracking-[-0.3px]">{m.d_growing()}</p>
         </div>
-        <Big value={minutes} unit={m.d_min()} />
-        <p className="body-6 text-muted">{m.d_you_earn({ n: minutes })}</p>
+        <Button className="flex size-[44px] shrink-0 items-center justify-center rounded-full border border-[#fff]/[.14] bg-[#fff]/[.07]">
+          <Svg d="M5 8h14l-1 12H6L5 8zM9 8V6.5a3 3 0 0 1 6 0V8" />
+        </Button>
       </div>
-      <Minutes value={minutes} options={OPTIONS} onChange={setMinutes} />
-      <Primary onClick={() => onStart(minutes)}>{m.d_start()}</Primary>
-    </>
-  )
-}
-
-function Ring({ progress, children }: { progress: number; children: React.ReactNode }) {
-  return (
-    <div className="relative size-56">
-      <svg viewBox="0 0 100 100" className="size-full -rotate-90" aria-hidden>
-        <circle cx="50" cy="50" r="46" fill="none" strokeWidth="4" className="stroke-white/10" />
-        <circle cx="50" cy="50" r="46" fill="none" strokeWidth="4" strokeLinecap="round" className="stroke-lime" pathLength="1" strokeDasharray={`${progress} 1`} />
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">{children}</div>
+      <div className="mt-[16px]">
+        <Plant stage={4} />
+      </div>
+      <div className="mt-[16px] text-center">
+        <p className={cn('text-[13px]', muted)}>{m.d_available()}</p>
+        <p className="mt-[6px] text-[56px] leading-[1.05] font-semibold tracking-[-2px] tabular-nums">
+          47<span className={cn('text-[22px] font-normal tracking-normal', muted)}> {m.d_min()}</span>
+        </p>
+      </div>
+      <Button className="mt-[22px] flex h-[56px] items-center justify-center rounded-full bg-linear-135 from-[#ffc15e] to-[#ff8a5b] text-[17px] font-semibold text-[#1b1006] shadow-[0_10px_32px_rgba(255,150,80,0.32)]">
+        {m.d_earn()}
+      </Button>
+      <Button className="mt-[10px] flex h-[44px] items-center justify-center rounded-[22px] border border-[#fff]/20 bg-[#fff]/[.08] text-[15px] font-medium">{m.d_spend()}</Button>
+      <div className="mt-[18px]">
+        <Meter label={m.d_spent_today()} share={SPENT / LIMIT}>
+          {m.d_spent_of_limit({ value: SPENT })}
+        </Meter>
+      </div>
+      <Section title={m.d_today()} summary={m.d_summary({ done, planned: TODAY.length - done })} />
+      <ul className="flex flex-col gap-[10px]">
+        {TODAY.map((e) => (
+          <Row key={e.id} entry={e}>
+            {e.done ? (
+              <span className="rounded-[14px] border border-[#ffc15e]/30 bg-[#ffc15e]/10 px-[10px] py-[5px] text-[13px] font-bold text-[#ffc15e]/80">
+                +{e.minutes} {m.d_min()}
+              </span>
+            ) : (
+              <span className="flex h-[36px] items-center rounded-[18px] border border-[#8dffb8] bg-[#8dffb8]/[.16] px-[16px] text-[13px] font-semibold">{m.d_start()}</span>
+            )}
+          </Row>
+        ))}
+      </ul>
+      <AddPlan />
     </div>
   )
 }
 
-export function Timer({ activity, minutes, onEnd }: { activity: ActivityId; minutes: number; onEnd: (earned: number) => void }) {
-  // One real second stands for one minute.
-  const left = useCountdown(minutes, () => onEnd(minutes))
-  const done = minutes - left
-  const hint = {
-    walk: m.d_steps({ n: Math.round(done * 104) }),
-    reading: m.d_pages({ n: 12 + Math.floor(done / 2) }),
-    breathe: m.d_breathe_hint(),
-    focus: m.d_focus_hint(),
-  }[activity]
+export function Plan() {
+  const total = TOMORROW.reduce((sum, e) => sum + e.minutes, 0)
+  const date = new Intl.DateTimeFormat(getLocale(), { weekday: 'short', month: 'short', day: 'numeric' }).format(Date.now() + 86_400_000)
   return (
-    <>
-      <p className="heading-5 text-center">{ACTIVITIES[activity]()}</p>
-      <div className="flex flex-1 flex-col items-center justify-center gap-6">
-        <Ring progress={done / minutes}>
-          {activity === 'breathe' && <span aria-hidden className="breathe absolute size-40 rounded-full bg-leaf/20" />}
-          <img src={`/img/icons/${activity}.svg`} alt="" width={64} height={64} className="relative" />
-          <span className="relative">
-            <Big value={Math.ceil(left)} unit={m.d_min()} />
-          </span>
-          <span className="caption-5 relative text-muted">{m.d_left()}</span>
-        </Ring>
-        <p className="title-3 text-center text-mint tabular-nums">{hint}</p>
+    <div className={scroll}>
+      <h2 className="mx-[4px] text-[36px] leading-[1.08] font-light tracking-[-1.1px]">{m.d_plan_title()}</h2>
+      <p className="mx-[4px] mt-[8px] text-[15px] text-[#f2f7f3]/70">{m.d_plan_sub()}</p>
+      <div className="mt-[18px]">
+        <Meter label={m.d_planned()} share={total / LIMIT}>
+          {m.d_hours_minutes({ h: Math.floor(total / 60), min: total % 60 })} <span className={cn('font-normal', muted)}>{m.d_of_limit()}</span>
+        </Meter>
       </div>
-      <Glass onClick={() => onEnd(Math.floor(done))}>{m.d_finish()}</Glass>
-    </>
-  )
-}
-
-export function Done({ added, grew, stage, onClose }: { added: number; grew: boolean; stage: PlantStage; onClose: () => void }) {
-  return (
-    <>
-      <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-        <Plant stage={stage} />
-        <p className="heading-4">{m.d_done1()}</p>
-        <p className="title-3 text-mint">{m.d_added({ n: added })}</p>
-        {grew && <p className="body-6 text-muted">{m.d_grew()}</p>}
-      </div>
-      <Primary onClick={onClose}>{m.d_done()}</Primary>
-    </>
-  )
-}
-
-export function Spend({ balance, onBack, onEarn, onUnlock }: { balance: number; onBack: () => void; onEarn: () => void; onUnlock: (minutes: number) => void }) {
-  const [choice, setChoice] = useState(5)
-  const minutes = Math.min(choice, balance)
-  return (
-    <>
-      <Back onClick={onBack} />
-      <p className="heading-4">{m.d_spend_title()}</p>
-      <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-        <Big value={minutes} unit={m.d_min()} />
-        <p className="body-6 text-muted">{balance > 0 ? `${m.d_available()}: ${balance} ${m.d_min()}` : m.d_empty()}</p>
-      </div>
-      {balance > 0 ? (
-        <>
-          <Minutes value={choice} options={OPTIONS} onChange={setChoice} />
-          <Primary onClick={() => onUnlock(minutes)}>{m.d_unlock({ n: minutes })}</Primary>
-        </>
-      ) : (
-        <Primary onClick={onEarn}>{m.d_earn()}</Primary>
-      )}
-    </>
-  )
-}
-
-export const APPS = [
-  { id: 'feed', name: m.d_app_feed, Icon: ImagesIcon, color: 'bg-[#a98bff]' },
-  { id: 'videos', name: m.d_app_videos, Icon: PlayIcon, color: 'bg-coral' },
-  { id: 'chat', name: m.d_app_chat, Icon: ChatCircleIcon, color: 'bg-[#6ab7ff]' },
-  { id: 'games', name: m.d_app_games, Icon: GameControllerIcon, color: 'bg-amber' },
-]
-export type AppId = string
-
-export function Unlocked({ minutes, onEnd }: { minutes: number; onEnd: (unused: number, app: AppId) => void }) {
-  const [app, setApp] = useState<AppId | null>(null)
-  const left = useCountdown(minutes, () => onEnd(0, app ?? 'videos'))
-  const open = APPS.find((a) => a.id === app)
-  return (
-    <>
-      <p className="caption-3 self-center rounded-full border border-mint/40 bg-mint/10 px-3 py-2 text-mint tabular-nums">
-        {Math.ceil(left)} {m.d_min()} {m.d_left()}
-      </p>
-      {open ? (
-        <>
-          <div className="flex items-center gap-3">
-            <Back onClick={() => setApp(null)} />
-            <p className="heading-6">{open.name()}</p>
-          </div>
-          <div tabIndex={0} aria-label={open.name()} className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto rounded-2xl">
-            {Array.from({ length: 8 }, (_, i) => (
-              <div key={i} aria-hidden className="shrink-0 rounded-2xl bg-white/5 p-3">
-                <div className={`flex h-32 items-center justify-center rounded-lg opacity-60 ${APPS[i % 4]!.color}`}>
-                  <open.Icon weight="fill" className="size-8 text-ink" />
-                </div>
-                <div className="mt-3 h-2 w-3/4 rounded-full bg-white/20" />
-                <div className="mt-2 h-2 w-1/2 rounded-full bg-white/10" />
-              </div>
-            ))}
-          </div>
-        </>
-      ) : (
-        <div className="flex flex-1 flex-col justify-center gap-6 text-center">
-          <div>
-            <p className="heading-5">{m.d_all_open()}</p>
-            <p className="body-6 mt-1 text-muted">{m.d_tap_app()}</p>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            {APPS.map(({ id, name, Icon, color }) => (
-              <button key={id} type="button" onClick={() => setApp(id)} className="flex flex-col items-center gap-2 rounded-2xl py-2 transition-transform hover:scale-105 active:scale-[0.98]">
-                <span className={`flex size-16 items-center justify-center rounded-2xl ${color}`}>
-                  <Icon aria-hidden weight="fill" className="size-8 text-ink" />
-                </span>
-                <span className="body-5">{name()}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-      <Glass onClick={() => onEnd(Math.floor(left), app ?? 'videos')}>{m.d_lock_now()}</Glass>
-    </>
-  )
-}
-
-export function Shield({ app, onOpen }: { app: AppId; onOpen: () => void }) {
-  const name = (APPS.find((a) => a.id === app) ?? APPS[1]!).name()
-  return (
-    <>
-      <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-        <span className="flex size-20 items-center justify-center rounded-full bg-mint/10 text-mint">
-          <LockSimpleIcon aria-hidden weight="fill" className="size-8" />
-        </span>
-        <p className="heading-5">{m.d_resting({ app: name })}</p>
-        <p className="body-6 text-muted">{m.d_resting_body()}</p>
-      </div>
-      <Primary onClick={onOpen}>{m.d_open_rootit()}</Primary>
-    </>
+      <Section title={m.d_tomorrow()} summary={`${date} · ${m.d_activities({ n: TOMORROW.length })}`} />
+      <ul className="flex flex-col gap-[10px]">
+        {TOMORROW.map((e) => (
+          <Row key={e.id} entry={e}>
+            <span aria-hidden className="flex size-[40px] shrink-0 items-center justify-center rounded-full border border-[#fff]/[.14] bg-[#fff]/[.07]">
+              <Svg d="M4 20h4L18.5 9.5a2.12 2.12 0 0 0-3-3L5 17v3zM13.5 6.5l3 3" size={17} width={1.9} />
+            </span>
+          </Row>
+        ))}
+      </ul>
+      <AddPlan />
+    </div>
   )
 }

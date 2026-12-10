@@ -1,4 +1,4 @@
-// Same tile map and colours as the app's PixelPlant.
+// Port of the design canvas plant (Plant.dc.html, emerald leaves and clay pot): tiles, colours and motion.
 const POT = ['...SSSSSSSSS...', '..RRRRRRRRRRR..', '...QPPPPPPPQ...', '...QPPPPPPPQ...', '....QPPPPPQ....']
 
 const STAGES = {
@@ -19,35 +19,55 @@ const COLORS: Record<string, string> = {
   P: '#c4683f', Q: '#8f4526', R: '#e5895f', S: '#2b1d14',
 }
 
+// The characters that drift up behind the plant: column, row, character.
+const TRAIL = [
+  [2, 20, '{'], [22, 18, '}'], [3, 12, '('], [21, 10, ')'], [5, 6, '['], [19, 5, ']'], [1, 16, '-'], [23, 14, '='],
+  [6, 22, ':'], [18, 21, '.'], [4, 3, '.'], [20, 2, ':'], [12, 1, '-'], [9, 24, '='], [16, 24, '-'],
+] as const
+
 export type PlantStage = keyof typeof STAGES
 
-export function Plant({ stage, cell = 8 }: { stage: PlantStage; cell?: number }) {
+export function Plant({ stage, cell = 8, colors }: { stage: PlantStage; cell?: number; colors?: Record<string, string> }) {
+  const palette = { ...COLORS, ...colors }
   const rows = [...STAGES[stage], ...POT]
-  // Every stage gets the height of the tallest one, so the screen below never jumps.
-  const height = STAGES[5].length + POT.length
-  const top = height - rows.length
+  const top = 22 - rows.length
   return (
-    <div aria-hidden className="relative mx-auto shrink-0" style={{ width: 15 * cell, height: height * cell }}>
-      {rows.flatMap((row, y) =>
-        [...row].map((ch, x) =>
-          ch === '.' ? null : (
-            <span
-              key={`${x}-${y}`}
-              className={'dfg'.includes(ch) ? 'shimmer absolute' : 'absolute'}
-              style={{
-                left: x * cell,
-                top: (y + top) * cell,
-                width: cell - 1,
-                height: cell - 1,
-                borderRadius: 1,
-                background: COLORS[ch],
-                boxShadow: 'dfg'.includes(ch) ? `0 0 ${cell}px ${COLORS[ch]}` : undefined,
-                animationDelay: `${((x * 7 + y * 3) % 16) * 200}ms`,
-              }}
-            />
+    <div aria-hidden className="relative mx-auto shrink-0" style={{ width: 25 * cell, height: 26 * cell }}>
+      <div
+        className="plant-glow absolute inset-x-0 bg-[radial-gradient(closest-side,rgba(53,208,127,0.3),transparent)]"
+        style={{ top: 2 * cell, height: Math.round(26 * cell * 0.85) }}
+      />
+      {TRAIL.map(([x, y, ch], i) => (
+        <span
+          key={i}
+          className="plant-trail absolute font-['JetBrains_Mono_Variable'] leading-none text-[#7debaa]/40"
+          style={{ left: x * cell, top: y * cell, fontSize: Math.max(7, Math.round(cell * 1.05)), animationDelay: `${(i * 0.9) % 5.5}s` }}
+        >
+          {ch}
+        </span>
+      ))}
+      <div className="plant-sway absolute" style={{ left: 5 * cell, top: 3 * cell, width: 15 * cell, height: 22 * cell }}>
+        {rows.flatMap((row, y) =>
+          [...row].map((ch, x) =>
+            ch === '.' ? null : (
+              <span
+                key={`${x}-${y}`}
+                className={'bcdfg'.includes(ch) && (x * 3 + y * 5) % 4 === 0 ? 'plant-shim absolute' : 'absolute'}
+                style={{
+                  left: x * cell,
+                  top: (y + top) * cell,
+                  width: cell - 1,
+                  height: cell - 1,
+                  borderRadius: 1,
+                  background: palette[ch],
+                  boxShadow: 'dfg'.includes(ch) ? `0 0 ${Math.round(cell * 0.9)}px ${palette[ch]}` : undefined,
+                  animationDelay: `${((x * 7 + y * 13) % 10) / 3}s`,
+                }}
+              />
+            ),
           ),
-        ),
-      )}
+        )}
+      </div>
     </div>
   )
 }

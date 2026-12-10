@@ -4,7 +4,7 @@ import { SITE } from '#/lib/site'
 import { m } from '#/paraglide/messages'
 import { LocaleLinks } from './locale-links'
 
-const link = 'body-6 rounded-lg py-2 text-muted transition-colors hover:text-foreground aria-[current=page]:text-mint'
+const link = 'body-6 rounded-lg py-2 text-muted transition-colors hover:text-foreground aria-[current=page]:text-forest'
 
 export function Footer() {
   return (

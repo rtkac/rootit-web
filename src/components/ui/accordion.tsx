@@ -24,7 +24,7 @@ function AccordionTrigger({ className, children, ...props }: React.ComponentProp
         {...props}
       >
         {children}
-        <PlusIcon aria-hidden className="size-4 shrink-0 text-mint transition-transform duration-500" />
+        <PlusIcon aria-hidden className="size-4 shrink-0 text-forest transition-transform duration-500" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )
