@@ -35,7 +35,7 @@ export function Nav() {
       <header className="fixed inset-x-0 top-3 z-50 flex justify-center px-4">
         <nav
           aria-label={m.nav_label()}
-          className="flex w-full items-center gap-2 rounded-2xl border border-line bg-surface/75 p-2 backdrop-blur-xl md:w-auto md:gap-4"
+          className="flex w-full items-center gap-2 rounded-2xl border border-line bg-surface/80 shadow-lg shadow-forest/5 p-2 backdrop-blur-xl md:w-auto md:gap-4"
         >
           <a href={home} className="button-md mr-auto flex items-center gap-2 rounded-lg pr-2">
             <img src="/img/logo.png" alt="" width={32} height={32} className="size-8 rounded-lg bg-white" />

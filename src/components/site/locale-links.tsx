@@ -15,7 +15,7 @@ export function LocaleLinks({ className }: { className?: string }) {
             href={localizeHref(path, { locale })}
             hrefLang={locale}
             aria-current={locale === getLocale() ? 'true' : undefined}
-            className="caption-3 block rounded-lg px-2 py-3 text-muted uppercase transition-colors hover:bg-raised hover:text-foreground aria-current:text-mint"
+            className="caption-3 block rounded-lg px-2 py-3 text-muted uppercase transition-colors hover:bg-raised hover:text-foreground aria-current:text-forest"
           >
             {locale}
           </a>

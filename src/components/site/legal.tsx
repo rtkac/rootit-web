@@ -12,13 +12,13 @@ export function Legal({ title, sections }: { title: string; sections: LegalSecti
     <>
       <Nav />
       <main id="main" className="mx-auto max-w-[680px] px-6 pt-32 pb-16">
-        <Link to="/" className="button-sm text-mint underline underline-offset-4">
+        <Link to="/" className="button-sm text-forest underline underline-offset-4">
           {m.back_home()}
         </Link>
         {getLocale() !== 'en' && <p className="body-6 mt-6 text-muted">{m.legal_english()}</p>}
         <article lang="en" className="mt-6">
           <h1 className="heading-3">{title}</h1>
-          <p className="body-5 mt-4 rounded-2xl border border-amber/50 p-4 text-amber">
+          <p className="body-5 mt-4 rounded-2xl border border-amber p-4 text-ember">
             Draft, last updated December 9, 2026. Have it reviewed and fill in the marked fields before publishing.
           </p>
           {sections.map((s) => (

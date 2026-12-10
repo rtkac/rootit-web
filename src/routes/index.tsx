@@ -1,12 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { CoinsIcon, HandPeaceIcon, HourglassIcon, PlantIcon } from '@phosphor-icons/react'
-
 import { Demo } from '#/components/demo/demo'
 import { Footer } from '#/components/site/footer'
+import { Garden } from '#/components/site/garden'
 import { HeroVisual } from '#/components/site/hero-visual'
 import { Nav } from '#/components/site/nav'
 import { Reveal } from '#/components/site/reveal'
 import { RollingHeadline } from '#/components/site/rolling-headline'
+import { Shop } from '#/components/site/shop'
 import { StoreButton } from '#/components/site/store-button'
 import { Tagline } from '#/components/site/tagline'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '#/components/ui/accordion'
@@ -39,20 +39,21 @@ export const Route = createFileRoute('/')({
 })
 
 const title = 'heading-3 mx-auto max-w-[680px] text-center md:heading-2'
-const card = 'rounded-2xl border border-line bg-surface p-6'
+const card = 'rounded-3xl p-6 transition-transform duration-500 hover:-translate-y-1 hover:rotate-0'
 const section = 'mx-auto max-w-5xl px-6 py-16 md:py-24'
+const TILTS = ['md:-rotate-1', 'md:rotate-1', 'md:-rotate-1']
 
 function Home() {
   const benefits = [
-    { Icon: CoinsIcon, title: m.b1_title(), body: m.b1_body() },
-    { Icon: HourglassIcon, title: m.b2_title(), body: m.b2_body() },
-    { Icon: PlantIcon, title: m.b3_title(), body: m.b3_body() },
-    { Icon: HandPeaceIcon, title: m.b4_title(), body: m.b4_body() },
+    { icon: '/img/icons/coin.svg', color: 'bg-butter', title: m.b1_title(), body: m.b1_body() },
+    { icon: '/img/icons/focus.svg', color: 'bg-peach', title: m.b2_title(), body: m.b2_body() },
+    { icon: '/img/rootit_plant_stage_5.png', color: 'bg-mint', title: m.b3_title(), body: m.b3_body() },
+    { icon: '/img/icons/meditate.svg', color: 'bg-lilac', title: m.b4_title(), body: m.b4_body() },
   ]
   const steps = [
-    [m.s1_title(), m.s1_body()],
-    [m.s2_title(), m.s2_body()],
-    [m.s3_title(), m.s3_body()],
+    { icon: 'lock', color: 'bg-sky', title: m.s1_title(), body: m.s1_body() },
+    { icon: 'walk', color: 'bg-butter', title: m.s2_title(), body: m.s2_body() },
+    { icon: 'unlock', color: 'bg-mint', title: m.s3_title(), body: m.s3_body() },
   ]
   const trial = [
     [m.today(), m.today_body()],
@@ -62,16 +63,16 @@ function Home() {
   return (
     <>
       <Nav />
-      <main id="main">
-        <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 pt-32 pb-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <div className="mx-auto flex max-w-[680px] flex-col items-center gap-6 text-center lg:items-start lg:text-left">
+      <main id="main" className="overflow-x-clip">
+        <section className="relative bg-[radial-gradient(80%_60%_at_50%_0%,var(--color-mint)_0%,transparent_100%)] pt-28">
+          <div className="mx-auto flex max-w-[680px] flex-col items-center gap-4 px-6 text-center md:max-w-4xl">
             <RollingHeadline />
-            <p className="title-2 max-w-[560px]">{m.hero_tagline()}</p>
+            <p className="title-1 mt-2 max-w-[680px]">{m.hero_tagline()}</p>
             <p className="body-3 max-w-[560px] text-muted">{m.hero_sub()}</p>
-            <div className="flex flex-col items-center gap-3 lg:items-start">
+            <div className="mt-2 flex flex-col items-center gap-2">
               <StoreButton />
               <p className="body-6 text-muted">{m.hero_note()}</p>
-              <a href="#demo" className="button-sm rounded-lg py-2 text-mint underline underline-offset-4">
+              <a href="#demo" className="button-sm rounded-lg py-2 text-forest underline underline-offset-4">
                 {m.hero_try()}
               </a>
             </div>
@@ -79,23 +80,22 @@ function Home() {
           <HeroVisual />
         </section>
 
-        <Tagline />
+        <div className="relative bg-background">
+          <Tagline />
+        </div>
 
         <section className={section}>
-          <Reveal className="flex flex-col items-center gap-4">
-            <h2 className={title}>{m.problem_title()}</h2>
-            <p className="title-2 max-w-[680px] text-center text-muted">{m.problem_body()}</p>
-          </Reveal>
-        </section>
-
-        <section className={section}>
-          <Reveal className="flex flex-col gap-10">
-            <h2 className={title}>{m.benefits_title()}</h2>
-            <ul className="grid gap-4 sm:grid-cols-2">
-              {benefits.map(({ Icon, ...b }) => (
-                <li key={b.title} className={card}>
-                  <Icon aria-hidden weight="duotone" className="size-8 text-mint" />
-                  <h3 className="heading-6 mt-6">{b.title}</h3>
+          <Reveal className="flex flex-col items-center gap-10">
+            <div className="flex flex-col items-center gap-4">
+              <h2 className={title}>{m.problem_title()}</h2>
+              <p className="title-2 max-w-[680px] text-center text-muted">{m.problem_body()}</p>
+            </div>
+            <h3 className="heading-4 text-center">{m.benefits_title()}</h3>
+            <ul className="grid w-full gap-4 sm:grid-cols-2">
+              {benefits.map((b, i) => (
+                <li key={b.title} className={`${card} ${b.color} ${TILTS[i % 2]}`}>
+                  <img src={b.icon} alt="" width={64} height={64} loading="lazy" className="size-16" />
+                  <h4 className="heading-5 mt-4">{b.title}</h4>
                   <p className="body-3 mt-2 text-muted">{b.body}</p>
                 </li>
               ))}
@@ -107,28 +107,41 @@ function Home() {
           <Reveal className="flex flex-col gap-10">
             <h2 className={title}>{m.how_title()}</h2>
             <ol className="grid gap-4 md:grid-cols-3">
-              {steps.map(([name, body], i) => (
-                <li key={name} className={card}>
-                  <span aria-hidden className="button-md flex size-10 items-center justify-center rounded-lg bg-raised text-lime">
-                    {i + 1}
-                  </span>
-                  <h3 className="heading-6 mt-6">{name}</h3>
-                  <p className="body-3 mt-2 text-muted">{body}</p>
+              {steps.map((step, i) => (
+                <li key={step.title} className={`${card} ${step.color} ${TILTS[i]}`}>
+                  <div className="flex items-center justify-between">
+                    <img src={`/img/icons/${step.icon}.svg`} alt="" width={80} height={80} loading="lazy" className="size-20" />
+                    <span aria-hidden className="heading-5 flex size-12 items-center justify-center rounded-full bg-surface">
+                      {i + 1}
+                    </span>
+                  </div>
+                  <h3 className="heading-5 mt-4">{step.title}</h3>
+                  <p className="body-3 mt-2 text-muted">{step.body}</p>
                 </li>
               ))}
             </ol>
           </Reveal>
         </section>
 
-        <section id="demo" className={section}>
-          <Reveal className="flex flex-col items-center gap-10">
-            <div className="flex flex-col items-center gap-4">
+        <section id="demo" className="mx-auto max-w-5xl px-2 py-16 sm:px-6">
+          <Reveal className="flex flex-col items-center gap-10 rounded-4xl bg-mint px-2 py-12 sm:px-6">
+            <div className="flex flex-col items-center gap-4 px-4">
               <h2 className={title}>{m.demo_title()}</h2>
               <p className="body-3 max-w-[560px] text-center text-muted">{m.demo_body()}</p>
             </div>
             <div className="w-full">
               <Demo />
             </div>
+          </Reveal>
+        </section>
+
+        <section id="plant" className={section}>
+          <Reveal className="flex flex-col items-center gap-10">
+            <div className="flex flex-col items-center gap-4">
+              <h2 className={title}>{m.shop_title()}</h2>
+              <p className="body-3 max-w-[560px] text-center text-muted">{m.shop_body()}</p>
+            </div>
+            <Shop />
           </Reveal>
         </section>
 
@@ -140,15 +153,14 @@ function Home() {
             </div>
             <ol className="grid w-full gap-4 md:grid-cols-3">
               {trial.map(([when, body]) => (
-                <li key={when} className={card}>
-                  <h3 className="heading-6 text-amber">{when}</h3>
+                <li key={when} className="rounded-3xl border border-line bg-surface p-6">
+                  <h3 className="heading-5 text-ember">{when}</h3>
                   <p className="body-3 mt-2 text-muted">{body}</p>
                 </li>
               ))}
             </ol>
           </Reveal>
         </section>
-
         <section id="faq" className="mx-auto max-w-3xl px-6 py-16 md:py-24">
           <Reveal className="flex flex-col gap-10">
             <h2 className={title}>{m.faq_title()}</h2>
@@ -163,13 +175,13 @@ function Home() {
           </Reveal>
         </section>
 
-        <section className={section}>
-          <Reveal className="flex flex-col items-center gap-6 rounded-3xl border border-line bg-surface px-6 py-16 text-center">
-            <img src="/img/rootit_plant_stage_5.png" alt="" width={160} height={160} loading="lazy" className="size-40" />
+        <section className="mx-auto max-w-5xl px-2 py-16 sm:px-6">
+          <Reveal className="flex flex-col items-center gap-6 overflow-hidden rounded-4xl bg-sky px-6 pt-16 pb-8 text-center">
             <h2 className={title}>{m.final_title()}</h2>
             <p className="title-2 max-w-[560px] text-muted">{m.final_body()}</p>
             <StoreButton />
             <p className="body-6 text-muted">{m.hero_note()}</p>
+            <Garden />
           </Reveal>
         </section>
       </main>

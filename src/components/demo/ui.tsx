@@ -1,71 +1,25 @@
-import { CaretLeftIcon } from '@phosphor-icons/react'
+export const glass = 'border border-[#fff]/[.11] bg-[#fff]/[.06]'
+export const muted = 'text-[#f2f7f3]/70'
 
-import { cn } from '#/lib/utils'
-import { m } from '#/paraglide/messages'
+export const Svg = ({ d, size = 20, width = 1.8 }: { d: string; size?: number; width?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d={d} />
+  </svg>
+)
 
-// The demo keeps the app's own look (glows, amber gradient), which the website around it does not use.
-export function Primary({ className, ...props }: React.ComponentProps<'button'>) {
+/** Looks like an app button; it is only a picture of one. */
+export const Button = ({ className, children }: { className: string; children: React.ReactNode }) => <div className={className}>{children}</div>
+
+export function Meter({ label, children, share }: { label: string; children: React.ReactNode; share: number }) {
   return (
-    <button
-      type="button"
-      className={cn(
-        'button-md w-full shrink-0 rounded-full bg-linear-to-br from-amber to-coral px-3 py-3 text-ink shadow-[0_8px_24px_rgba(255,160,90,0.3)] transition-[transform,opacity] hover:opacity-90 active:scale-[0.98] disabled:opacity-40 disabled:shadow-none',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function Glass({ className, ...props }: React.ComponentProps<'button'>) {
-  return (
-    <button
-      type="button"
-      className={cn(
-        'button-md w-full shrink-0 rounded-full border border-white/15 bg-white/5 px-3 py-3 transition-[transform,background-color] hover:bg-white/10 active:scale-[0.98]',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function Back({ onClick }: { onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={m.d_back()}
-      className="flex size-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 transition-[transform,background-color] hover:bg-white/10 active:scale-[0.98]"
-    >
-      <CaretLeftIcon aria-hidden />
-    </button>
-  )
-}
-
-export function Minutes({ value, options, onChange }: { value: number; options: number[]; onChange: (v: number) => void }) {
-  return (
-    <div className="flex gap-1 rounded-full border border-white/10 bg-white/5 p-1">
-      {options.map((o) => (
-        <button
-          key={o}
-          type="button"
-          aria-pressed={o === value}
-          onClick={() => onChange(o)}
-          className="button-sm flex-1 rounded-full py-2 text-muted transition-colors hover:text-foreground aria-pressed:bg-white/15 aria-pressed:text-foreground"
-        >
-          {o} {m.d_min()}
-        </button>
-      ))}
+    <div className={`${glass} rounded-[22px] px-[16px] py-[12px]`}>
+      <div className="flex items-baseline justify-between gap-2 text-[13px]">
+        <span className={muted}>{label}</span>
+        <span className="font-semibold tabular-nums">{children}</span>
+      </div>
+      <div className="mt-[8px] h-[8px] overflow-hidden rounded-[4px] bg-[#fff]/10">
+        <div className="h-full origin-left rounded-[4px] bg-linear-to-r from-[#35d07f] to-[#b8ff6a]" style={{ transform: `scaleX(${Math.min(1, share)})` }} />
+      </div>
     </div>
-  )
-}
-
-export function Big({ value, unit }: { value: number; unit: string }) {
-  return (
-    <p className="flex items-baseline justify-center gap-1 tabular-nums">
-      <span className="heading-1">{value}</span>
-      <span className="title-2 text-muted">{unit}</span>
-    </p>
   )
 }

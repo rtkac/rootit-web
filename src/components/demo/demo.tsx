@@ -1,98 +1,78 @@
-import { ArrowCounterClockwiseIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 
+import { cn } from '#/lib/utils'
 import { m } from '#/paraglide/messages'
-import type { PlantStage } from './plant'
-import { Done, Length, Pick, Shield, Spend, Timer, Today, Unlocked, type ActivityId, type AppId } from './screens'
+import { Plan, Today } from './screens'
+import { StatusBar } from './status-bar'
+import { Svg } from './ui'
 
-type View =
-  | { name: 'today' }
-  | { name: 'pick' }
-  | { name: 'length'; activity: ActivityId }
-  | { name: 'timer'; activity: ActivityId; minutes: number }
-  | { name: 'done'; added: number; grew: boolean }
-  | { name: 'spend' }
-  | { name: 'unlocked'; minutes: number }
-  | { name: 'shield'; app: AppId }
+// Screens are drawn at the design canvas size and scaled to fit the phone.
+const WIDTH = 390
 
-// Starts with a few minutes in the bank, so Spend can be tried straight away.
-const START = { balance: 10, earned: 0 }
-const stageFor = (earned: number): PlantStage => (earned >= 20 ? 5 : earned >= 5 ? 4 : 3)
+const bar = 'border border-[#fff]/[.12] bg-[#0e1813]/70 shadow-[0_10px_30px_rgba(0,0,0,0.28)] backdrop-blur-[22px]'
 
 export function Demo() {
-  const [wallet, setWallet] = useState(START)
-  const [view, setView] = useState<View>({ name: 'today' })
-  const screen = useRef<HTMLDivElement>(null)
-  const touched = useRef(false)
+  const [tab, setTab] = useState<'today' | 'plan'>('today')
+  const [scale, setScale] = useState(0.9)
+  const frame = useRef<HTMLDivElement>(null)
 
-  // Keeps keyboard and screen reader users inside the phone when the screen changes.
   useEffect(() => {
-    if (touched.current) screen.current?.focus({ preventScroll: true })
-  }, [view])
+    const el = frame.current!
+    const fit = new ResizeObserver(() => setScale(el.clientWidth / WIDTH))
+    fit.observe(el)
+    return () => fit.disconnect()
+  }, [])
 
-  const go = (next: View) => {
-    touched.current = true
-    setView(next)
-  }
-  const today = () => go({ name: 'today' })
-  const stage = stageFor(wallet.earned)
-
-  const finish = (added: number) => {
-    if (added <= 0) return today()
-    const grew = stageFor(wallet.earned + added) !== stage
-    setWallet((w) => ({ balance: w.balance + added, earned: w.earned + added }))
-    go({ name: 'done', added, grew })
-  }
+  // Only Plan and Today open; Insights and Settings are drawn but do nothing.
+  const tabs = [
+    { id: 'plan', label: m.d_tab_plan(), d: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4' },
+    { id: 'today', label: m.d_tab_today(), d: 'M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z' },
+    { id: null, label: m.d_tab_insights(), d: 'M5 20V10M12 20V4M19 20v-7' },
+  ] as const
+  const item = 'flex flex-1 flex-col items-center justify-center gap-[3px] rounded-[26px] text-[#f2f7f3]/70'
 
   return (
-    <div className="flex flex-col items-center gap-3">
-      <div role="group" aria-label={m.demo_label()} className="w-full max-w-80 rounded-4xl border border-line bg-surface p-2">
-        <div className="relative h-[660px] overflow-hidden rounded-3xl bg-[#050a07] bg-[radial-gradient(90%_45%_at_50%_0%,#14603c_0%,transparent_100%)]">
-          <div aria-hidden className="absolute top-2 left-1/2 h-6 w-24 -translate-x-1/2 rounded-full bg-black" />
-          <div key={view.name} ref={screen} tabIndex={-1} className="screen-in flex h-full flex-col gap-3 px-4 pt-12 pb-4 outline-none">
-            {view.name === 'today' && <Today {...wallet} stage={stage} onEarn={() => go({ name: 'pick' })} onSpend={() => go({ name: 'spend' })} />}
-            {view.name === 'pick' && <Pick onBack={today} onPick={(activity) => go({ name: 'length', activity })} />}
-            {view.name === 'length' && (
-              <Length activity={view.activity} onBack={() => go({ name: 'pick' })} onStart={(minutes) => go({ name: 'timer', activity: view.activity, minutes })} />
-            )}
-            {view.name === 'timer' && <Timer activity={view.activity} minutes={view.minutes} onEnd={finish} />}
-            {view.name === 'done' && <Done added={view.added} grew={view.grew} stage={stage} onClose={today} />}
-            {view.name === 'spend' && (
-              <Spend
-                balance={wallet.balance}
-                onBack={today}
-                onEarn={() => go({ name: 'pick' })}
-                onUnlock={(minutes) => {
-                  setWallet((w) => ({ ...w, balance: w.balance - minutes }))
-                  go({ name: 'unlocked', minutes })
-                }}
-              />
-            )}
-            {view.name === 'unlocked' && (
-              <Unlocked
-                minutes={view.minutes}
-                onEnd={(unused, app) => {
-                  setWallet((w) => ({ ...w, balance: w.balance + unused }))
-                  go({ name: 'shield', app })
-                }}
-              />
-            )}
-            {view.name === 'shield' && <Shield app={view.app} onOpen={today} />}
+    <div className="flex flex-col items-center">
+      {/* iPhone body */}
+      <div role="group" aria-label={m.demo_label()} className="relative w-full max-w-[375px] rounded-[60px] bg-[#8a6a70] p-1 shadow-2xl shadow-forest/30">
+        <span aria-hidden className="absolute top-32 -left-1 h-12 w-1 rounded-l-full bg-[#8a6a70]" />
+        <span aria-hidden className="absolute top-48 -left-1 h-12 w-1 rounded-l-full bg-[#8a6a70]" />
+        <span aria-hidden className="absolute top-40 -right-1 h-20 w-1 rounded-r-full bg-[#8a6a70]" />
+        <div className="rounded-[56px] bg-black p-2">
+          <div ref={frame} className="relative aspect-[390/844] overflow-hidden rounded-[48px]">
+            <div className="app app-bg absolute top-0 left-0 h-[844px] w-[390px] origin-top-left" style={{ transform: `scale(${scale})` }}>
+              <StatusBar />
+              <div key={tab} className="screen-in absolute inset-0">
+                {tab === 'today' ? <Today /> : <Plan />}
+              </div>
+
+              <div className={cn(bar, 'absolute bottom-[22px] left-[20px] flex h-[62px] w-[276px] rounded-[31px] p-[5px]')}>
+                {tabs.map(({ id, label, d }) => {
+                  const inside = (
+                    <>
+                      <Svg d={d} size={22} />
+                      <span className="text-[10.5px] leading-[13px] font-semibold">{label}</span>
+                    </>
+                  )
+                  return id ? (
+                    <button key={label} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => setTab(id)} className={cn(item, 'aria-[current=page]:bg-[#8dffb8]/[.14] aria-[current=page]:text-[#8dffb8]')}>
+                      {inside}
+                    </button>
+                  ) : (
+                    <div key={label} className={item}>
+                      {inside}
+                    </div>
+                  )
+                })}
+              </div>
+              <div aria-hidden className={cn(bar, 'absolute bottom-[22px] left-[308px] flex size-[62px] items-center justify-center rounded-full text-[#f2f7f3]/85')}>
+                <Svg d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6" size={22} />
+              </div>
+              <span aria-hidden className="pointer-events-none absolute bottom-[8px] left-[128px] z-30 h-[5px] w-[134px] rounded-full bg-[#fff]" />
+            </div>
           </div>
         </div>
       </div>
-      <p className="caption-5 max-w-80 text-center text-muted">{m.demo_note()}</p>
-      <button
-        type="button"
-        onClick={() => {
-          setWallet(START)
-          setView({ name: 'today' })
-        }}
-        className="button-sm flex items-center gap-2 rounded-full px-3 py-2 text-muted transition-colors hover:bg-raised hover:text-foreground active:scale-[0.98]"
-      >
-        <ArrowCounterClockwiseIcon aria-hidden />
-        {m.demo_reset()}
-      </button>
     </div>
   )
 }
