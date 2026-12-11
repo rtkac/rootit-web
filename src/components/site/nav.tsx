@@ -1,18 +1,17 @@
+import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 
 import { cn } from '#/lib/utils'
 import { m } from '#/paraglide/messages'
-import { localizeHref } from '#/paraglide/runtime'
 import { LocaleLinks } from './locale-links'
 import { StoreButton } from './store-button'
 
 export function Nav() {
   const [open, setOpen] = useState(false)
-  const home = localizeHref('/')
   const links = [
-    { href: `${home}#how`, label: m.nav_how() },
-    { href: `${home}#demo`, label: m.nav_demo() },
-    { href: `${home}#faq`, label: m.nav_faq() },
+    { hash: 'how', label: m.nav_how() },
+    { hash: 'demo', label: m.nav_demo() },
+    { hash: 'faq', label: m.nav_faq() },
   ]
 
   useEffect(() => {
@@ -37,19 +36,21 @@ export function Nav() {
           aria-label={m.nav_label()}
           className="flex w-full items-center gap-2 rounded-2xl border border-line bg-surface/80 p-2 shadow-lg shadow-forest/5 backdrop-blur-xl md:w-auto md:gap-4"
         >
-          <a href={home} className="mr-auto flex items-center gap-2 rounded-lg pr-2 button-md">
+          <Link to="/" activeOptions={{ includeHash: true }} className="mr-auto flex items-center gap-2 rounded-lg pr-2 button-md">
             <img src="/img/logo.png" alt="" width={32} height={32} className="size-8 rounded-lg bg-white" />
             Rootit
-          </a>
+          </Link>
           <ul className="hidden items-center gap-1 md:flex">
             {links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
+              <li key={l.hash}>
+                <Link
+                  to="/"
+                  hash={l.hash}
+                  activeOptions={{ includeHash: true }}
                   className="block rounded-lg px-3 py-2 body-5 text-muted transition-colors hover:bg-raised hover:text-foreground"
                 >
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -83,9 +84,11 @@ export function Nav() {
         )}
       >
         {links.map((l, i) => (
-          <a
-            key={l.href}
-            href={l.href}
+          <Link
+            key={l.hash}
+            to="/"
+            hash={l.hash}
+            activeOptions={{ includeHash: true }}
             onClick={() => setOpen(false)}
             className={cn(
               'rounded-lg py-3 heading-4 transition-[opacity,transform] duration-500',
@@ -94,7 +97,7 @@ export function Nav() {
             style={{ transitionDelay: open ? `${i * 60}ms` : '0ms' }}
           >
             {l.label}
-          </a>
+          </Link>
         ))}
         <LocaleLinks className="mt-auto flex" />
       </div>
