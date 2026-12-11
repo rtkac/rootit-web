@@ -35,16 +35,19 @@ export function Nav() {
       <header className="fixed inset-x-0 top-3 z-50 flex justify-center px-4">
         <nav
           aria-label={m.nav_label()}
-          className="flex w-full items-center gap-2 rounded-2xl border border-line bg-surface/80 shadow-lg shadow-forest/5 p-2 backdrop-blur-xl md:w-auto md:gap-4"
+          className="flex w-full items-center gap-2 rounded-2xl border border-line bg-surface/80 p-2 shadow-lg shadow-forest/5 backdrop-blur-xl md:w-auto md:gap-4"
         >
-          <a href={home} className="button-md mr-auto flex items-center gap-2 rounded-lg pr-2">
+          <a href={home} className="mr-auto flex items-center gap-2 rounded-lg pr-2 button-md">
             <img src="/img/logo.png" alt="" width={32} height={32} className="size-8 rounded-lg bg-white" />
             Rootit
           </a>
           <ul className="hidden items-center gap-1 md:flex">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="body-5 block rounded-lg px-3 py-2 text-muted transition-colors hover:bg-raised hover:text-foreground">
+                <a
+                  href={l.href}
+                  className="block rounded-lg px-3 py-2 body-5 text-muted transition-colors hover:bg-raised hover:text-foreground"
+                >
                   {l.label}
                 </a>
               </li>
@@ -84,7 +87,10 @@ export function Nav() {
             key={l.href}
             href={l.href}
             onClick={() => setOpen(false)}
-            className={cn('heading-4 rounded-lg py-3 transition-[opacity,transform] duration-500', !open && 'translate-y-6 opacity-0 motion-reduce:translate-y-0')}
+            className={cn(
+              'rounded-lg py-3 heading-4 transition-[opacity,transform] duration-500',
+              !open && 'translate-y-6 opacity-0 motion-reduce:translate-y-0',
+            )}
             style={{ transitionDelay: open ? `${i * 60}ms` : '0ms' }}
           >
             {l.label}

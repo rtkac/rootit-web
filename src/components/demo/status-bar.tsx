@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-/** The iPhone status bar as the simulator draws it: real time, Dynamic Island, cellular, Wi-Fi, battery. */
+/** The iPhone status bar as the simulator draws it: real time, cellular, Wi-Fi, battery. The Dynamic Island is part of the phone image. */
 export function StatusBar() {
   const [time, setTime] = useState('9:41')
 
@@ -8,7 +8,13 @@ export function StatusBar() {
     const tick = () => {
       const parts = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).formatToParts(new Date())
       // iOS shows no AM or PM in the status bar.
-      setTime(parts.filter((p) => p.type !== 'dayPeriod').map((p) => p.value).join('').trim())
+      setTime(
+        parts
+          .filter((p) => p.type !== 'dayPeriod')
+          .map((p) => p.value)
+          .join('')
+          .trim(),
+      )
     }
     tick()
     const id = setInterval(tick, 5000)
@@ -17,8 +23,9 @@ export function StatusBar() {
 
   return (
     <div aria-hidden className="ios-bar pointer-events-none absolute inset-x-0 top-0 z-30 h-[54px] text-[#fff]">
-      <span className="absolute top-[18px] left-[30px] w-[96px] text-center text-[17px] leading-[22px] font-semibold tracking-[-0.4px] tabular-nums">{time}</span>
-      <span className="absolute top-[11px] left-1/2 h-[36px] w-[108px] -translate-x-1/2 rounded-full bg-[#000]" />
+      <span className="absolute top-[18px] left-[30px] w-[96px] text-center text-[17px] leading-[22px] font-semibold tracking-[-0.4px] tabular-nums">
+        {time}
+      </span>
       <span className="absolute top-[22px] right-[30px] flex items-center gap-[7px]">
         <svg width="20" height="12" viewBox="0 0 20 12" fill="currentColor" className="opacity-40">
           {[2, 7.3, 12.6, 18].map((x) => (

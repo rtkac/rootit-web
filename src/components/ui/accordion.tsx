@@ -9,7 +9,9 @@ function Accordion(props: React.ComponentProps<typeof AccordionPrimitive.Root>) 
 }
 
 function AccordionItem({ className, ...props }: React.ComponentProps<typeof AccordionPrimitive.Item>) {
-  return <AccordionPrimitive.Item data-slot="accordion-item" className={cn('rounded-2xl border border-line bg-surface', className)} {...props} />
+  return (
+    <AccordionPrimitive.Item data-slot="accordion-item" className={cn('rounded-2xl border border-line bg-surface', className)} {...props} />
+  )
 }
 
 function AccordionTrigger({ className, children, ...props }: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
@@ -18,7 +20,7 @@ function AccordionTrigger({ className, children, ...props }: React.ComponentProp
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          'title-3 flex flex-1 items-center justify-between gap-4 rounded-2xl p-4 text-left transition-colors hover:bg-raised [&[data-state=open]>svg]:rotate-45',
+          'flex flex-1 items-center justify-between gap-4 rounded-2xl p-4 text-left title-3 transition-colors hover:bg-raised [&[data-state=open]>svg]:rotate-45',
           className,
         )}
         {...props}

@@ -22,9 +22,22 @@ const SECTIONS: LegalSection[] = [
     ],
   },
   { title: 'Purchases', body: ['Subscriptions are sold and billed by Apple. We do not receive your payment card details.'] },
-  { title: 'This website', body: ['This website sets no cookies and runs no analytics or advertising trackers. Our hosting provider, {{hosting_provider}}, keeps standard server logs. If you email us, we use your message to answer you.'] },
-  { title: 'Why we process data and for how long', body: ['We use the data above to run, fix and improve the app. Legal basis: {{legal_basis}}. Retention period: {{retention_period}}.'] },
-  { title: 'Your rights', body: [`You can ask to access, correct or delete your data, or object to its use, by writing to ${SITE.email}. You can also complain to your data protection authority. Settings in the app can delete everything stored on your device.`] },
+  {
+    title: 'This website',
+    body: [
+      'This website sets no cookies and runs no analytics or advertising trackers. Our hosting provider, {{hosting_provider}}, keeps standard server logs. If you email us, we use your message to answer you.',
+    ],
+  },
+  {
+    title: 'Why we process data and for how long',
+    body: ['We use the data above to run, fix and improve the app. Legal basis: {{legal_basis}}. Retention period: {{retention_period}}.'],
+  },
+  {
+    title: 'Your rights',
+    body: [
+      `You can ask to access, correct or delete your data, or object to its use, by writing to ${SITE.email}. You can also complain to your data protection authority. Settings in the app can delete everything stored on your device.`,
+    ],
+  },
 ]
 
 export const Route = createFileRoute('/privacy')({

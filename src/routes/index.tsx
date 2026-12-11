@@ -14,10 +14,18 @@ import { pageHead } from '#/lib/head'
 import { SITE } from '#/lib/site'
 import { m } from '#/paraglide/messages'
 
-const faq = () => [
-  [m.q1(), m.a1()], [m.q2(), m.a2()], [m.q3(), m.a3()], [m.q4(), m.a4()], [m.q5(), m.a5()],
-  [m.q6(), m.a6()], [m.q7(), m.a7()], [m.q8(), m.a8()], [m.q9(), m.a9()],
-] as const
+const faq = () =>
+  [
+    [m.q1(), m.a1()],
+    [m.q2(), m.a2()],
+    [m.q3(), m.a3()],
+    [m.q4(), m.a4()],
+    [m.q5(), m.a5()],
+    [m.q6(), m.a6()],
+    [m.q7(), m.a7()],
+    [m.q8(), m.a8()],
+    [m.q9(), m.a9()],
+  ] as const
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -28,8 +36,18 @@ export const Route = createFileRoute('/')({
         children: JSON.stringify({
           '@context': 'https://schema.org',
           '@graph': [
-            { '@type': 'MobileApplication', name: 'Rootit', operatingSystem: 'iOS 18', applicationCategory: 'LifestyleApplication', url: SITE.url, description: m.meta_description() },
-            { '@type': 'FAQPage', mainEntity: faq().map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+            {
+              '@type': 'MobileApplication',
+              name: 'Rootit',
+              operatingSystem: 'iOS 18',
+              applicationCategory: 'LifestyleApplication',
+              url: SITE.url,
+              description: m.meta_description(),
+            },
+            {
+              '@type': 'FAQPage',
+              mainEntity: faq().map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+            },
           ],
         }),
       },
@@ -67,12 +85,12 @@ function Home() {
         <section className="relative bg-[radial-gradient(80%_60%_at_50%_0%,var(--color-mint)_0%,transparent_100%)] pt-28">
           <div className="mx-auto flex max-w-[680px] flex-col items-center gap-4 px-6 text-center md:max-w-4xl">
             <RollingHeadline />
-            <p className="title-1 mt-2 max-w-[680px]">{m.hero_tagline()}</p>
-            <p className="body-3 max-w-[560px] text-muted">{m.hero_sub()}</p>
+            <p className="mt-2 max-w-[680px] title-1">{m.hero_tagline()}</p>
+            <p className="max-w-[560px] body-3 text-muted">{m.hero_sub()}</p>
             <div className="mt-2 flex flex-col items-center gap-2">
               <StoreButton />
               <p className="body-6 text-muted">{m.hero_note()}</p>
-              <a href="#demo" className="button-sm rounded-lg py-2 text-forest underline underline-offset-4">
+              <a href="#demo" className="rounded-lg py-2 button-sm text-forest underline underline-offset-4">
                 {m.hero_try()}
               </a>
             </div>
@@ -88,15 +106,15 @@ function Home() {
           <Reveal className="flex flex-col items-center gap-10">
             <div className="flex flex-col items-center gap-4">
               <h2 className={title}>{m.problem_title()}</h2>
-              <p className="title-2 max-w-[680px] text-center text-muted">{m.problem_body()}</p>
+              <p className="max-w-[680px] text-center title-2 text-muted">{m.problem_body()}</p>
             </div>
-            <h3 className="heading-4 text-center">{m.benefits_title()}</h3>
+            <h3 className="text-center heading-4">{m.benefits_title()}</h3>
             <ul className="grid w-full gap-4 sm:grid-cols-2">
               {benefits.map((b, i) => (
                 <li key={b.title} className={`${card} ${b.color} ${TILTS[i % 2]}`}>
                   <img src={b.icon} alt="" width={64} height={64} loading="lazy" className="size-16" />
-                  <h4 className="heading-5 mt-4">{b.title}</h4>
-                  <p className="body-3 mt-2 text-muted">{b.body}</p>
+                  <h4 className="mt-4 heading-5">{b.title}</h4>
+                  <p className="mt-2 body-3 text-muted">{b.body}</p>
                 </li>
               ))}
             </ul>
@@ -111,12 +129,12 @@ function Home() {
                 <li key={step.title} className={`${card} ${step.color} ${TILTS[i]}`}>
                   <div className="flex items-center justify-between">
                     <img src={`/img/icons/${step.icon}.svg`} alt="" width={80} height={80} loading="lazy" className="size-20" />
-                    <span aria-hidden className="heading-5 flex size-12 items-center justify-center rounded-full bg-surface">
+                    <span aria-hidden className="flex size-12 items-center justify-center rounded-full bg-surface heading-5">
                       {i + 1}
                     </span>
                   </div>
-                  <h3 className="heading-5 mt-4">{step.title}</h3>
-                  <p className="body-3 mt-2 text-muted">{step.body}</p>
+                  <h3 className="mt-4 heading-5">{step.title}</h3>
+                  <p className="mt-2 body-3 text-muted">{step.body}</p>
                 </li>
               ))}
             </ol>
@@ -127,7 +145,7 @@ function Home() {
           <Reveal className="flex flex-col items-center gap-10 rounded-4xl bg-mint px-2 py-12 sm:px-6">
             <div className="flex flex-col items-center gap-4 px-4">
               <h2 className={title}>{m.demo_title()}</h2>
-              <p className="body-3 max-w-[560px] text-center text-muted">{m.demo_body()}</p>
+              <p className="max-w-[560px] text-center body-3 text-muted">{m.demo_body()}</p>
             </div>
             <div className="w-full">
               <Demo />
@@ -139,7 +157,7 @@ function Home() {
           <Reveal className="flex flex-col items-center gap-10">
             <div className="flex flex-col items-center gap-4">
               <h2 className={title}>{m.shop_title()}</h2>
-              <p className="body-3 max-w-[560px] text-center text-muted">{m.shop_body()}</p>
+              <p className="max-w-[560px] text-center body-3 text-muted">{m.shop_body()}</p>
             </div>
             <Shop />
           </Reveal>
@@ -149,13 +167,13 @@ function Home() {
           <Reveal className="flex flex-col items-center gap-10">
             <div className="flex flex-col items-center gap-4">
               <h2 className={title}>{m.trial_title()}</h2>
-              <p className="body-3 max-w-[560px] text-center text-muted">{m.trial_body()}</p>
+              <p className="max-w-[560px] text-center body-3 text-muted">{m.trial_body()}</p>
             </div>
             <ol className="grid w-full gap-4 md:grid-cols-3">
               {trial.map(([when, body]) => (
                 <li key={when} className="rounded-3xl border border-line bg-surface p-6">
                   <h3 className="heading-5 text-ember">{when}</h3>
-                  <p className="body-3 mt-2 text-muted">{body}</p>
+                  <p className="mt-2 body-3 text-muted">{body}</p>
                 </li>
               ))}
             </ol>
@@ -178,7 +196,7 @@ function Home() {
         <section className="mx-auto max-w-5xl px-2 py-16 sm:px-6">
           <Reveal className="flex flex-col items-center gap-6 overflow-hidden rounded-4xl bg-sky px-6 pt-16 pb-8 text-center">
             <h2 className={title}>{m.final_title()}</h2>
-            <p className="title-2 max-w-[560px] text-muted">{m.final_body()}</p>
+            <p className="max-w-[560px] title-2 text-muted">{m.final_body()}</p>
             <StoreButton />
             <p className="body-6 text-muted">{m.hero_note()}</p>
             <Garden />

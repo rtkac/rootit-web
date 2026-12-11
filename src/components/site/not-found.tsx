@@ -9,7 +9,10 @@ export function NotFound() {
       <p className="caption-3 text-forest">404</p>
       <h1 className="heading-3">{m.nf_title()}</h1>
       <p className="body-3 text-muted">{m.nf_body()}</p>
-      <Link to="/" className="button-md rounded-full bg-linear-to-br from-amber to-coral px-3 py-2 text-ink transition-[transform,opacity] hover:opacity-90 active:scale-[0.98]">
+      <Link
+        to="/"
+        className="rounded-full bg-linear-to-br from-amber to-coral px-3 py-2 button-md text-ink transition-[transform,opacity] hover:opacity-90 active:scale-[0.98]"
+      >
         {m.back_home()}
       </Link>
     </main>

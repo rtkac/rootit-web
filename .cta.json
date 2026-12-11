@@ -14,9 +14,5 @@
   "intent": true,
   "version": 1,
   "framework": "react",
-  "chosenAddOns": [
-    "nitro",
-    "paraglide",
-    "shadcn"
-  ]
+  "chosenAddOns": ["nitro", "paraglide", "shadcn"]
 }
