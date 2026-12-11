@@ -30,7 +30,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body>
         <a
           href="#main"
-          className="button-sm fixed top-2 left-2 z-[60] -translate-y-24 rounded-lg bg-amber px-3 py-2 text-ink transition-transform focus:translate-y-0"
+          className="fixed top-2 left-2 z-[60] -translate-y-24 rounded-lg bg-amber px-3 py-2 button-sm text-ink transition-transform focus:translate-y-0"
         >
           {m.skip()}
         </a>

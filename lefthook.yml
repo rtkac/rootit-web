@@ -1,0 +1,13 @@
+pre-commit:
+  jobs:
+    - name: Format
+      run: bun oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+    - name: Lint
+      run: bun oxlint --fix --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+
+commit-msg:
+  commands:
+    commitlint:
+      run: bun commitlint --edit {1}

@@ -26,7 +26,7 @@ export function Tagline() {
 
   return (
     <section className="mx-auto flex min-h-[60svh] max-w-3xl items-center px-6 py-24">
-      <p ref={ref} className="heading-3 mx-auto max-w-[680px] text-center md:heading-2">
+      <p ref={ref} className="mx-auto max-w-[680px] text-center heading-3 md:heading-2">
         {[m.tagline1(), m.tagline2()].map((line) => (
           <span key={line} className="block text-balance">
             {line.split(' ').map((word, i) => (

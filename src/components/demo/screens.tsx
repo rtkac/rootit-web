@@ -15,6 +15,12 @@ function greeting() {
   return hour >= 5 && hour < 12 ? m.d_morning() : hour >= 12 && hour < 18 ? m.d_afternoon() : m.d_greeting()
 }
 
+function tomorrowDate() {
+  const day = new Date()
+  day.setDate(day.getDate() + 1)
+  return new Intl.DateTimeFormat(getLocale(), { weekday: 'short', month: 'short', day: 'numeric' }).format(day)
+}
+
 // 24 hour sample times shown the way the visitor's language writes them (8:00 AM, 8:00).
 const clock = (time: string) => {
   const [h, min] = time.split(':').map(Number)
@@ -24,7 +30,12 @@ const clock = (time: string) => {
 function Row({ entry, children }: { entry: Entry; children: React.ReactNode }) {
   const { id, name, time, minutes, done } = entry
   return (
-    <li className={cn('flex min-h-[68px] items-center gap-[12px] rounded-[22px] border py-[10px] pr-[12px] pl-[14px]', done ? 'border-[#fff]/[.07] bg-[#fff]/[.03]' : glass)}>
+    <li
+      className={cn(
+        'flex min-h-[68px] items-center gap-[12px] rounded-[22px] border py-[10px] pr-[12px] pl-[14px]',
+        done ? 'border-[#fff]/[.07] bg-[#fff]/[.03]' : glass,
+      )}
+    >
       <span className="relative size-[48px] shrink-0">
         <img src={icon(id)} alt="" width={48} height={48} className={cn(done && 'opacity-50')} />
         {done && (
@@ -35,7 +46,9 @@ function Row({ entry, children }: { entry: Entry; children: React.ReactNode }) {
       </span>
       <span className="min-w-0 flex-1">
         <span className={cn('block text-[16px] font-semibold', done && 'text-[#f2f7f3]/60')}>{name()}</span>
-        <span className={cn('mt-[2px] block text-[13px]', done ? 'text-[#f2f7f3]/45' : muted)}>{done ? m.d_done_row({ minutes }) : `${clock(time)} · ${minutes} ${m.d_min()}`}</span>
+        <span className={cn('mt-[2px] block text-[13px]', done ? 'text-[#f2f7f3]/45' : muted)}>
+          {done ? m.d_done_row({ minutes }) : `${clock(time)} · ${minutes} ${m.d_min()}`}
+        </span>
       </span>
       {children}
     </li>
@@ -81,7 +94,9 @@ export function Today() {
       <Button className="mt-[22px] flex h-[56px] items-center justify-center rounded-full bg-linear-135 from-[#ffc15e] to-[#ff8a5b] text-[17px] font-semibold text-[#1b1006] shadow-[0_10px_32px_rgba(255,150,80,0.32)]">
         {m.d_earn()}
       </Button>
-      <Button className="mt-[10px] flex h-[44px] items-center justify-center rounded-[22px] border border-[#fff]/20 bg-[#fff]/[.08] text-[15px] font-medium">{m.d_spend()}</Button>
+      <Button className="mt-[10px] flex h-[44px] items-center justify-center rounded-[22px] border border-[#fff]/20 bg-[#fff]/[.08] text-[15px] font-medium">
+        {m.d_spend()}
+      </Button>
       <div className="mt-[18px]">
         <Meter label={m.d_spent_today()} share={SPENT / LIMIT}>
           {m.d_spent_of_limit({ value: SPENT })}
@@ -96,7 +111,9 @@ export function Today() {
                 +{e.minutes} {m.d_min()}
               </span>
             ) : (
-              <span className="flex h-[36px] items-center rounded-[18px] border border-[#8dffb8] bg-[#8dffb8]/[.16] px-[16px] text-[13px] font-semibold">{m.d_start()}</span>
+              <span className="flex h-[36px] items-center rounded-[18px] border border-[#8dffb8] bg-[#8dffb8]/[.16] px-[16px] text-[13px] font-semibold">
+                {m.d_start()}
+              </span>
             )}
           </Row>
         ))}
@@ -108,21 +125,25 @@ export function Today() {
 
 export function Plan() {
   const total = TOMORROW.reduce((sum, e) => sum + e.minutes, 0)
-  const date = new Intl.DateTimeFormat(getLocale(), { weekday: 'short', month: 'short', day: 'numeric' }).format(Date.now() + 86_400_000)
+  const date = tomorrowDate()
   return (
     <div className={scroll}>
       <h2 className="mx-[4px] text-[36px] leading-[1.08] font-light tracking-[-1.1px]">{m.d_plan_title()}</h2>
       <p className="mx-[4px] mt-[8px] text-[15px] text-[#f2f7f3]/70">{m.d_plan_sub()}</p>
       <div className="mt-[18px]">
         <Meter label={m.d_planned()} share={total / LIMIT}>
-          {m.d_hours_minutes({ h: Math.floor(total / 60), min: total % 60 })} <span className={cn('font-normal', muted)}>{m.d_of_limit()}</span>
+          {m.d_hours_minutes({ h: Math.floor(total / 60), min: total % 60 })}{' '}
+          <span className={cn('font-normal', muted)}>{m.d_of_limit()}</span>
         </Meter>
       </div>
       <Section title={m.d_tomorrow()} summary={`${date} · ${m.d_activities({ n: TOMORROW.length })}`} />
       <ul className="flex flex-col gap-[10px]">
         {TOMORROW.map((e) => (
           <Row key={e.id} entry={e}>
-            <span aria-hidden className="flex size-[40px] shrink-0 items-center justify-center rounded-full border border-[#fff]/[.14] bg-[#fff]/[.07]">
+            <span
+              aria-hidden
+              className="flex size-[40px] shrink-0 items-center justify-center rounded-full border border-[#fff]/[.14] bg-[#fff]/[.07]"
+            >
               <Svg d="M4 20h4L18.5 9.5a2.12 2.12 0 0 0-3-3L5 17v3zM13.5 6.5l3 3" size={17} width={1.9} />
             </span>
           </Row>

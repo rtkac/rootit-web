@@ -6,7 +6,15 @@ export function Garden() {
     <div aria-hidden className="relative mt-8 flex w-full items-end justify-center gap-1 sm:gap-4">
       <div className="absolute -bottom-24 left-1/2 h-40 w-[140%] -translate-x-1/2 rounded-[50%] bg-leaf/30" />
       {SIZES.map((size, i) => (
-        <img key={size} src={`/img/rootit_plant_stage_${i + 1}.png`} alt="" width={512} height={512} loading="lazy" className={`relative ${size}`} />
+        <img
+          key={size}
+          src={`/img/rootit_plant_stage_${i + 1}.png`}
+          alt=""
+          width={512}
+          height={512}
+          loading="lazy"
+          className={`relative ${size}`}
+        />
       ))}
     </div>
   )
