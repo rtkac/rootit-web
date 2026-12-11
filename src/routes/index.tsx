@@ -82,17 +82,13 @@ function Home() {
     <>
       <Nav />
       <main id="main" className="overflow-x-clip">
-        <section className="relative bg-[radial-gradient(80%_60%_at_50%_0%,var(--color-mint)_0%,transparent_100%)] pt-28">
-          <div className="mx-auto flex max-w-[680px] flex-col items-center gap-4 px-6 text-center md:max-w-4xl">
+        <section className="relative bg-[radial-gradient(80%_60%_at_50%_0%,var(--color-mint)_0%,transparent_100%)] pt-32 md:pt-36">
+          <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-6 pb-6 text-center">
             <RollingHeadline />
-            <p className="mt-2 max-w-[680px] title-1">{m.hero_tagline()}</p>
-            <p className="max-w-[560px] body-3 text-muted">{m.hero_sub()}</p>
-            <div className="mt-2 flex flex-col items-center gap-2">
+            <p className="max-w-[500px] body-3 text-muted md:text-lg md:leading-7">{m.hero_sub()}</p>
+            <div className="mt-2 flex flex-col items-center gap-3">
               <StoreButton />
-              <p className="body-6 text-muted">{m.hero_note()}</p>
-              <a href="#demo" className="rounded-lg py-2 button-sm text-forest underline underline-offset-4">
-                {m.hero_try()}
-              </a>
+              <p className="caption-5 text-muted">{m.hero_note()}</p>
             </div>
           </div>
           <HeroVisual />

@@ -1,7 +1,8 @@
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
+import { Fragment } from 'react'
 
+import { useLocale } from '#/lib/locale'
 import { m } from '#/paraglide/messages'
-import { getLocale } from '#/paraglide/runtime'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -19,11 +20,21 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: RootDocument,
+  component: Root,
 })
+
+// A new language remounts the page, so every message is read again.
+function Root() {
+  return (
+    <Fragment key={useLocale()}>
+      <Outlet />
+    </Fragment>
+  )
+}
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={getLocale()}>
+    <html lang={useLocale()}>
       <head>
         <HeadContent />
       </head>
