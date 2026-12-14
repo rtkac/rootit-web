@@ -37,7 +37,7 @@ export function Nav() {
           className="flex w-full items-center gap-2 rounded-2xl border border-line bg-surface/80 p-2 shadow-lg shadow-forest/5 backdrop-blur-xl md:w-auto md:gap-4"
         >
           <Link to="/" activeOptions={{ includeHash: true }} className="mr-auto flex items-center gap-2 rounded-lg pr-2 button-md">
-            <img src="/img/logo.png" alt="" width={32} height={32} className="size-8 rounded-lg bg-white" />
+            <img src="/img/logo.png" alt="" width={32} height={32} className="size-8 rounded-lg" />
             Rootit
           </Link>
           <ul className="hidden items-center gap-1 md:flex">
