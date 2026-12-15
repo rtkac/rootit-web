@@ -18,7 +18,7 @@ const SECTIONS: LegalSection[] = [
   {
     title: 'What stays on your iPhone',
     body: [
-      'There is no Rootit account, and we do not keep your app data on our servers. The app stores the following only on your iPhone, in its own private storage:',
+      'There is no Rootit account, and we do not keep your app data on our servers, except as described below. The app stores the following only on your iPhone, in its own private storage:',
       [
         'Your name, if you give one, and the goals you pick during setup',
         'Your setup answers, such as your estimate of daily phone time and what you have tried before',
@@ -134,7 +134,7 @@ const SECTIONS: LegalSection[] = [
         'Keeping purchase and accounting records: legal obligation.',
         'Handling requests about your rights, and establishing or defending legal claims: legal obligation and our legitimate interest.',
       ],
-      'Where we rely on legitimate interests, we have weighed them against your interests: the data is limited to what we need, linked only to random IDs, and never includes your app data or which apps you lock. You can object, as described under “Your rights”.',
+      'Where we rely on legitimate interests, we have weighed them against your interests: the data is limited to what we need, linked only to random IDs, and never includes which apps you lock. Of your app data, it includes only what “Usage analytics” and “Crash reports and diagnostics” describe. You can object, as described under “Your rights”.',
       'You are not required by law to give us personal data. The subscription check is needed to use Rootit. Feedback, your email address and website analytics are optional.',
     ],
   },

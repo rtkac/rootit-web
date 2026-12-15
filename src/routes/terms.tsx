@@ -49,7 +49,7 @@ const SECTIONS: LegalSection[] = [
   {
     title: 'No account, your data stays with you',
     body: [
-      'There is no Rootit account. Your name, plans, activities, minutes and settings are stored on your iPhone, and what you enter stays yours. We do not keep a copy, so we cannot restore it if you delete the app, use Delete my data or lose your phone. A backup of your iPhone may include it; Apple’s terms apply to backups.',
+      'There is no Rootit account. Your name, plans, activities, minutes and settings are stored on your iPhone, and what you enter stays yours. Apart from what the Privacy Policy describes (usage statistics, crash reports and feedback), we do not keep a copy, so we cannot restore it if you delete the app, use Delete my data or lose your phone. A backup of your iPhone may include it; Apple’s terms apply to backups.',
       'You are responsible for your iPhone, your Apple ID and who can use them.',
     ],
   },
