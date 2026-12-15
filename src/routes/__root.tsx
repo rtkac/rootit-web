@@ -1,6 +1,7 @@
 import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
 import { Fragment } from 'react'
 
+import { ConsentBanner } from '#/components/site/consent-banner'
 import { useLocale } from '#/lib/locale'
 import { m } from '#/paraglide/messages'
 import appCss from '../styles.css?url'
@@ -28,6 +29,7 @@ function Root() {
   return (
     <Fragment key={useLocale()}>
       <Outlet />
+      <ConsentBanner />
     </Fragment>
   )
 }

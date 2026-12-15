@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 
+import { GA_ID, openConsent } from '#/lib/consent'
 import { SITE } from '#/lib/site'
 import { m } from '#/paraglide/messages'
 import { LocaleLinks } from './locale-links'
@@ -16,12 +17,18 @@ export function Footer() {
         <Link to="/terms" className={link}>
           {m.footer_terms()}
         </Link>
+        {/* Withdrawing consent must be as easy as giving it, so the banner can be reopened from every page. */}
+        {GA_ID && (
+          <button type="button" onClick={openConsent} className={link}>
+            {m.cookie_settings()}
+          </button>
+        )}
         <a href={`mailto:${SITE.email}`} className={link}>
           {m.footer_contact()}: {SITE.email}
         </a>
       </div>
       <LocaleLinks className="flex" />
-      <p className="caption-5 text-muted">© 2026 Rootit</p>
+      <p className="caption-5 text-muted">© 2026 Rootit. {m.footer_rights()}</p>
     </footer>
   )
 }

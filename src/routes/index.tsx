@@ -66,7 +66,7 @@ function Home() {
     { icon: '/img/icons/coin.svg', color: 'bg-butter', title: m.b1_title(), body: m.b1_body() },
     { icon: '/img/icons/focus.svg', color: 'bg-peach', title: m.b2_title(), body: m.b2_body() },
     { icon: '/img/rootit_plant_stage_5.png', color: 'bg-mint', title: m.b3_title(), body: m.b3_body() },
-    { icon: '/img/icons/meditate.svg', color: 'bg-lilac', title: m.b4_title(), body: m.b4_body() },
+    { icon: '/img/icons/sunrise.svg', color: 'bg-lilac', title: m.b4_title(), body: m.b4_body() },
   ]
   const steps = [
     { icon: 'lock', color: 'bg-sky', title: m.s1_title(), body: m.s1_body() },
