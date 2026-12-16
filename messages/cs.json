@@ -74,6 +74,8 @@
   "a8": "V iPhonu otevři Nastavení, klepni na své jméno, pak Předplatná a vyber Rootit. Zrušit je potřeba aspoň 24 hodin před koncem zkušební doby nebo aktuálního období. Smazání aplikace předplatné nezruší. Vrácení peněz řeší Apple.",
   "q9": "Je Rootit pro Android?",
   "a9": "Zatím ne. Rootit běží na iPhonu s iOS 18 nebo novějším, v angličtině, ruštině a češtině.",
+  "q10": "Funguje Rootit bez internetu?",
+  "a10": "Ano. Vydělávání minut, plánování i odemykání aplikací funguje bez připojení a aplikace se po vypršení času zase zamknou. Internet potřebuješ jen k předplatnému, obnovení nákupu a odeslání zpětné vazby.",
   "final_title": "Vydělej si první minutu ještě dnes",
   "final_body": "Začni krátkou procházkou nebo pár stránkami a pak si otevři aplikace.",
   "footer_privacy": "Zásady ochrany soukromí",
