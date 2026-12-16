@@ -8,6 +8,24 @@ import viteReact from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { nitro } from 'nitro/vite'
 
+import inlang from './project.inlang/settings.json' with { type: 'json' }
+import { SITE } from './src/lib/site'
+
+/** Paths Google should index, without a language prefix. The legal pages are noindex, so they stay out. */
+const INDEXED_PATHS = ['/']
+
+// Paraglide's url strategy, as localizeHref in src/lib/head.ts gives it: English has no prefix, the others start with /ru or /cs.
+const localize = (path: string, locale: string) => (locale === inlang.baseLocale ? path : `/${locale}${path}`)
+
+// Each path once per language, each entry with the same hreflang alternates as pageHead's links (itself included).
+const sitemapPages = INDEXED_PATHS.flatMap((path) => {
+  const alternateRefs = [
+    ...inlang.locales.map((locale) => ({ hreflang: locale, href: SITE.url + localize(path, locale) })),
+    { hreflang: 'x-default', href: SITE.url + localize(path, inlang.baseLocale) },
+  ]
+  return inlang.locales.map((locale) => ({ path: localize(path, locale), sitemap: { alternateRefs } }))
+})
+
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
@@ -23,7 +41,8 @@ const config = defineConfig({
       rollupConfig: { external: [/^@sentry\//] },
     }),
     tailwindcss(),
-    tanstackStart(),
+    // Writes dist/sitemap.xml at build time from these pages; nothing is prerendered.
+    tanstackStart({ pages: sitemapPages, sitemap: { enabled: true, host: SITE.url } }),
     viteReact(),
   ],
 })

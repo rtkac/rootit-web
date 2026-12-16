@@ -74,6 +74,8 @@
   "a8": "On your iPhone open Settings, tap your name, tap Subscriptions and choose Rootit. Cancel at least 24 hours before the trial or the current period ends. Deleting the app does not cancel it. Refunds are handled by Apple.",
   "q9": "Is Rootit available on Android?",
   "a9": "Not yet. Rootit runs on iPhone with iOS 18 or later, in English, Russian and Czech.",
+  "q10": "Does Rootit work without internet?",
+  "a10": "Yes. Earning minutes, planning and unlocking your apps all work without a connection, and your apps still lock again when the time runs out. You need internet only to subscribe, restore a purchase or send feedback.",
   "final_title": "Earn your first minute today",
   "final_body": "Start with a short walk or a few pages, then open your apps.",
   "footer_privacy": "Privacy Policy",
