@@ -282,6 +282,28 @@
   animation: plant-trail 5.5s ease-in infinite backwards;
 }
 
+/* Squares drifting out of the finished timer in the blog clip */
+@keyframes spark {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    translate: var(--dx) var(--dy);
+    opacity: 0;
+  }
+}
+.spark {
+  animation: spark 1.6s ease-out infinite backwards;
+}
+
+/* The blog clip while it is scrolled out of view. Important, because each animation's shorthand sets it to running. */
+.offscreen * {
+  animation-play-state: paused !important;
+}
+
 /* The phone demo uses the app's own fonts and sizes from the design canvas, not the website's */
 .app {
   color-scheme: dark;
@@ -338,6 +360,7 @@
   .plant-bob,
   .ring-glow,
   .sheet-up,
+  .spark,
   .roll {
     animation: none;
     opacity: 0;

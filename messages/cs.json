@@ -1,7 +1,7 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
   "meta_title": "Rootit: vydělej si čas u obrazovky | aplikace pro iPhone",
-  "meta_description": "Rootit zamkne aplikace, které tě pohlcují. Choď, čti nebo se soustřeď a každá minuta ti vydělá minutu v aplikacích. Pro iPhone.",
+  "meta_description": "Rootit zamkne aplikace, které tě pohlcují. Běhej, čti nebo poslouchej hudbu a každá minuta ti vydělá minutu v aplikacích. Pro iPhone.",
   "skip": "Přejít na obsah",
   "nav_label": "Hlavní menu",
   "nav_demo": "Aplikace",
@@ -22,7 +22,7 @@
   "hero_word5": "reelsy",
   "hero_a11y": "Vydělej si scrollování, hry, seriály, hudbu nebo reelsy.",
   "hero_image_alt": "Rootit na dvou iPhonech: plán na zítřek s pěti aktivitami a obrazovka Dnes s rostoucí rostlinkou a 1 h 35 min k utracení.",
-  "hero_sub": "Rootit zamkne aplikace, které tě pohlcují. Choď, čti nebo se soustřeď a každá minuta ti vydělá minutu v aplikacích.",
+  "hero_sub": "Rootit zamkne aplikace, které tě pohlcují. Běhej, čti nebo poslouchej hudbu a každá minuta ti vydělá minutu v aplikacích.",
   "hero_note": "3 dny zdarma pro nové předplatitele. iPhone s iOS 18 nebo novějším.",
   "demo_label": "Náhled aplikace Rootit",
   "demo_title": "Nahlédni dovnitř",
@@ -153,5 +153,6 @@
   "shop_flowers": "Květy",
   "shop_flowers_body": "Pět druhů květů, třeba mák, kopretina a šeřík.",
   "shop_themes": "Motivy",
-  "shop_themes_body": "Šest motivů, které mění barvy celé aplikace."
+  "shop_themes_body": "Šest motivů, které mění barvy celé aplikace.",
+  "nav_blog": "Blog"
 }
