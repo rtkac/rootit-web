@@ -40,8 +40,8 @@ const en: Article = {
   why: {
     title: 'Why it is so hard to stop',
     body: [
-      'A feed has no last page. A book has chapters and a show has credits, but the next post is already there when your thumb moves.',
-      'Your phone is also the closest thing to you when you are bored, tired or putting something off. Opening it takes no decision at all. That is why “I will just use it less” rarely survives the evening, and why it helps to change what is around you.',
+      'A feed never ends. In a book you finish a chapter, a show rolls its credits, and you get a moment where you can stop. In a feed, one flick of your thumb brings up the next post.',
+      'And your phone is always on you. When you are bored, worn out or putting something off, you open it without even thinking. Wanting to scroll less is often not enough. Rootit locks the apps where your time disappears, so you do not have to rely on willpower alone.',
     ],
   },
   how: {
@@ -173,8 +173,8 @@ const ru: Article = {
   why: {
     title: 'Почему так трудно остановиться',
     body: [
-      'У ленты нет последней страницы. В книге есть главы, в сериале титры, а здесь следующий пост появляется, стоит только двинуть пальцем.',
-      'А ещё телефон всегда ближе всего, когда скучно, нет сил или хочется что-то отложить. Чтобы его открыть, не нужно ничего решать. Поэтому «буду просто меньше в нём сидеть» редко доживает до вечера, и поэтому помогает изменить то, что вокруг.',
+      'Лента никогда не кончается. В книге дочитываешь главу, в сериале идут титры, и появляется момент, когда можно остановиться. А в ленте стоит двинуть пальцем, и вот уже следующий пост.',
+      'И телефон всегда при тебе. Когда скучно, нет сил или хочется что-то отложить, открываешь его, даже не задумываясь. Одного желания листать меньше часто не хватает. Rootit блокирует приложения, в которых у тебя пропадает время, и тебе не нужно держаться на одной силе воли.',
     ],
   },
   how: {
@@ -296,8 +296,8 @@ const cs: Article = {
   why: {
     title: 'Proč je tak těžké přestat',
     body: [
-      'Feed nemá poslední stránku. Kniha má kapitoly a seriál titulky, ale další příspěvek je tu hned, jak pohneš palcem.',
-      'Telefon je taky vždycky po ruce, když je nuda, únava nebo se ti do něčeho nechce. Na jeho otevření není potřeba žádné rozhodnutí. Proto „prostě v něm budu méně“ málokdy vydrží do večera a proto pomáhá změnit, co máš kolem sebe.',
+      'Feed nikdy nekončí. V knize dočteš kapitolu, u seriálu naskočí titulky a máš chvíli, kdy se dá přestat. Ve feedu stačí pohnout palcem a je tu další příspěvek.',
+      'A telefon máš pořád u sebe. Když se nudíš, padáš únavou nebo se ti do něčeho nechce, otevřeš ho a ani o tom nepřemýšlíš. Chtít scrollovat míň často nestačí. Rootit zamkne aplikace, ve kterých ti mizí čas, a ty se nemusíš spoléhat jen na pevnou vůli.',
     ],
   },
   how: {
