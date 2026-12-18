@@ -2,7 +2,7 @@ import { cn } from '#/lib/utils'
 import { m } from '#/paraglide/messages'
 import { getLocale } from '#/paraglide/runtime'
 import { LATER, PLANT_STAGE, READY, SPENT, TODAY, TOMORROW, icon, type Entry } from './data'
-import { Plant } from './plant'
+import { Plant, type PlantStage } from './plant'
 import { Button, CapCard, DayBar, Duration, Svg, duration, glass, muted } from './ui'
 
 // Pictures of the app's Today and Plan screens (rootit: app/(tabs)/today.tsx and plan.tsx). Their buttons are drawn, not clickable.
@@ -78,7 +78,7 @@ const Section = ({ title, summary }: { title: string; summary: string }) => (
   </p>
 )
 
-export function Today() {
+export function Today({ ready = READY, later = LATER, stage = PLANT_STAGE }: { ready?: number; later?: number; stage?: PlantStage }) {
   const done = TODAY.filter((e) => e.done).length
   return (
     <div className={scroll}>
@@ -99,18 +99,18 @@ export function Today() {
         </Button>
       </div>
       <div className="mt-[16px]">
-        <Plant stage={PLANT_STAGE} />
+        <Plant stage={stage} />
       </div>
       <div className="mt-[16px] text-center">
         <p className={cn('text-[13px]', muted)}>{m.d_available()}</p>
         <p className="mt-[6px]">
           <Duration
-            minutes={READY}
+            minutes={ready}
             value="text-[56px] leading-[60px] font-semibold tracking-[-2px] tabular-nums"
             unit={cn('text-[22px] font-normal', muted)}
           />
         </p>
-        <p className={cn('mt-[4px] text-[14px]', ACCENT)}>{m.d_later({ time: duration(LATER) })}</p>
+        <p className={cn('mt-[4px] text-[14px]', ACCENT)}>{later > 0 ? m.d_later({ time: duration(later) }) : '\u00a0'}</p>
       </div>
       <div className="mt-[16px]">
         <DayBar
@@ -122,8 +122,8 @@ export function Today() {
               dot: 'bg-[#ff9d5c]',
             },
             {
-              minutes: READY,
-              label: m.d_ready({ time: duration(READY) }),
+              minutes: ready,
+              label: m.d_ready({ time: duration(ready) }),
               fill: 'bg-linear-to-r from-[#35d07f] to-[#b8ff6a]',
               dot: 'bg-[#b8ff6a]',
             },

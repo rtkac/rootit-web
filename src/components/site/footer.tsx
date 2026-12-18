@@ -11,6 +11,9 @@ export function Footer() {
   return (
     <footer className="mx-auto flex max-w-5xl flex-col items-center gap-4 px-6 py-12 text-center">
       <div className="flex flex-wrap items-center justify-center gap-x-6">
+        <Link to="/blog/how-to-stop-doomscrolling" className={link}>
+          {m.nav_blog()}
+        </Link>
         <Link to="/privacy" className={link}>
           {m.footer_privacy()}
         </Link>
@@ -27,7 +30,7 @@ export function Footer() {
           {m.footer_contact()}: {SITE.email}
         </a>
       </div>
-      <LocaleLinks className="flex" />
+      <LocaleLinks />
       <p className="caption-5 text-muted">© 2026 Rootit. {m.footer_rights()}</p>
     </footer>
   )
