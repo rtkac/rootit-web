@@ -17,7 +17,7 @@ const WIDTH = 390
 const DEFAULT = 15
 const EARNED = 10
 const BEFORE = 30
-const DONE_TODAY = TODAY.filter((e) => e.done).reduce((sum, e) => sum + e.minutes, 0)
+export const DONE_TODAY = TODAY.filter((e) => e.done).reduce((sum, e) => sum + e.minutes, 0)
 
 export type Scene = 'today' | 'earn' | 'length' | 'timer' | 'done' | 'after'
 const STEPS: { id: Scene; ms: number }[] = [
@@ -29,7 +29,7 @@ const STEPS: { id: Scene; ms: number }[] = [
   { id: 'after', ms: 2200 },
 ]
 
-type Text = (typeof CLIP)['en']
+export type ClipText = (typeof CLIP)['en']
 const fill = (text: string, values: Record<string, string>) => text.replace(/{{(\w+)}}/g, (_, key) => values[key])
 
 const amber = 'bg-linear-135 from-[#ffc15e] to-[#ff8a5b] text-[#1b1006] shadow-[0_10px_32px_rgba(255,150,80,0.32)]'
@@ -67,8 +67,22 @@ const ACTIVITIES = [
   ['journal', 'journal', mind],
   ['breathe', 'breathe', mind],
 ] as const
+export type ActivityId = (typeof ACTIVITIES)[number][0]
+export { ACTIVITIES }
 
-function Earn({ t }: { t: Text }) {
+/** The Earn screen. The clip shows every activity; a demo may pass fewer, the one category they are in and a tap handler. */
+export function Earn({
+  t,
+  activities = ACTIVITIES,
+  only,
+  onPick,
+}: {
+  t: ClipText
+  activities?: readonly (typeof ACTIVITIES)[number][]
+  /** The one category that can be used: it is selected and the others are dimmed. Without it, All is selected. */
+  only?: keyof ClipText['categories']
+  onPick?: (id: ActivityId) => void
+}) {
   return (
     <div className="app-bg absolute inset-0 animate-in overflow-hidden px-[24px] pt-[63px] duration-[350ms] slide-in-from-right">
       <span className={cn(round, 'size-[44px] border-[#fff]/[.14] bg-[#fff]/[.07]')}>
@@ -76,13 +90,14 @@ function Earn({ t }: { t: Text }) {
       </span>
       <p className="mx-[4px] mt-[18px] text-[36px] leading-[39px] font-light tracking-[-1.1px]">{t.earnTitle}</p>
       <p className="mx-[4px] mt-[8px] text-[15px] leading-[19px] text-[#f2f7f3]/[.72]">{t.earnSub}</p>
-      <div className="-mx-[24px] mt-[20px] flex gap-[8px] overflow-hidden px-[24px]">
-        {CATEGORIES.map(([id, count], i) => (
+      <div className="-mx-[24px] mt-[20px] flex [scrollbar-width:none] gap-[8px] overflow-x-auto px-[24px]">
+        {CATEGORIES.map(([id, count]) => (
           <span
             key={id}
+            aria-disabled={only && id !== only ? true : undefined}
             className={cn(
-              'flex h-[44px] shrink-0 items-center gap-[8px] rounded-[22px] px-[16px] text-[14px]',
-              i === 0
+              'flex h-[44px] shrink-0 items-center gap-[8px] rounded-[22px] px-[16px] text-[14px] aria-disabled:opacity-40',
+              id === (only ?? 'all')
                 ? 'border-[1.5px] border-[#8dffb8] bg-[#8dffb8]/[.16] font-semibold'
                 : 'border border-[#fff]/[.14] bg-[#fff]/[.07] font-medium',
             )}
@@ -91,7 +106,7 @@ function Earn({ t }: { t: Text }) {
             <span
               className={cn(
                 'flex h-[20px] min-w-[20px] items-center justify-center rounded-[10px] px-[6px] text-[11px] font-semibold',
-                i === 0 ? 'bg-[#8dffb8] text-[#06140c]' : 'bg-[#fff]/[.12] text-[#f2f7f3]/[.78]',
+                id === (only ?? 'all') ? 'bg-[#8dffb8] text-[#06140c]' : 'bg-[#fff]/[.12] text-[#f2f7f3]/[.78]',
               )}
             >
               {count}
@@ -100,9 +115,11 @@ function Earn({ t }: { t: Text }) {
         ))}
       </div>
       <div className="mt-[18px] grid grid-cols-3 gap-[10px]">
-        {ACTIVITIES.map(([id, art, tint]) => (
-          <span
+        {activities.map(([id, art, tint]) => (
+          <button
+            type="button"
             key={id}
+            onClick={() => onPick?.(id)}
             className="flex h-[128px] flex-col items-center justify-between rounded-[24px] border border-[#fff]/[.11] bg-[#fff]/[.06] px-[6px] pt-[12px] pb-[10px]"
           >
             <span className={cn(round, tint, 'size-[60px] border-[#fff]/[.12]')}>
@@ -111,7 +128,7 @@ function Earn({ t }: { t: Text }) {
             <span className="flex min-h-[34px] items-center text-center text-[14px] leading-[17px] font-semibold tracking-[-0.1px]">
               {t.activities[id]}
             </span>
-          </span>
+          </button>
         ))}
       </div>
     </div>
@@ -119,7 +136,7 @@ function Earn({ t }: { t: Text }) {
 }
 
 /** Follows the target in `ms`, easing out: the dial wheel turning to a picked length. */
-function useTween(target: number, ms: number) {
+export function useTween(target: number, ms: number) {
   const [value, setValue] = useState(target)
   const shown = useRef(target)
 
@@ -181,9 +198,8 @@ function Dial({ value }: { value: number }) {
   )
 }
 
-function Length({ t, playing }: { t: Text; playing: boolean }) {
+function ClipLength({ t, playing }: { t: ClipText; playing: boolean }) {
   const [picked, setPicked] = useState(DEFAULT)
-  const wheel = useTween(picked, 380)
 
   useEffect(() => {
     if (!playing) return
@@ -193,9 +209,55 @@ function Length({ t, playing }: { t: Text; playing: boolean }) {
 
   return (
     <>
-      <div className="absolute inset-0 animate-in bg-[#000]/60 duration-300 fade-in-0" />
+      <Length t={t} art="walk" name={t.activities.walk} question={t.howLong} picked={picked} />
+      {playing && picked === DEFAULT && <Touch x={87} y={290} after={800} />}
+      {playing && <Touch x={195} y={734} after={2000} />}
+    </>
+  )
+}
+
+const LENGTHS = [10, 15, 30, 45, 60]
+
+export function Length({
+  t,
+  art,
+  name,
+  question,
+  picked,
+  max = 90,
+  closing,
+  onPick,
+  onStart,
+  onClose,
+}: {
+  t: ClipText
+  art: string
+  name: string
+  question: string
+  picked: number
+  /** The most minutes one timer of this activity may have. */
+  max?: number
+  /** Slides the sheet back down and fades the dimming out. */
+  closing?: boolean
+  onPick?: (minutes: number) => void
+  onStart?: () => void
+  onClose?: () => void
+}) {
+  const wheel = useTween(picked, 380)
+
+  return (
+    <>
       <div
-        className="absolute inset-x-0 top-[65px] bottom-0 animate-in overflow-hidden rounded-t-[32px] border border-[#fff]/[.12] duration-500 slide-in-from-bottom"
+        className={cn(
+          'absolute inset-0 animate-in bg-[#000]/60 duration-300 fade-in-0',
+          closing && 'animate-out fade-out-0 fill-mode-forwards',
+        )}
+      />
+      <div
+        className={cn(
+          'absolute inset-x-0 top-[65px] bottom-0 animate-in overflow-hidden rounded-t-[32px] border border-[#fff]/[.12] duration-500 slide-in-from-bottom',
+          closing && 'animate-out duration-[400ms] fill-mode-forwards slide-out-to-bottom',
+        )}
         style={{ background: 'linear-gradient(180deg, #132219 0%, #0e1813 45%)' }}
       >
         <div
@@ -205,21 +267,29 @@ function Length({ t, playing }: { t: Text; playing: boolean }) {
         <span className="absolute top-[9px] left-[173px] h-[5px] w-[44px] rounded-full bg-[#fff]/40" />
         <div className="absolute inset-x-[16px] top-[24px] flex h-[44px] items-center justify-center gap-[8px] text-[15px] font-medium">
           <span className={cn(round, 'size-[28px] border-[#8dffb8]/35 bg-[#8dffb8]/[.12]')}>
-            <img src={icon('walk')} alt="" width={18} height={18} />
+            <img src={icon(art)} alt="" width={18} height={18} />
           </span>
-          {t.activities.walk}
-          <span className={cn(round, 'absolute top-0 right-0 size-[44px] border-[#fff]/[.16] bg-[#fff]/[.08]')}>
+          {name}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t.notNow}
+            className={cn(round, 'absolute top-0 right-0 size-[44px] border-[#fff]/[.16] bg-[#fff]/[.08]')}
+          >
             <Svg d="M6 6l12 12M18 6L6 18" size={16} width={2.2} />
-          </span>
+          </button>
         </div>
         <p className="absolute inset-x-[32px] top-[96px] text-center text-[29px] leading-[34px] font-medium tracking-[-0.6px]">
-          {t.howLong}
+          {question}
         </p>
         <div className="absolute inset-x-0 top-[200px] flex justify-center">
           <div className="flex gap-[2px] rounded-[24px] border border-[#fff]/10 bg-[#fff]/[.06] p-[4px]">
-            {[10, 15, 30, 45, 60].map((n) => (
-              <span
+            {LENGTHS.filter((n) => n <= max).map((n) => (
+              <button
+                type="button"
                 key={n}
+                onClick={() => onPick?.(n)}
+                aria-pressed={n === picked}
                 className={cn(
                   'flex h-[38px] min-w-[52px] items-center justify-center rounded-[19px] border text-[14px]',
                   n === picked
@@ -228,7 +298,7 @@ function Length({ t, playing }: { t: Text; playing: boolean }) {
                 )}
               >
                 {n}
-              </span>
+              </button>
             ))}
           </div>
         </div>
@@ -239,7 +309,7 @@ function Length({ t, playing }: { t: Text; playing: boolean }) {
             unit="text-[22px] text-[#f2f7f3]/[.78]"
           />
         </p>
-        <p className="absolute inset-x-0 top-[382px] text-center text-[14px] text-[#f2f7f3]/60">{fill(t.upTo, { time: duration(90) })}</p>
+        <p className="absolute inset-x-0 top-[382px] text-center text-[14px] text-[#f2f7f3]/60">{fill(t.upTo, { time: duration(max) })}</p>
         <Dial value={wheel} />
         <div className="absolute inset-x-0 top-[572px] flex justify-center">
           <span className="flex h-[44px] items-center gap-[8px] rounded-[22px] border border-[#ffc15e]/30 bg-[#ffc15e]/[.08] px-[18px] text-[14px] whitespace-pre text-[#f2f7f3]/[.82]">
@@ -252,15 +322,23 @@ function Length({ t, playing }: { t: Text; playing: boolean }) {
           </span>
         </div>
         <div className="absolute inset-x-0 top-[640px] flex flex-col items-center">
-          <span className={cn(amber, 'flex h-[56px] items-center gap-[10px] rounded-full px-[26px] text-[17px] font-semibold')}>
+          <button
+            type="button"
+            onClick={onStart}
+            className={cn(amber, 'flex h-[56px] items-center gap-[10px] rounded-full px-[26px] text-[17px] font-semibold')}
+          >
             {t.startTimer}
             <Svg d="M5 12h14M13 6l6 6-6 6" size={18} width={2.2} />
-          </span>
-          <span className="mt-[12px] flex h-[38px] items-center text-[15px] font-medium text-[#f2f7f3]/[.72]">{t.notNow}</span>
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            className="mt-[12px] flex h-[38px] items-center text-[15px] font-medium text-[#f2f7f3]/[.72]"
+          >
+            {t.notNow}
+          </button>
         </div>
       </div>
-      {playing && picked === DEFAULT && <Touch x={87} y={290} after={800} />}
-      {playing && <Touch x={195} y={734} after={2000} />}
     </>
   )
 }
@@ -282,17 +360,37 @@ const SPARKS = Array.from({ length: 18 }, (_, i) => {
   }
 })
 
-function Timer({ t, part, done, closing }: { t: Text; part: number; done: boolean; closing: boolean }) {
-  const left = Math.ceil((1 - part) * EARNED * 60)
+export function Timer({
+  t,
+  art = 'walk',
+  name = t.activities.walk,
+  minutes = EARNED,
+  earnedToday = DONE_TODAY + EARNED,
+  part,
+  done,
+  closing,
+  onFinish,
+}: {
+  t: ClipText
+  art?: string
+  name?: string
+  minutes?: number
+  earnedToday?: number
+  part: number
+  done: boolean
+  closing: boolean
+  onFinish?: () => void
+}) {
+  const left = Math.ceil((1 - part) * minutes * 60)
   const dash = { strokeDasharray: CIRC, strokeDashoffset: CIRC * (1 - part), strokeLinecap: 'round' as const }
   return (
     <div className={cn('app-bg absolute inset-0', closing && 'animate-out duration-[400ms] fill-mode-forwards slide-out-to-bottom')}>
       <div className="absolute inset-x-0 top-[75px] flex justify-center">
         <span className="flex h-[36px] items-center gap-[8px] rounded-[18px] border border-[#fff]/[.14] bg-[#fff]/[.08] pr-[14px] pl-[6px] text-[13px]">
           <span className={cn(round, 'size-[26px] border-[#8dffb8]/35 bg-[#8dffb8]/[.12]')}>
-            <img src={icon('walk')} alt="" width={17} height={17} />
+            <img src={icon(art)} alt="" width={17} height={17} />
           </span>
-          {t.activities.walk} · {done ? t.complete : duration(EARNED)}
+          {name} · {done ? t.complete : duration(minutes)}
         </span>
       </div>
       <div
@@ -349,22 +447,24 @@ function Timer({ t, part, done, closing }: { t: Text; part: number; done: boolea
             <span className="flex h-[52px] items-center gap-[10px] rounded-[26px] border border-[#ffc15e]/45 bg-[#ffc15e]/[.12] px-[22px] text-[16px] whitespace-pre text-[#f2f7f3]/[.86] shadow-[0_0_28px_rgba(255,193,94,0.18)]">
               <img src={icon('coin')} alt="" width={24} height={24} />
               <span>
-                <span className="font-bold text-[#ffc15e]">+{duration(EARNED)}</span>
+                <span className="font-bold text-[#ffc15e]">+{duration(minutes)}</span>
                 {t.added}
               </span>
             </span>
           </div>
           <p className="absolute inset-x-[24px] top-[599px] text-center text-[14px] text-[#f2f7f3]/[.74]">
-            {fill(t.todayTotal, { time: duration(DONE_TODAY + EARNED) })}
+            {fill(t.todayTotal, { time: duration(earnedToday) })}
           </p>
-          <span
+          <button
+            type="button"
+            onClick={onFinish}
             className={cn(
               amber,
               'absolute inset-x-[24px] bottom-[56px] flex h-[56px] items-center justify-center rounded-full text-[17px] font-semibold',
             )}
           >
             {t.finish}
-          </span>
+          </button>
         </>
       ) : (
         <>
@@ -372,7 +472,7 @@ function Timer({ t, part, done, closing }: { t: Text; part: number; done: boolea
             <span className="flex h-[44px] items-center gap-[8px] rounded-[22px] border border-[#ffc15e]/30 bg-[#ffc15e]/[.08] px-[18px] text-[14px] text-[#f2f7f3]/[.82]">
               <img src={icon('coin')} alt="" width={18} height={18} />
               <span className="font-semibold text-[#ffc15e]">
-                {fill(t.earnedOf, { earned: duration(Math.floor(part * EARNED)), total: duration(EARNED) })}
+                {fill(t.earnedOf, { earned: duration(Math.floor(part * minutes)), total: duration(minutes) })}
               </span>
               {t.earned}
             </span>
@@ -428,7 +528,7 @@ export function AppClip({
   const [scale, setScale] = useState(0.7)
   const frame = useRef<HTMLDivElement>(null)
   const { id, ms } = STEPS[step]
-  const t: Text = CLIP[locale]
+  const t: ClipText = CLIP[locale]
   // Already updated behind the timer, so Today is right the moment it shows. The loop starts over at the old number.
   const ready = id === 'done' || id === 'after' ? BEFORE + EARNED : BEFORE
   const pushed = id === 'earn' || id === 'length'
@@ -473,7 +573,7 @@ export function AppClip({
               <TabBar tab="today" progress={1} />
             </div>
             {pushed && <Earn t={t} />}
-            {id === 'length' && <Length t={t} playing={running} />}
+            {id === 'length' && <ClipLength t={t} playing={running} />}
             {/* One element from the running timer until it has slid away after Finish. */}
             {(id === 'timer' || id === 'done' || id === 'after') && (
               <Timer t={t} part={id === 'timer' ? part : 1} done={id !== 'timer'} closing={id === 'after'} />

@@ -17,9 +17,9 @@ import { getLocale, localizeHref } from '#/paraglide/runtime'
 const PATH = '/blog/how-to-stop-doomscrolling'
 const PUBLISHED = '2026-12-18'
 
-// In the order of the text's `ideas`. `href` stays empty until that article is written; then the card turns into a link.
-const CARDS: { icon: string; color: string; href?: string }[] = [
-  { icon: 'walk', color: 'bg-butter' },
+// In the order of the text's `ideas`. `to` stays empty until that article is written; then the whole card turns into a link.
+const CARDS: { icon: string; color: string; to?: '/blog/stop-scrolling-start-moving' }[] = [
+  { icon: 'walk', color: 'bg-butter', to: '/blog/stop-scrolling-start-moving' },
   { icon: 'focus', color: 'bg-peach' },
   { icon: 'meditate', color: 'bg-lilac' },
   { icon: 'reading', color: 'bg-sky' },
@@ -114,15 +114,22 @@ function Page() {
             {t.ideas.map(([title, text], i) => {
               const card = CARDS[i]
               return (
-                <li key={title} className={`flex gap-4 rounded-3xl p-6 ${card.color}`}>
+                <li
+                  key={title}
+                  className={`relative flex gap-4 rounded-3xl p-6 ${card.color} ${card.to ? 'transition-transform hover:-translate-y-0.5 active:translate-y-0' : ''}`}
+                >
                   <img src={`/img/icons/${card.icon}.svg`} alt="" width={56} height={56} loading="lazy" className="size-14 shrink-0" />
                   <div>
                     <h3 className="heading-6">{title}</h3>
                     <p className="mt-2 body-3 text-muted">{text}</p>
-                    {card.href && (
-                      <a href={card.href} className="mt-3 inline-block button-sm text-forest underline underline-offset-4">
+                    {card.to && (
+                      // The link is stretched over the card, so a click anywhere on it opens the article.
+                      <Link
+                        to={card.to}
+                        className="mt-3 inline-block button-sm text-forest underline underline-offset-4 after:absolute after:inset-0 after:rounded-3xl"
+                      >
                         {t.living.readGuide}
-                      </a>
+                      </Link>
                     )}
                   </div>
                 </li>
