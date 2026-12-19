@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as BlogHowToStopDoomscrollingRouteImport } from './routes/blog/how-to-stop-doomscrolling'
+import { Route as BlogStopScrollingStartMovingRouteImport } from './routes/blog/stop-scrolling-start-moving'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,18 +36,26 @@ const BlogHowToStopDoomscrollingRoute =
     path: '/blog/how-to-stop-doomscrolling',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogStopScrollingStartMovingRoute =
+  BlogStopScrollingStartMovingRouteImport.update({
+    id: '/blog/stop-scrolling-start-moving',
+    path: '/blog/stop-scrolling-start-moving',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/blog/how-to-stop-doomscrolling': typeof BlogHowToStopDoomscrollingRoute
+  '/blog/stop-scrolling-start-moving': typeof BlogStopScrollingStartMovingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/blog/how-to-stop-doomscrolling': typeof BlogHowToStopDoomscrollingRoute
+  '/blog/stop-scrolling-start-moving': typeof BlogStopScrollingStartMovingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -54,14 +63,30 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/blog/how-to-stop-doomscrolling': typeof BlogHowToStopDoomscrollingRoute
+  '/blog/stop-scrolling-start-moving': typeof BlogStopScrollingStartMovingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/privacy' | '/terms' | '/blog/how-to-stop-doomscrolling'
+  fullPaths:
+    | '/'
+    | '/privacy'
+    | '/terms'
+    | '/blog/how-to-stop-doomscrolling'
+    | '/blog/stop-scrolling-start-moving'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/privacy' | '/terms' | '/blog/how-to-stop-doomscrolling'
+  to:
+    | '/'
+    | '/privacy'
+    | '/terms'
+    | '/blog/how-to-stop-doomscrolling'
+    | '/blog/stop-scrolling-start-moving'
   id:
-    '__root__' | '/' | '/privacy' | '/terms' | '/blog/how-to-stop-doomscrolling'
+    | '__root__'
+    | '/'
+    | '/privacy'
+    | '/terms'
+    | '/blog/how-to-stop-doomscrolling'
+    | '/blog/stop-scrolling-start-moving'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -69,6 +94,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
   BlogHowToStopDoomscrollingRoute: typeof BlogHowToStopDoomscrollingRoute
+  BlogStopScrollingStartMovingRoute: typeof BlogStopScrollingStartMovingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -101,6 +127,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogHowToStopDoomscrollingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/stop-scrolling-start-moving': {
+      id: '/blog/stop-scrolling-start-moving'
+      path: '/blog/stop-scrolling-start-moving'
+      fullPath: '/blog/stop-scrolling-start-moving'
+      preLoaderRoute: typeof BlogStopScrollingStartMovingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -109,6 +142,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
   BlogHowToStopDoomscrollingRoute: BlogHowToStopDoomscrollingRoute,
+  BlogStopScrollingStartMovingRoute: BlogStopScrollingStartMovingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -51,7 +51,7 @@ const en: Article = {
       'Charge your phone in another room.',
       'Move the apps you lose time in off your home screen, or log out of them.',
       'Turn your screen gray. On iPhone, go to Settings, Accessibility, Display & Text Size, Color Filters and choose Grayscale.',
-      'Set a daily limit under Settings, Screen Time, App Limits.',
+      'Set a daily limit under Settings, Screen Time, App Limits (called Time Allowances on iOS 27).',
       'Decide what you will do instead before you feel like scrolling.',
     ],
     after:
@@ -65,7 +65,7 @@ const en: Article = {
   ideas: [
     [
       'Start moving',
-      'A walk is the easiest one to begin with. You need shoes and a door. Leave the phone in your pocket and see how far ten minutes takes you.',
+      'A walk is the easiest one to begin with. All you need is a pair of shoes. Leave the phone in your pocket and see how far ten minutes takes you.',
     ],
     [
       'Start focusing',
@@ -184,7 +184,7 @@ const ru: Article = {
       'Заряжай телефон в другой комнате.',
       'Убери приложения, в которых пропадает время, с главного экрана или выйди из аккаунтов.',
       'Сделай экран серым. На iPhone: Настройки, Универсальный доступ, Дисплей и размер текста, Светофильтры, затем «Оттенки серого».',
-      'Поставь дневной лимит: Настройки, Экранное время, Лимиты приложений.',
+      'Поставь дневной лимит: Настройки, Экранное время, Лимиты приложений (в iOS 27 «Лимиты времени»).',
       'Реши, чем займёшься вместо ленты, ещё до того, как потянет листать.',
     ],
     after: 'Последний пункт для нас самый важный. Если просто убрать телефон, ты остаёшься на диване без дела, а телефон всё ещё рядом.',
@@ -197,7 +197,7 @@ const ru: Article = {
   ideas: [
     [
       'Начни двигаться',
-      'Проще всего начать с прогулки. Нужны только обувь и дверь. Оставь телефон в кармане и посмотри, как далеко можно уйти за десять минут.',
+      'Проще всего начать с прогулки. Нужна только удобная обувь. Оставь телефон в кармане и посмотри, как далеко можно уйти за десять минут.',
     ],
     [
       'Начни фокусироваться',
@@ -306,8 +306,8 @@ const cs: Article = {
     tips: [
       'Nabíjej telefon v jiné místnosti.',
       'Aplikace, ve kterých ti mizí čas, přesuň z plochy nebo se z nich odhlas.',
-      'Přepni obrazovku do šedé. Na iPhonu: Nastavení, Zpřístupnění, Zobrazení a velikost textu, Barevné filtry a zvol Odstíny šedi.',
-      'Nastav si denní limit: Nastavení, Čas u obrazovky, Limity aplikací.',
+      'Přepni obrazovku do šedé. Na iPhonu: Nastavení, Zpřístupnění, Zobrazení a velikost textu, Filtry barev a zvol Odstíny šedi.',
+      'Nastav si denní limit: Nastavení, Čas u obrazovky, Limity pro aplikace (v iOS 27 Vymezený čas).',
       'Rozhodni se, co budeš dělat místo scrollování, ještě než na něj dostaneš chuť.',
     ],
     after: 'Poslední bod je pro nás nejdůležitější. Když jen odložíš telefon, sedíš na gauči bez programu a telefon je pořád hned vedle.',
@@ -318,7 +318,10 @@ const cs: Article = {
     readGuide: 'Přečíst článek',
   },
   ideas: [
-    ['Začni se hýbat', 'Nejsnazší začátek je procházka. Stačí boty a dveře. Nech telefon v kapse a uvidíš, kam dojdeš za deset minut.'],
+    [
+      'Začni se hýbat',
+      'Nejsnazší začátek je procházka. Stačí se obout a vyrazit. Nech telefon v kapse a uvidíš, kam dojdeš za deset minut.',
+    ],
     [
       'Začni se soustředit',
       'Vyber jeden úkol a dej mu 20 minut, telefon nech v jiné místnosti. Když po něm sáhne ruka, všimni si toho a pokračuj.',
