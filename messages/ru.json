@@ -154,5 +154,13 @@
   "shop_flowers_body": "Пять видов цветов, например мак, ромашка и сирень.",
   "shop_themes": "Темы",
   "shop_themes_body": "Шесть тем, которые меняют цвета всего приложения.",
-  "nav_blog": "Блог"
+  "nav_blog": "Блог",
+  "guide_title": "Как перестать листать ленту без конца",
+  "guide_body": "Простые способы отложить телефон и идеи, чем занять освободившееся время.",
+  "guide_link": "Читать статью",
+  "qr_title": "Rootit на твоём iPhone",
+  "qr_scan": "Наведи камеру на код, чтобы открыть приложение в App Store.",
+  "qr_soon": "Приложения пока нет в App Store. Сейчас код открывает getrootit.com.",
+  "qr_label_store": "QR-код на Rootit в App Store",
+  "qr_label_site": "QR-код на getrootit.com"
 }

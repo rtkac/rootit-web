@@ -140,7 +140,7 @@ function Page() {
           <h2 className={h2}>{t.earn.title}</h2>
           {paragraphs(t.earn.body)}
           <AppClip locale={locale} {...t.clip} />
-          <StoreQr text={t.qr} />
+          <StoreQr />
 
           <h2 className={h2}>{t.week.title}</h2>
           {paragraphs(t.week.body)}

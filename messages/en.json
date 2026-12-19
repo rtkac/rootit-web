@@ -152,5 +152,13 @@
   "shop_flowers_body": "Five blooms, such as poppy, daisy and lilac.",
   "shop_themes": "Themes",
   "shop_themes_body": "Six themes that change the colors of the whole app.",
-  "nav_blog": "Blog"
+  "nav_blog": "Blog",
+  "guide_title": "How to stop doomscrolling",
+  "guide_body": "Simple ways to put the phone down, and ideas for what to do with the time you get back.",
+  "guide_link": "Read the guide",
+  "qr_title": "Get Rootit on your iPhone",
+  "qr_scan": "Point your camera at the code to open it in the App Store.",
+  "qr_soon": "The app is not in the App Store yet. For now the code opens getrootit.com.",
+  "qr_label_store": "QR code for Rootit on the App Store",
+  "qr_label_site": "QR code for getrootit.com"
 }
