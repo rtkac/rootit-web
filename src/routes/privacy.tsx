@@ -241,9 +241,6 @@ const SECTIONS: LegalSection[] = [
 ]
 
 export const Route = createFileRoute('/privacy')({
-  head: () => {
-    const head = pageHead('/privacy', 'Privacy Policy | Rootit', 'How Rootit handles your data.')
-    return { ...head, meta: [...head.meta, { name: 'robots', content: 'noindex' }] }
-  },
+  head: () => pageHead('/privacy', 'Privacy Policy | Rootit', 'How Rootit handles your data.'),
   component: () => <Legal title="Privacy Policy" updated="December 14, 2026" sections={SECTIONS} />,
 })
