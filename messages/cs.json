@@ -154,5 +154,13 @@
   "shop_flowers_body": "Pět druhů květů, třeba mák, kopretina a šeřík.",
   "shop_themes": "Motivy",
   "shop_themes_body": "Šest motivů, které mění barvy celé aplikace.",
-  "nav_blog": "Blog"
+  "nav_blog": "Blog",
+  "guide_title": "Jak přestat s doomscrollingem",
+  "guide_body": "Jednoduché způsoby, jak odložit telefon, a nápady, co s časem, který tím získáš.",
+  "guide_link": "Přečíst článek",
+  "qr_title": "Rootit do tvého iPhonu",
+  "qr_scan": "Namiř fotoaparát na kód a otevře se App Store.",
+  "qr_soon": "Aplikace zatím v App Store není. Kód teď otevře getrootit.com.",
+  "qr_label_store": "QR kód na Rootit v App Store",
+  "qr_label_site": "QR kód na getrootit.com"
 }

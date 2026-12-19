@@ -1,9 +1,11 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { ArrowRightIcon } from '@phosphor-icons/react'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { Demo } from '#/components/demo/demo'
 import { Footer } from '#/components/site/footer'
 import { Garden } from '#/components/site/garden'
 import { HeroVisual } from '#/components/site/hero-visual'
 import { Nav } from '#/components/site/nav'
+import { QrCode } from '#/components/site/qr-code'
 import { Reveal } from '#/components/site/reveal'
 import { RollingHeadline } from '#/components/site/rolling-headline'
 import { Shop } from '#/components/site/shop'
@@ -190,12 +192,40 @@ function Home() {
           </Reveal>
         </section>
 
+        <section className="mx-auto max-w-3xl px-6 pb-8">
+          <Reveal>
+            <Link
+              to="/blog/how-to-stop-doomscrolling"
+              className="group flex flex-col gap-4 rounded-3xl bg-lilac p-6 transition-transform duration-500 ease-out-soft hover:-translate-y-1 active:translate-y-0 sm:flex-row sm:items-center sm:gap-6"
+            >
+              <img src="/img/icons/winddown.svg" alt="" width={80} height={80} loading="lazy" className="size-20 shrink-0" />
+              <div>
+                <h2 className="heading-5">{m.guide_title()}</h2>
+                <p className="mt-2 body-3 text-muted">{m.guide_body()}</p>
+                <span className="mt-3 inline-flex items-center gap-2 button-sm text-forest">
+                  {m.guide_link()}
+                  <ArrowRightIcon
+                    aria-hidden
+                    weight="bold"
+                    className="transition-transform duration-500 ease-out-soft group-hover:translate-x-1"
+                  />
+                </span>
+              </div>
+            </Link>
+          </Reveal>
+        </section>
+
         <section className="mx-auto max-w-5xl px-2 py-16 sm:px-6">
           <Reveal className="flex flex-col items-center gap-6 overflow-hidden rounded-4xl bg-sky px-6 pt-16 pb-8 text-center">
             <h2 className={title}>{m.final_title()}</h2>
             <p className="max-w-[560px] title-2 text-muted">{m.final_body()}</p>
             <StoreButton />
             <p className="body-6 text-muted">{m.hero_note()}</p>
+            {/* Desktop only: a phone cannot scan its own screen, and has the button above. */}
+            <div className="hidden flex-col items-center gap-3 md:flex">
+              <QrCode className="size-32" />
+              <p className="max-w-[320px] caption-2 text-muted">{SITE.appStoreUrl ? m.qr_scan() : m.qr_soon()}</p>
+            </div>
             <Garden />
           </Reveal>
         </section>

@@ -329,7 +329,7 @@ function Page() {
           </section>
 
           {/* The store card's words are the same in every article. */}
-          <StoreQr text={ARTICLE[locale].qr} />
+          <StoreQr />
 
           <section className={section}>
             <h2 className={h2}>{t.faqTitle}</h2>

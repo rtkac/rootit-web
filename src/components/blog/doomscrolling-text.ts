@@ -16,7 +16,6 @@ export type Article = {
   ideas: [string, string][]
   earn: { title: string; body: string[] }
   clip: { captions: Record<Scene, string>; play: string; pause: string }
-  qr: { title: string; scan: string; soon: string; qrStore: string; qrSite: string }
   week: { title: string; body: string[] }
   faqTitle: string
   faq: [string, string][]
@@ -110,13 +109,6 @@ const en: Article = {
     },
     play: 'Play the animation',
     pause: 'Pause the animation',
-  },
-  qr: {
-    title: 'Get Rootit on your iPhone',
-    scan: 'Point your camera at the code to open it in the App Store.',
-    soon: 'The app is not in the App Store yet. For now the code opens getrootit.com.',
-    qrStore: 'QR code for Rootit on the App Store',
-    qrSite: 'QR code for getrootit.com',
   },
   week: {
     title: 'A first week you can manage',
@@ -233,13 +225,6 @@ const ru: Article = {
     },
     play: 'Запустить анимацию',
     pause: 'Остановить анимацию',
-  },
-  qr: {
-    title: 'Rootit на твоём iPhone',
-    scan: 'Наведи камеру на код, чтобы открыть приложение в App Store.',
-    soon: 'Приложения пока нет в App Store. Сейчас код открывает getrootit.com.',
-    qrStore: 'QR-код на Rootit в App Store',
-    qrSite: 'QR-код на getrootit.com',
   },
   week: {
     title: 'Первая неделя без подвигов',
@@ -359,13 +344,6 @@ const cs: Article = {
     },
     play: 'Spustit animaci',
     pause: 'Zastavit animaci',
-  },
-  qr: {
-    title: 'Rootit do tvého iPhonu',
-    scan: 'Namiř fotoaparát na kód a otevře se App Store.',
-    soon: 'Aplikace zatím v App Store není. Kód teď otevře getrootit.com.',
-    qrStore: 'QR kód na Rootit v App Store',
-    qrSite: 'QR kód na getrootit.com',
   },
   week: {
     title: 'První týden, který se dá zvládnout',
