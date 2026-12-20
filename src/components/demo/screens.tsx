@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from 'react'
+
 import { cn } from '#/lib/utils'
 import { m } from '#/paraglide/messages'
 import { getLocale } from '#/paraglide/runtime'
@@ -9,16 +11,27 @@ import { Button, CapCard, DayBar, Duration, Svg, duration, glass, muted } from '
 const scroll = 'phone-scroll absolute inset-0 px-[24px] pt-[62px] pb-[130px]'
 const ACCENT = 'text-[#8dffb8]'
 
+// The pages are prerendered at build time, so the visitor's time is read only after hydration.
+const subscribe = () => () => {}
+function useNow<T>(read: (now: Date) => T, prerendered: T) {
+  return useSyncExternalStore(
+    subscribe,
+    () => read(new Date()),
+    () => prerendered,
+  )
+}
+
 // As the app: morning until noon, afternoon until six.
-function greeting() {
-  const hour = new Date().getHours()
+function useGreeting() {
+  const hour = useNow((now) => now.getHours(), 9)
   return hour < 12 ? m.d_morning() : hour < 18 ? m.d_afternoon() : m.d_greeting()
 }
 
-function tomorrowDate() {
-  const day = new Date()
-  day.setDate(day.getDate() + 1)
-  return new Intl.DateTimeFormat(getLocale(), { weekday: 'short', month: 'short', day: 'numeric' }).format(day)
+function useTomorrowDate() {
+  return useNow((day) => {
+    day.setDate(day.getDate() + 1)
+    return new Intl.DateTimeFormat(getLocale(), { weekday: 'short', month: 'short', day: 'numeric' }).format(day)
+  }, '')
 }
 
 // The sample times on a 24 hour clock, written as iOS does in the screenshots: 08:00 in English and Russian, 8:00 in
@@ -79,13 +92,14 @@ const Section = ({ title, summary }: { title: string; summary: string }) => (
 )
 
 export function Today({ ready = READY, later = LATER, stage = PLANT_STAGE }: { ready?: number; later?: number; stage?: PlantStage }) {
+  const greeting = useGreeting()
   const done = TODAY.filter((e) => e.done).length
   return (
     <div className={scroll}>
       <div className="flex items-center justify-between gap-2">
         <div>
           {/* The name in the hero screenshots */}
-          <p className={cn('text-[14px]', muted)}>{greeting()}, Buddy</p>
+          <p className={cn('text-[14px]', muted)}>{greeting}, Buddy</p>
           <p className="text-[22px] font-medium tracking-[-0.3px]">{m.d_growing()}</p>
         </div>
         {/* The plant shop: a flower pot with a sprout */}
@@ -158,6 +172,7 @@ export function Today({ ready = READY, later = LATER, stage = PLANT_STAGE }: { r
 }
 
 export function Plan() {
+  const tomorrow = useTomorrowDate()
   const total = TOMORROW.reduce((sum, e) => sum + e.minutes, 0)
   return (
     <div className={scroll}>
@@ -166,7 +181,7 @@ export function Plan() {
       <div className="mt-[18px]">
         <CapCard label={m.d_planned()} minutes={total} />
       </div>
-      <Section title={m.d_tomorrow()} summary={`${tomorrowDate()} · ${m.d_activities({ n: TOMORROW.length })}`} />
+      <Section title={m.d_tomorrow()} summary={[tomorrow, m.d_activities({ n: TOMORROW.length })].filter(Boolean).join(' · ')} />
       <ul className="flex flex-col gap-[10px]">
         {TOMORROW.map((e) => (
           <Row key={e.id} entry={e}>
