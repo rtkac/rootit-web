@@ -28,7 +28,14 @@
       "focus": "Focus",
       "meditate": "Meditate",
       "journal": "Journal",
-      "breathe": "Breathe"
+      "breathe": "Breathe",
+      "draw": "Draw or craft",
+      "work": "Work",
+      "reading": "Reading",
+      "study": "Study",
+      "practice": "Practice",
+      "language": "Language",
+      "music": "Music"
     },
     "complete": "complete",
     "left": "left",
@@ -71,7 +78,14 @@
       "focus": "Фокус",
       "meditate": "Медитация",
       "journal": "Дневник",
-      "breathe": "Дыхание"
+      "breathe": "Дыхание",
+      "draw": "Рисование и поделки",
+      "work": "Работа",
+      "reading": "Чтение",
+      "study": "Учёба",
+      "practice": "Практика",
+      "language": "Язык",
+      "music": "Музыка"
     },
     "complete": "завершено",
     "left": "осталось",
@@ -114,7 +128,14 @@
       "focus": "Soustředění",
       "meditate": "Meditace",
       "journal": "Deník",
-      "breathe": "Dýchání"
+      "breathe": "Dýchání",
+      "draw": "Kreslení a tvoření",
+      "work": "Práce",
+      "reading": "Čtení",
+      "study": "Učení",
+      "practice": "Cvičení",
+      "language": "Jazyk",
+      "music": "Hudba"
     },
     "complete": "hotovo",
     "left": "zbývá",

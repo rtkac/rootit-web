@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as BlogHowToFocusAndStopScrollingRouteImport } from './routes/blog/how-to-focus-and-stop-scrolling'
 import { Route as BlogHowToStopDoomscrollingRouteImport } from './routes/blog/how-to-stop-doomscrolling'
 import { Route as BlogStopScrollingStartMovingRouteImport } from './routes/blog/stop-scrolling-start-moving'
 
@@ -30,6 +31,12 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogHowToFocusAndStopScrollingRoute =
+  BlogHowToFocusAndStopScrollingRouteImport.update({
+    id: '/blog/how-to-focus-and-stop-scrolling',
+    path: '/blog/how-to-focus-and-stop-scrolling',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogHowToStopDoomscrollingRoute =
   BlogHowToStopDoomscrollingRouteImport.update({
     id: '/blog/how-to-stop-doomscrolling',
@@ -47,6 +54,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
+  '/blog/how-to-focus-and-stop-scrolling': typeof BlogHowToFocusAndStopScrollingRoute
   '/blog/how-to-stop-doomscrolling': typeof BlogHowToStopDoomscrollingRoute
   '/blog/stop-scrolling-start-moving': typeof BlogStopScrollingStartMovingRoute
 }
@@ -54,6 +62,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
+  '/blog/how-to-focus-and-stop-scrolling': typeof BlogHowToFocusAndStopScrollingRoute
   '/blog/how-to-stop-doomscrolling': typeof BlogHowToStopDoomscrollingRoute
   '/blog/stop-scrolling-start-moving': typeof BlogStopScrollingStartMovingRoute
 }
@@ -62,6 +71,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
+  '/blog/how-to-focus-and-stop-scrolling': typeof BlogHowToFocusAndStopScrollingRoute
   '/blog/how-to-stop-doomscrolling': typeof BlogHowToStopDoomscrollingRoute
   '/blog/stop-scrolling-start-moving': typeof BlogStopScrollingStartMovingRoute
 }
@@ -71,6 +81,7 @@ export interface FileRouteTypes {
     | '/'
     | '/privacy'
     | '/terms'
+    | '/blog/how-to-focus-and-stop-scrolling'
     | '/blog/how-to-stop-doomscrolling'
     | '/blog/stop-scrolling-start-moving'
   fileRoutesByTo: FileRoutesByTo
@@ -78,6 +89,7 @@ export interface FileRouteTypes {
     | '/'
     | '/privacy'
     | '/terms'
+    | '/blog/how-to-focus-and-stop-scrolling'
     | '/blog/how-to-stop-doomscrolling'
     | '/blog/stop-scrolling-start-moving'
   id:
@@ -85,6 +97,7 @@ export interface FileRouteTypes {
     | '/'
     | '/privacy'
     | '/terms'
+    | '/blog/how-to-focus-and-stop-scrolling'
     | '/blog/how-to-stop-doomscrolling'
     | '/blog/stop-scrolling-start-moving'
   fileRoutesById: FileRoutesById
@@ -93,6 +106,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
+  BlogHowToFocusAndStopScrollingRoute: typeof BlogHowToFocusAndStopScrollingRoute
   BlogHowToStopDoomscrollingRoute: typeof BlogHowToStopDoomscrollingRoute
   BlogStopScrollingStartMovingRoute: typeof BlogStopScrollingStartMovingRoute
 }
@@ -120,6 +134,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/how-to-focus-and-stop-scrolling': {
+      id: '/blog/how-to-focus-and-stop-scrolling'
+      path: '/blog/how-to-focus-and-stop-scrolling'
+      fullPath: '/blog/how-to-focus-and-stop-scrolling'
+      preLoaderRoute: typeof BlogHowToFocusAndStopScrollingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/how-to-stop-doomscrolling': {
       id: '/blog/how-to-stop-doomscrolling'
       path: '/blog/how-to-stop-doomscrolling'
@@ -141,6 +162,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
+  BlogHowToFocusAndStopScrollingRoute: BlogHowToFocusAndStopScrollingRoute,
   BlogHowToStopDoomscrollingRoute: BlogHowToStopDoomscrollingRoute,
   BlogStopScrollingStartMovingRoute: BlogStopScrollingStartMovingRoute,
 }

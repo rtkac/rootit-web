@@ -2,7 +2,8 @@ import { BrainIcon, ClockIcon, MoonIcon, SmileyIcon, WindIcon } from '@phosphor-
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useRef } from 'react'
 
-import { MoveDemo } from '#/components/blog/move-demo'
+import { ACTIVITIES } from '#/components/blog/app-clip'
+import { EarnDemo } from '#/components/blog/earn-demo'
 import { MOVING } from '#/components/blog/moving-text'
 import { ScrollPlant } from '#/components/blog/scroll-plant'
 import { StoreQr } from '#/components/blog/store-qr'
@@ -36,6 +37,8 @@ const SECTIONS = [
   { id: 'try', art: 'coin' },
   { id: 'week', art: 'garden' },
 ]
+/** The demo offers only the app's Move category. */
+const MOVES = [{ category: 'move' as const, activities: ACTIVITIES.slice(0, 8) }]
 const BENEFITS = [
   { Icon: SmileyIcon, color: 'bg-butter' },
   { Icon: BrainIcon, color: 'bg-lilac' },
@@ -270,7 +273,7 @@ function Page() {
           <section id="try" className={section}>
             <h2 className={h2}>{t.demo.title}</h2>
             <p className={p}>{t.demo.lead}</p>
-            <MoveDemo locale={locale} text={t.demo} />
+            <EarnDemo locale={locale} text={t.demo} groups={MOVES} />
           </section>
 
           <section id="week" className={section}>
