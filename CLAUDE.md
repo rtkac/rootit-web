@@ -43,4 +43,4 @@ TanStack Start (React 19, Vite 8) with file-based routing in `src/routes/`, Nitr
 
 ## Deployment
 
-Netlify: `netlify.toml` runs `bun --bun run build` and publishes `dist`. Nitro uses `preset: 'netlify'`, so server rendering is emitted as a Netlify function in `.netlify/functions-internal/server`. `VITE_GA_MEASUREMENT_ID` must be set in Netlify's environment variables before a build. `backup/` holds an archived earlier demo and is not part of the build.
+Netlify: `netlify.toml` runs `bun --bun run build` and publishes `dist`. Nitro uses `preset: 'netlify'`, so server rendering is emitted as a Netlify function in `.netlify/functions-internal/server`. The pages in `INDEXED_PATHS` are also prerendered into `dist` in every language (`prerender` in `vite.config.ts`), so Netlify serves them as static files and the function only handles everything else. Anything that depends on the visitor (time, window size, storage) must be read after hydration, or it is frozen at build time. `VITE_GA_MEASUREMENT_ID` must be set in Netlify's environment variables before a build. `backup/` holds an archived earlier demo and is not part of the build.

@@ -48,8 +48,14 @@ const config = defineConfig({
       rollupConfig: { external: [/^@sentry\//] },
     }),
     tailwindcss(),
-    // Writes dist/sitemap.xml at build time from these pages; nothing is prerendered.
-    tanstackStart({ pages: sitemapPages, sitemap: { enabled: true, host: SITE.url } }),
+    // Prerenders these pages into dist, so Netlify serves them from its CDN, and writes dist/sitemap.xml from them.
+    // Anything else (unknown URLs, /ru without its slash) still goes to the server function.
+    tanstackStart({
+      pages: sitemapPages,
+      sitemap: { enabled: true, host: SITE.url },
+      // privacy.html rather than privacy/index.html: Netlify would redirect /privacy to /privacy/ for the latter.
+      prerender: { enabled: true, autoSubfolderIndex: false, autoStaticPathsDiscovery: false, crawlLinks: false, failOnError: true },
+    }),
     viteReact(),
   ],
 })
