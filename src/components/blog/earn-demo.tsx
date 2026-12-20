@@ -5,9 +5,8 @@ import { Today } from '#/components/demo/screens'
 import { StatusBar } from '#/components/demo/status-bar'
 import { TabBar } from '#/components/demo/tab-bar'
 import type { Locale } from '#/paraglide/runtime'
-import { type ActivityId, ACTIVITIES, type ClipText, DONE_TODAY, Earn, Length, Timer } from './app-clip'
+import { type Activity, type ActivityId, type CategoryId, type ClipText, DONE_TODAY, Earn, Length, Timer } from './app-clip'
 import CLIP from './clip-text.json'
-import type { MoveId, MovingArticle } from './moving-text'
 
 const WIDTH = 390
 const START_BALANCE = 30
@@ -16,18 +15,50 @@ const RUN_MS = 4000
 /** How long the sheet takes to slide down, as in its animation classes. */
 const CLOSE_MS = 400
 
-/** The app's Move category, each with the most minutes one timer may have (rootit: economy/limits.ts). */
-const MAX: Record<MoveId, number> = { walk: 90, run: 90, workout: 90, stretch: 30, 'dog-walk': 90, cycling: 120, yoga: 75, swim: 90 }
-const isMove = (id: ActivityId): id is MoveId => id in MAX
-const MOVES = ACTIVITIES.filter(([id]) => isMove(id))
+export type DemoText = {
+  label: string
+  reset: string
+  captions: Record<Step, string>
+  /** The app's "How long would you like to …?" for each activity. */
+  questions: Partial<Record<ActivityId, string>>
+}
+
+export type DemoGroup = {
+  category: CategoryId
+  activities: readonly Activity[]
+}
 
 type Step = 'pick' | 'length' | 'timer' | 'done' | 'today'
 
-/** The app's Earn flow to try, with only the activities for moving. */
-export function MoveDemo({ locale, text }: { locale: Locale; text: MovingArticle['demo'] }) {
+/** The most minutes one timer of each activity may have (rootit: economy/limits.ts). */
+const MAX: Record<ActivityId, number> = {
+  walk: 90,
+  run: 90,
+  workout: 90,
+  stretch: 30,
+  'dog-walk': 90,
+  cycling: 120,
+  yoga: 75,
+  swim: 90,
+  focus: 90,
+  meditate: 30,
+  journal: 30,
+  breathe: 15,
+  draw: 90,
+  work: 120,
+  reading: 90,
+  study: 120,
+  practice: 90,
+  language: 45,
+  music: 90,
+}
+
+/** The app's Earn flow to try, with only the categories the article is about. The first group and its first activity open it. */
+export function EarnDemo({ locale, text, groups }: { locale: Locale; text: DemoText; groups: DemoGroup[] }) {
   const t: ClipText = CLIP[locale]
   const [step, setStep] = useState<Step>('pick')
-  const [id, setId] = useState<MoveId>('walk')
+  const [category, setCategory] = useState(groups[0].category)
+  const [id, setId] = useState<ActivityId>(groups[0].activities[0][0])
   const [minutes, setMinutes] = useState(15)
   const [earned, setEarned] = useState(0)
   const [part, setPart] = useState(0)
@@ -35,7 +66,8 @@ export function MoveDemo({ locale, text }: { locale: Locale; text: MovingArticle
   const [closing, setClosing] = useState(false)
   const [scale, setScale] = useState(0.8)
   const frame = useRef<HTMLDivElement>(null)
-  const art = MOVES.find(([move]) => move === id)![1]
+  const shown = groups.find((group) => group.category === category)!
+  const art = groups.flatMap((group) => group.activities).find(([activity]) => activity === id)![1]
 
   useEffect(() => {
     const fit = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / WIDTH))
@@ -66,8 +98,8 @@ export function MoveDemo({ locale, text }: { locale: Locale; text: MovingArticle
   }, [closing])
 
   const pick = (next: ActivityId) => {
-    if (!isMove(next)) return
     setId(next)
+    // 15 is the app's default, which every activity here allows.
     setMinutes(15)
     setStep('length')
   }
@@ -80,7 +112,14 @@ export function MoveDemo({ locale, text }: { locale: Locale; text: MovingArticle
             <StatusBar />
             {(step === 'pick' || step === 'length') && (
               <div inert={step === 'length'} className="absolute inset-0">
-                <Earn t={t} activities={MOVES} only="move" onPick={pick} />
+                <Earn
+                  t={t}
+                  activities={shown.activities}
+                  selected={category}
+                  enabled={groups.map((group) => group.category)}
+                  onCategory={setCategory}
+                  onPick={pick}
+                />
               </div>
             )}
             {step === 'length' && (
@@ -88,7 +127,7 @@ export function MoveDemo({ locale, text }: { locale: Locale; text: MovingArticle
                 t={t}
                 art={art}
                 name={t.activities[id]}
-                question={text.questions[id]}
+                question={text.questions[id]!}
                 picked={minutes}
                 max={MAX[id]}
                 closing={closing}

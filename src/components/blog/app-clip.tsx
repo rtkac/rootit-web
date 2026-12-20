@@ -67,20 +67,37 @@ const ACTIVITIES = [
   ['journal', 'journal', mind],
   ['breathe', 'breathe', mind],
 ] as const
-export type ActivityId = (typeof ACTIVITIES)[number][0]
-export { ACTIVITIES }
+const learn = 'bg-[#ffc15e]/[.16]'
+/** The rest of Mind, and Learn. The clip's grid never scrolls this far, so only the demos show them. */
+const MORE_ACTIVITIES = [
+  ['draw', 'draw', mind],
+  ['work', 'work', mind],
+  ['reading', 'reading', learn],
+  ['study', 'study', learn],
+  ['practice', 'practice', learn],
+  ['language', 'language', learn],
+  ['music', 'music', learn],
+] as const
+export type Activity = (typeof ACTIVITIES)[number] | (typeof MORE_ACTIVITIES)[number]
+export type ActivityId = Activity[0]
+export type CategoryId = keyof ClipText['categories']
+export { ACTIVITIES, MORE_ACTIVITIES }
 
-/** The Earn screen. The clip shows every activity; a demo may pass fewer, the one category they are in and a tap handler. */
+/** The Earn screen. The clip shows every activity; a demo passes one category's, the categories it offers and tap handlers. */
 export function Earn({
   t,
   activities = ACTIVITIES,
-  only,
+  selected = 'all',
+  enabled,
+  onCategory,
   onPick,
 }: {
   t: ClipText
-  activities?: readonly (typeof ACTIVITIES)[number][]
-  /** The one category that can be used: it is selected and the others are dimmed. Without it, All is selected. */
-  only?: keyof ClipText['categories']
+  activities?: readonly Activity[]
+  selected?: CategoryId
+  /** The categories that can be used; the others are dimmed. Without it, none is dimmed. */
+  enabled?: CategoryId[]
+  onCategory?: (id: CategoryId) => void
   onPick?: (id: ActivityId) => void
 }) {
   return (
@@ -91,28 +108,34 @@ export function Earn({
       <p className="mx-[4px] mt-[18px] text-[36px] leading-[39px] font-light tracking-[-1.1px]">{t.earnTitle}</p>
       <p className="mx-[4px] mt-[8px] text-[15px] leading-[19px] text-[#f2f7f3]/[.72]">{t.earnSub}</p>
       <div className="-mx-[24px] mt-[20px] flex [scrollbar-width:none] gap-[8px] overflow-x-auto px-[24px]">
-        {CATEGORIES.map(([id, count]) => (
-          <span
-            key={id}
-            aria-disabled={only && id !== only ? true : undefined}
-            className={cn(
-              'flex h-[44px] shrink-0 items-center gap-[8px] rounded-[22px] px-[16px] text-[14px] aria-disabled:opacity-40',
-              id === (only ?? 'all')
-                ? 'border-[1.5px] border-[#8dffb8] bg-[#8dffb8]/[.16] font-semibold'
-                : 'border border-[#fff]/[.14] bg-[#fff]/[.07] font-medium',
-            )}
-          >
-            {t.categories[id]}
-            <span
+        {CATEGORIES.map(([id, count]) => {
+          const off = enabled && !enabled.includes(id)
+          return (
+            <button
+              type="button"
+              key={id}
+              disabled={off}
+              aria-pressed={id === selected}
+              onClick={() => onCategory?.(id)}
               className={cn(
-                'flex h-[20px] min-w-[20px] items-center justify-center rounded-[10px] px-[6px] text-[11px] font-semibold',
-                id === (only ?? 'all') ? 'bg-[#8dffb8] text-[#06140c]' : 'bg-[#fff]/[.12] text-[#f2f7f3]/[.78]',
+                'flex h-[44px] shrink-0 items-center gap-[8px] rounded-[22px] px-[16px] text-[14px] disabled:opacity-40',
+                id === selected
+                  ? 'border-[1.5px] border-[#8dffb8] bg-[#8dffb8]/[.16] font-semibold'
+                  : 'border border-[#fff]/[.14] bg-[#fff]/[.07] font-medium',
               )}
             >
-              {count}
-            </span>
-          </span>
-        ))}
+              {t.categories[id]}
+              <span
+                className={cn(
+                  'flex h-[20px] min-w-[20px] items-center justify-center rounded-[10px] px-[6px] text-[11px] font-semibold',
+                  id === selected ? 'bg-[#8dffb8] text-[#06140c]' : 'bg-[#fff]/[.12] text-[#f2f7f3]/[.78]',
+                )}
+              >
+                {count}
+              </span>
+            </button>
+          )
+        })}
       </div>
       <div className="mt-[18px] grid grid-cols-3 gap-[10px]">
         {activities.map(([id, art, tint]) => (

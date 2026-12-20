@@ -12,7 +12,14 @@ import inlang from './project.inlang/settings.json' with { type: 'json' }
 import { SITE } from './src/lib/site'
 
 /** Paths Google should index, without a language prefix. */
-const INDEXED_PATHS = ['/', '/blog/how-to-stop-doomscrolling', '/blog/stop-scrolling-start-moving', '/privacy', '/terms']
+const INDEXED_PATHS = [
+  '/',
+  '/blog/how-to-stop-doomscrolling',
+  '/blog/stop-scrolling-start-moving',
+  '/blog/how-to-focus-and-stop-scrolling',
+  '/privacy',
+  '/terms',
+]
 
 // Paraglide's url strategy, as localizeHref in src/lib/head.ts gives it: English has no prefix, the others start with /ru or /cs.
 const localize = (path: string, locale: string) => (locale === inlang.baseLocale ? path : `/${locale}${path}`)
