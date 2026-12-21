@@ -3,8 +3,12 @@ import { Fragment } from 'react'
 
 import { ConsentBanner } from '#/components/site/consent-banner'
 import { useLocale } from '#/lib/locale'
+import { SITE } from '#/lib/site'
 import { m } from '#/paraglide/messages'
 import appCss from '../styles.css?url'
+
+// Safari on iPhone shows its "Get Rootit" banner at the top of every page; no banner until the App Store link is set.
+const appStoreId = SITE.appStoreUrl.match(/\/id(\d+)/)?.[1]
 
 export const Route = createRootRoute({
   head: () => ({
@@ -13,6 +17,7 @@ export const Route = createRootRoute({
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { name: 'theme-color', content: '#fbf8f1' },
       { title: m.meta_title() },
+      ...(appStoreId ? [{ name: 'apple-itunes-app', content: `app-id=${appStoreId}` }] : []),
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
