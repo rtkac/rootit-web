@@ -18,10 +18,14 @@ const PATH = '/blog/how-to-stop-doomscrolling'
 const PUBLISHED = '2026-12-18'
 
 // In the order of the text's `ideas`. `to` stays empty until that article is written; then the whole card turns into a link.
-const CARDS: { icon: string; color: string; to?: '/blog/stop-scrolling-start-moving' | '/blog/how-to-focus-and-stop-scrolling' }[] = [
+const CARDS: {
+  icon: string
+  color: string
+  to?: '/blog/stop-scrolling-start-moving' | '/blog/how-to-focus-and-stop-scrolling' | '/blog/stop-scrolling-start-breathing'
+}[] = [
   { icon: 'walk', color: 'bg-butter', to: '/blog/stop-scrolling-start-moving' },
   { icon: 'focus', color: 'bg-peach', to: '/blog/how-to-focus-and-stop-scrolling' },
-  { icon: 'meditate', color: 'bg-lilac' },
+  { icon: 'meditate', color: 'bg-lilac', to: '/blog/stop-scrolling-start-breathing' },
   { icon: 'reading', color: 'bg-sky' },
   { icon: 'winddown', color: 'bg-mint' },
   { icon: 'call', color: 'bg-butter' },

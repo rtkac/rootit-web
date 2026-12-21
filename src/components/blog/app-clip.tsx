@@ -78,10 +78,21 @@ const MORE_ACTIVITIES = [
   ['language', 'language', learn],
   ['music', 'music', learn],
 ] as const
-export type Activity = (typeof ACTIVITIES)[number] | (typeof MORE_ACTIVITIES)[number]
+const rest = 'bg-[#ff8a5b]/[.15]'
+/** Rest, for the demos too. */
+const REST_ACTIVITIES = [
+  ['wind-down', 'winddown', rest],
+  ['nap', 'nap', rest],
+  ['tidy', 'tidy', rest],
+  ['meal', 'meal', rest],
+  ['cooking', 'cooking', rest],
+  ['family', 'family', rest],
+  ['call', 'call', rest],
+] as const
+export type Activity = (typeof ACTIVITIES)[number] | (typeof MORE_ACTIVITIES)[number] | (typeof REST_ACTIVITIES)[number]
 export type ActivityId = Activity[0]
 export type CategoryId = keyof ClipText['categories']
-export { ACTIVITIES, MORE_ACTIVITIES }
+export { ACTIVITIES, MORE_ACTIVITIES, REST_ACTIVITIES }
 
 /** The Earn screen. The clip shows every activity; a demo passes one category's, the categories it offers and tap handlers. */
 export function Earn({
@@ -100,6 +111,16 @@ export function Earn({
   onCategory?: (id: CategoryId) => void
   onPick?: (id: ActivityId) => void
 }) {
+  const chips = useRef<HTMLDivElement>(null)
+
+  // A demo may offer a category that starts off screen, so the row turns to the first one it offers.
+  useEffect(() => {
+    const row = chips.current!
+    const offered = row.querySelectorAll<HTMLElement>('button:not(:disabled)')
+    const last = offered[offered.length - 1]
+    if (last.offsetLeft + last.offsetWidth > row.clientWidth) row.scrollLeft = offered[0].offsetLeft - 24
+  }, [])
+
   return (
     <div className="app-bg absolute inset-0 animate-in overflow-hidden px-[24px] pt-[63px] duration-[350ms] slide-in-from-right">
       <span className={cn(round, 'size-[44px] border-[#fff]/[.14] bg-[#fff]/[.07]')}>
@@ -107,7 +128,7 @@ export function Earn({
       </span>
       <p className="mx-[4px] mt-[18px] text-[36px] leading-[39px] font-light tracking-[-1.1px]">{t.earnTitle}</p>
       <p className="mx-[4px] mt-[8px] text-[15px] leading-[19px] text-[#f2f7f3]/[.72]">{t.earnSub}</p>
-      <div className="-mx-[24px] mt-[20px] flex [scrollbar-width:none] gap-[8px] overflow-x-auto px-[24px]">
+      <div ref={chips} className="-mx-[24px] mt-[20px] flex [scrollbar-width:none] gap-[8px] overflow-x-auto px-[24px]">
         {CATEGORIES.map(([id, count]) => {
           const off = enabled && !enabled.includes(id)
           return (
