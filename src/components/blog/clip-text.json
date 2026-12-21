@@ -35,7 +35,14 @@
       "study": "Study",
       "practice": "Practice",
       "language": "Language",
-      "music": "Music"
+      "music": "Music",
+      "wind-down": "Wind down",
+      "nap": "Nap",
+      "tidy": "Tidy up",
+      "meal": "Phone-free meal",
+      "cooking": "Cooking",
+      "family": "Family time",
+      "call": "Call a friend"
     },
     "complete": "complete",
     "left": "left",
@@ -85,7 +92,14 @@
       "study": "Учёба",
       "practice": "Практика",
       "language": "Язык",
-      "music": "Музыка"
+      "music": "Музыка",
+      "wind-down": "Расслабиться",
+      "nap": "Дневной сон",
+      "tidy": "Уборка",
+      "meal": "Еда без телефона",
+      "cooking": "Готовка",
+      "family": "Время с семьёй",
+      "call": "Звонок другу"
     },
     "complete": "завершено",
     "left": "осталось",
@@ -135,7 +149,14 @@
       "study": "Učení",
       "practice": "Cvičení",
       "language": "Jazyk",
-      "music": "Hudba"
+      "music": "Hudba",
+      "wind-down": "Zklidnění",
+      "nap": "Šlofík",
+      "tidy": "Úklid",
+      "meal": "Jídlo bez telefonu",
+      "cooking": "Vaření",
+      "family": "Čas s rodinou",
+      "call": "Zavolat příteli"
     },
     "complete": "hotovo",
     "left": "zbývá",

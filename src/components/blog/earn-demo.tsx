@@ -51,6 +51,13 @@ const MAX: Record<ActivityId, number> = {
   practice: 90,
   language: 45,
   music: 90,
+  'wind-down': 30,
+  nap: 30,
+  tidy: 60,
+  meal: 60,
+  cooking: 90,
+  family: 120,
+  call: 60,
 }
 
 /** The app's Earn flow to try, with only the categories the article is about. The first group and its first activity open it. */

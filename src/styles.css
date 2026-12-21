@@ -299,6 +299,63 @@
   animation: spark 1.6s ease-out infinite backwards;
 }
 
+/* The breathing banner of the blog: in for five counts, out for five. The words swap with the circle. */
+@keyframes orb {
+  0%,
+  100% {
+    transform: scale(0.62);
+  }
+  50% {
+    transform: scale(1);
+  }
+}
+@keyframes orb-in {
+  0%,
+  46% {
+    opacity: 1;
+  }
+  50%,
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes orb-out {
+  0%,
+  46% {
+    opacity: 0;
+  }
+  50%,
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.orb {
+  animation: orb 10s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.orb-in {
+  animation: orb-in 10s linear infinite;
+}
+.orb-out {
+  animation: orb-out 10s linear infinite;
+  opacity: 0;
+}
+.orb-paused * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .orb-in,
+  .orb-out {
+    animation: none;
+  }
+}
+
 /* The blog clip while it is scrolled out of view. Important, because each animation's shorthand sets it to running. */
 .offscreen * {
   animation-play-state: paused !important;
