@@ -55,7 +55,7 @@ const en: BreathingArticle = {
     title: 'Why it is so hard to put the phone down',
     body: [
       'A feed has no last page, so it never tells you that you are done. Picking up the phone can also turn into a reflex: a quiet second arrives and your hand fills it.',
-      'A breath will not delete the habit. It gives you a short gap between wanting to scroll and doing it, and in that gap you can choose. It needs no app, no equipment and no special room.',
+      'A breath will not delete the habit. It gives you a short gap between wanting to scroll and doing it, and in that gap you can choose. It needs no app, no equipment and no special room. It is one of several [ways to stop doomscrolling](/blog/how-to-stop-doomscrolling).',
     ],
   },
   how: {
@@ -95,7 +95,7 @@ const en: BreathingArticle = {
   tagline: ['The feed can wait.', 'Take a breath first, then decide.'],
   moments: {
     title: 'How to stop obsessively scrolling: pick your moments',
-    lead: 'It helps to decide ahead of time when you will breathe. Choose one or two of these.',
+    lead: 'It helps to decide ahead of time when you will breathe. Choose one or two of these. If you would rather move, try [a short walk or workout](/blog/stop-scrolling-start-moving).',
     instead: 'Try',
     items: [
       ['You wake up and reach for the phone', 'Three slow breaths before your feet touch the floor.'],
@@ -182,7 +182,7 @@ const ru: BreathingArticle = {
     title: 'Почему так трудно отложить телефон',
     body: [
       'У ленты нет последней страницы, и она никогда не говорит, что на сегодня всё. А рука может тянуться к телефону по привычке: выдалась тихая секунда, и пальцы уже её заполняют.',
-      'Один вдох привычку не сотрёт. Зато между желанием полистать и самим листанием появляется короткая пауза, в которой можно выбрать. Для неё не нужны ни приложение, ни инвентарь, ни отдельная комната.',
+      'Один вдох привычку не сотрёт. Зато между желанием полистать и самим листанием появляется короткая пауза, в которой можно выбрать. Для неё не нужны ни приложение, ни инвентарь, ни отдельная комната. Это один из [способов перестать думскроллить](/blog/how-to-stop-doomscrolling).',
     ],
   },
   how: {
@@ -225,7 +225,7 @@ const ru: BreathingArticle = {
   tagline: ['Лента подождёт.', 'Сначала вдох, потом решение.'],
   moments: {
     title: 'Как перестать навязчиво листать: выбери моменты',
-    lead: 'Проще, когда заранее решено, в какой момент дышать. Выбери один или два.',
+    lead: 'Проще, когда заранее решено, в какой момент дышать. Выбери один или два. Если хочется подвигаться, попробуй [короткую прогулку или зарядку](/blog/stop-scrolling-start-moving).',
     instead: 'Попробуй',
     items: [
       ['Глаза открылись, а рука уже ищет телефон', 'Три медленных вдоха до того, как ноги коснутся пола.'],
@@ -316,7 +316,7 @@ const cs: BreathingArticle = {
     title: 'Proč je tak těžké telefon odložit',
     body: [
       'Feed nemá poslední stránku, takže ti nikdy neřekne, že už je hotovo. Sahání po telefonu se navíc může stát reflexem: stačí chvilka klidu a mobil máš v ruce.',
-      'Jeden nádech ten zvyk nesmaže. Mezi chutí scrollovat a samotným scrollováním ale vznikne krátká mezera, ve které si můžeš vybrat. Nepotřebuješ k ní aplikaci, vybavení ani zvláštní místnost.',
+      'Jeden nádech ten zvyk nesmaže. Mezi chutí scrollovat a samotným scrollováním ale vznikne krátká mezera, ve které si můžeš vybrat. Nepotřebuješ k ní aplikaci, vybavení ani zvláštní místnost. Je to jeden ze [způsobů, jak přestat s doomscrollingem](/blog/how-to-stop-doomscrolling).',
     ],
   },
   how: {
@@ -356,7 +356,7 @@ const cs: BreathingArticle = {
   tagline: ['Feed počká.', 'Nejdřív se nadechni, pak se rozhodni.'],
   moments: {
     title: 'Jak přestat nutkavě scrollovat: vyber si chvíle',
-    lead: 'Pomáhá rozhodnout se předem, kdy se budeš věnovat dechu. Vyber si jednu nebo dvě chvíle.',
+    lead: 'Pomáhá rozhodnout se předem, kdy se budeš věnovat dechu. Vyber si jednu nebo dvě chvíle. Jestli se chceš radši hýbat, zkus [krátkou procházku nebo cvičení](/blog/stop-scrolling-start-moving).',
     instead: 'Zkus',
     items: [
       ['Probudíš se a saháš po telefonu', 'Tři pomalé nádechy, než se nohy dotknou podlahy.'],

@@ -21,12 +21,16 @@ const PUBLISHED = '2026-12-18'
 const CARDS: {
   icon: string
   color: string
-  to?: '/blog/stop-scrolling-start-moving' | '/blog/how-to-focus-and-stop-scrolling' | '/blog/stop-scrolling-start-breathing'
+  to?:
+    | '/blog/stop-scrolling-start-moving'
+    | '/blog/how-to-focus-and-stop-scrolling'
+    | '/blog/stop-scrolling-start-breathing'
+    | '/blog/stop-scrolling-start-reading'
 }[] = [
   { icon: 'walk', color: 'bg-butter', to: '/blog/stop-scrolling-start-moving' },
   { icon: 'focus', color: 'bg-peach', to: '/blog/how-to-focus-and-stop-scrolling' },
   { icon: 'meditate', color: 'bg-lilac', to: '/blog/stop-scrolling-start-breathing' },
-  { icon: 'reading', color: 'bg-sky' },
+  { icon: 'reading', color: 'bg-sky', to: '/blog/stop-scrolling-start-reading' },
   { icon: 'winddown', color: 'bg-mint' },
   { icon: 'call', color: 'bg-butter' },
   { icon: 'practice', color: 'bg-peach' },

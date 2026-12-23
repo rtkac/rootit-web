@@ -1,3 +1,6 @@
+import { Linked } from '#/components/blog/linked'
+import { RelatedArticles } from '#/components/blog/related-articles'
+import { BREATHING } from '#/components/blog/breathing-text'
 import { BrainIcon, ClockIcon, MoonIcon, SmileyIcon, WindIcon } from '@phosphor-icons/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useRef } from 'react'
@@ -7,7 +10,6 @@ import { EarnDemo } from '#/components/blog/earn-demo'
 import { MOVING } from '#/components/blog/moving-text'
 import { ScrollPlant } from '#/components/blog/scroll-plant'
 import { StoreQr } from '#/components/blog/store-qr'
-import { ARTICLE } from '#/components/blog/doomscrolling-text'
 import { icon } from '#/components/demo/data'
 import { Footer } from '#/components/site/footer'
 import { Nav } from '#/components/site/nav'
@@ -111,7 +113,7 @@ const textLink = 'button-sm text-forest underline underline-offset-4'
 const paragraphs = (body: string[]) =>
   body.map((text) => (
     <p key={text} className={p}>
-      {text}
+      <Linked text={text} />
     </p>
   ))
 
@@ -362,10 +364,8 @@ function Page() {
             </ul>
           </section>
         </article>
+        <RelatedArticles current="/blog/stop-scrolling-start-moving" locale={locale} title={BREATHING[locale].moreTitle} />
         <div className="mt-10 flex flex-wrap gap-6">
-          <Link to="/blog/how-to-stop-doomscrolling" className={textLink}>
-            {ARTICLE[locale].title}
-          </Link>
           <Link to="/" className={textLink}>
             {m.back_home()}
           </Link>

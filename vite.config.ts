@@ -18,6 +18,7 @@ const INDEXED_PATHS = [
   '/blog/stop-scrolling-start-moving',
   '/blog/how-to-focus-and-stop-scrolling',
   '/blog/stop-scrolling-start-breathing',
+  '/blog/stop-scrolling-start-reading',
   '/privacy',
   '/terms',
 ]

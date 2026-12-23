@@ -1,13 +1,12 @@
+import { Linked } from '#/components/blog/linked'
+import { RelatedArticles } from '#/components/blog/related-articles'
 import { PauseIcon, PlayIcon } from '@phosphor-icons/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 
 import { ACTIVITIES, MORE_ACTIVITIES, REST_ACTIVITIES } from '#/components/blog/app-clip'
 import { BREATHING, type BreathingArticle } from '#/components/blog/breathing-text'
-import { ARTICLE } from '#/components/blog/doomscrolling-text'
 import { EarnDemo } from '#/components/blog/earn-demo'
-import { FOCUS } from '#/components/blog/focus-text'
-import { MOVING } from '#/components/blog/moving-text'
 import { ScrollPlant } from '#/components/blog/scroll-plant'
 import { StoreQr } from '#/components/blog/store-qr'
 import { icon } from '#/components/demo/data'
@@ -20,7 +19,7 @@ import { useLocale } from '#/lib/locale'
 import { SITE } from '#/lib/site'
 import { cn } from '#/lib/utils'
 import { m } from '#/paraglide/messages'
-import { getLocale, localizeHref, type Locale } from '#/paraglide/runtime'
+import { getLocale, localizeHref } from '#/paraglide/runtime'
 
 const PATH = '/blog/stop-scrolling-start-breathing'
 const PUBLISHED = '2026-12-21'
@@ -92,7 +91,7 @@ const textLink = 'button-sm text-forest underline underline-offset-4'
 const paragraphs = (body: string[]) =>
   body.map((text) => (
     <p key={text} className={p}>
-      {text}
+      <Linked text={text} />
     </p>
   ))
 
@@ -132,13 +131,6 @@ function Banner({ title, text }: { title: string; text: BreathingArticle['banner
     </header>
   )
 }
-
-const related = (locale: Locale) =>
-  [
-    ['/blog/how-to-stop-doomscrolling', ARTICLE[locale].title, 'winddown'],
-    ['/blog/how-to-focus-and-stop-scrolling', FOCUS[locale].title, 'focus'],
-    ['/blog/stop-scrolling-start-moving', MOVING[locale].title, 'walk'],
-  ] as const
 
 function Page() {
   const article = useRef<HTMLElement>(null)
@@ -216,7 +208,9 @@ function Page() {
 
           <section>
             <h2 className={h2}>{t.moments.title}</h2>
-            <p className={p}>{t.moments.lead}</p>
+            <p className={p}>
+              <Linked text={t.moments.lead} />
+            </p>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
               {t.moments.items.map(([moment, instead], i) => (
                 <li key={moment} className="flex flex-col items-center rounded-3xl bg-raised p-6 text-center">
@@ -265,22 +259,7 @@ function Page() {
           </section>
         </article>
 
-        <nav aria-label={t.moreTitle} className="mt-16">
-          <h2 className="title-1">{t.moreTitle}</h2>
-          <ul className="mt-4 flex flex-col gap-2">
-            {related(locale).map(([to, title, art]) => (
-              <li key={to}>
-                <Link
-                  to={to}
-                  className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition-colors hover:bg-raised"
-                >
-                  <Art name={art} className="size-10 shrink-0" />
-                  <span className="title-3">{title}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <RelatedArticles current="/blog/stop-scrolling-start-breathing" locale={locale} title={t.moreTitle} />
         <Link to="/" className={`mt-10 inline-block ${textLink}`}>
           {m.back_home()}
         </Link>
