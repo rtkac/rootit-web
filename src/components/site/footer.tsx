@@ -14,6 +14,9 @@ export function Footer() {
         <Link to="/blog/how-to-stop-doomscrolling" className={link}>
           {m.nav_blog()}
         </Link>
+        <Link to="/earn-screen-time" className={link}>
+          {m.footer_earn()}
+        </Link>
         <Link to="/privacy" className={link}>
           {m.footer_privacy()}
         </Link>

@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EarnScreenTimeRouteImport } from './routes/earn-screen-time'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as BlogHowToFocusAndStopScrollingRouteImport } from './routes/blog/how-to-focus-and-stop-scrolling'
@@ -21,6 +22,11 @@ import { Route as BlogStopScrollingStartReadingRouteImport } from './routes/blog
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EarnScreenTimeRoute = EarnScreenTimeRouteImport.update({
+  id: '/earn-screen-time',
+  path: '/earn-screen-time',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -66,6 +72,7 @@ const BlogStopScrollingStartReadingRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/earn-screen-time': typeof EarnScreenTimeRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/blog/how-to-focus-and-stop-scrolling': typeof BlogHowToFocusAndStopScrollingRoute
@@ -76,6 +83,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/earn-screen-time': typeof EarnScreenTimeRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/blog/how-to-focus-and-stop-scrolling': typeof BlogHowToFocusAndStopScrollingRoute
@@ -87,6 +95,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/earn-screen-time': typeof EarnScreenTimeRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/blog/how-to-focus-and-stop-scrolling': typeof BlogHowToFocusAndStopScrollingRoute
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/earn-screen-time'
     | '/privacy'
     | '/terms'
     | '/blog/how-to-focus-and-stop-scrolling'
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/earn-screen-time'
     | '/privacy'
     | '/terms'
     | '/blog/how-to-focus-and-stop-scrolling'
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/earn-screen-time'
     | '/privacy'
     | '/terms'
     | '/blog/how-to-focus-and-stop-scrolling'
@@ -130,6 +142,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EarnScreenTimeRoute: typeof EarnScreenTimeRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
   BlogHowToFocusAndStopScrollingRoute: typeof BlogHowToFocusAndStopScrollingRoute
@@ -146,6 +159,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/earn-screen-time': {
+      id: '/earn-screen-time'
+      path: '/earn-screen-time'
+      fullPath: '/earn-screen-time'
+      preLoaderRoute: typeof EarnScreenTimeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -202,6 +222,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EarnScreenTimeRoute: EarnScreenTimeRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
   BlogHowToFocusAndStopScrollingRoute: BlogHowToFocusAndStopScrollingRoute,

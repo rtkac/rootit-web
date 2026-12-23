@@ -95,7 +95,7 @@ const en: Article = {
     title: 'Earn your screen time',
     body: [
       'We built Rootit around that last tip. You choose the apps that pull you in, and they stay locked until you earn some time. Go for a 10 minute walk with the timer running and you get 10 minutes to spend on them.',
-      'You still get your feed. You just do something for yourself first, and your plant grows while you do.',
+      'You still get your feed. You just do something for yourself first, and your plant grows while you do. Here is [how earning screen time works](/earn-screen-time).',
     ],
   },
   clip: {
@@ -211,7 +211,7 @@ const ru: Article = {
     title: 'Заработай своё экранное время',
     body: [
       'Rootit вырос из этого последнего совета. Ты выбираешь приложения, которые затягивают, и они заблокированы, пока ты не заработаешь время. Погуляй 10 минут с включённым таймером и получи 10 минут на эти приложения.',
-      'Лента никуда не денется. Просто сначала ты делаешь что-то для себя, а твоё растение тем временем растёт.',
+      'Лента никуда не денется. Просто сначала ты делаешь что-то для себя, а твоё растение тем временем растёт. Вот [как зарабатывать экранное время](/earn-screen-time).',
     ],
   },
   clip: {
@@ -330,7 +330,7 @@ const cs: Article = {
     title: 'Vydělej si čas u obrazovky',
     body: [
       'Rootit stojí na té poslední radě. Vybereš aplikace, které tě vtahují, a ty zůstanou zamčené, dokud si nevyděláš čas. Vyraz na 10 minut ven se zapnutým časovačem a máš na ně 10 minut.',
-      'O svůj feed nepřijdeš. Jen nejdřív uděláš něco pro sebe a tvoje rostlinka přitom roste.',
+      'O svůj feed nepřijdeš. Jen nejdřív uděláš něco pro sebe a tvoje rostlinka přitom roste. Tady je, [jak si čas u obrazovky vydělat](/earn-screen-time).',
     ],
   },
   clip: {

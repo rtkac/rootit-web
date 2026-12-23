@@ -1,3 +1,4 @@
+import { Linked } from '#/components/blog/linked'
 import { articleSchema } from '#/lib/schema'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useRef } from 'react'
@@ -63,7 +64,7 @@ const p = 'mt-4 title-2 font-normal text-muted'
 const paragraphs = (body: string[]) =>
   body.map((text) => (
     <p key={text} className={p}>
-      {text}
+      <Linked text={text} />
     </p>
   ))
 

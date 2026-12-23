@@ -41,6 +41,8 @@ TanStack Start (React 19, Vite 8) with file-based routing in `src/routes/`, Nitr
 
 **Blog.** One route per article in `src/routes/blog/`, its text in all three languages in `src/components/blog/`, where the clip also lives (`clip-text.json` holds strings copied from the app). Add each new path to `PAGES` in `src/lib/pages.ts` and link it from its card in the main article (`IDEAS`).
 
+**Earn screen time page.** `src/routes/earn-screen-time.tsx` with its text in `src/components/earn/`. It names no competitors (the owner does not want them on the site for now).
+
 **Phone demo.** `src/components/demo/` is a view-only replica of the app's Today and Plan screens with sample data (`data.ts`). Inside the `.app` scope (`src/styles.css`) it follows the app's design canvas: Inter, its pixel sizes and a dark theme, overriding the site's type and spacing rules.
 
 **Styling.** Follow the `landing-page-design` skill (`.claude/skills/`). Text uses the named style utilities defined in `src/styles.css` (`heading-*`, `title-*`, `body-*`, `button-*`, `caption-*`) rather than raw size and weight classes. Colors are `@theme` tokens (`background`, `surface`, `line`, `muted`, `forest`, `amber`, `coral` and others); the site is light only; motion uses `ease-out-soft`. Copy uses sentence case and no hyphens. Icons come from `@phosphor-icons/react`. Add shadcn components with `bunx shadcn@latest add <component>` (the README and `.cursorrules` say `pnpm dlx`, but the project uses bun).

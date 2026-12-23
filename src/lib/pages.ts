@@ -5,6 +5,7 @@
  */
 export const PAGES = {
   '/': '2026-12-23',
+  '/earn-screen-time': '2026-12-23',
   '/blog/how-to-stop-doomscrolling': '2026-12-23',
   '/blog/stop-scrolling-start-moving': '2026-12-23',
   '/blog/how-to-focus-and-stop-scrolling': '2026-12-23',
