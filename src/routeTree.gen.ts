@@ -16,6 +16,7 @@ import { Route as BlogHowToFocusAndStopScrollingRouteImport } from './routes/blo
 import { Route as BlogHowToStopDoomscrollingRouteImport } from './routes/blog/how-to-stop-doomscrolling'
 import { Route as BlogStopScrollingStartBreathingRouteImport } from './routes/blog/stop-scrolling-start-breathing'
 import { Route as BlogStopScrollingStartMovingRouteImport } from './routes/blog/stop-scrolling-start-moving'
+import { Route as BlogStopScrollingStartReadingRouteImport } from './routes/blog/stop-scrolling-start-reading'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -56,6 +57,12 @@ const BlogStopScrollingStartMovingRoute =
     path: '/blog/stop-scrolling-start-moving',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogStopScrollingStartReadingRoute =
+  BlogStopScrollingStartReadingRouteImport.update({
+    id: '/blog/stop-scrolling-start-reading',
+    path: '/blog/stop-scrolling-start-reading',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/blog/how-to-stop-doomscrolling': typeof BlogHowToStopDoomscrollingRoute
   '/blog/stop-scrolling-start-breathing': typeof BlogStopScrollingStartBreathingRoute
   '/blog/stop-scrolling-start-moving': typeof BlogStopScrollingStartMovingRoute
+  '/blog/stop-scrolling-start-reading': typeof BlogStopScrollingStartReadingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -74,6 +82,7 @@ export interface FileRoutesByTo {
   '/blog/how-to-stop-doomscrolling': typeof BlogHowToStopDoomscrollingRoute
   '/blog/stop-scrolling-start-breathing': typeof BlogStopScrollingStartBreathingRoute
   '/blog/stop-scrolling-start-moving': typeof BlogStopScrollingStartMovingRoute
+  '/blog/stop-scrolling-start-reading': typeof BlogStopScrollingStartReadingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -84,6 +93,7 @@ export interface FileRoutesById {
   '/blog/how-to-stop-doomscrolling': typeof BlogHowToStopDoomscrollingRoute
   '/blog/stop-scrolling-start-breathing': typeof BlogStopScrollingStartBreathingRoute
   '/blog/stop-scrolling-start-moving': typeof BlogStopScrollingStartMovingRoute
+  '/blog/stop-scrolling-start-reading': typeof BlogStopScrollingStartReadingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
     | '/blog/how-to-stop-doomscrolling'
     | '/blog/stop-scrolling-start-breathing'
     | '/blog/stop-scrolling-start-moving'
+    | '/blog/stop-scrolling-start-reading'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '/blog/how-to-stop-doomscrolling'
     | '/blog/stop-scrolling-start-breathing'
     | '/blog/stop-scrolling-start-moving'
+    | '/blog/stop-scrolling-start-reading'
   id:
     | '__root__'
     | '/'
@@ -113,6 +125,7 @@ export interface FileRouteTypes {
     | '/blog/how-to-stop-doomscrolling'
     | '/blog/stop-scrolling-start-breathing'
     | '/blog/stop-scrolling-start-moving'
+    | '/blog/stop-scrolling-start-reading'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -123,6 +136,7 @@ export interface RootRouteChildren {
   BlogHowToStopDoomscrollingRoute: typeof BlogHowToStopDoomscrollingRoute
   BlogStopScrollingStartBreathingRoute: typeof BlogStopScrollingStartBreathingRoute
   BlogStopScrollingStartMovingRoute: typeof BlogStopScrollingStartMovingRoute
+  BlogStopScrollingStartReadingRoute: typeof BlogStopScrollingStartReadingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -176,6 +190,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogStopScrollingStartMovingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/stop-scrolling-start-reading': {
+      id: '/blog/stop-scrolling-start-reading'
+      path: '/blog/stop-scrolling-start-reading'
+      fullPath: '/blog/stop-scrolling-start-reading'
+      preLoaderRoute: typeof BlogStopScrollingStartReadingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -187,6 +208,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogHowToStopDoomscrollingRoute: BlogHowToStopDoomscrollingRoute,
   BlogStopScrollingStartBreathingRoute: BlogStopScrollingStartBreathingRoute,
   BlogStopScrollingStartMovingRoute: BlogStopScrollingStartMovingRoute,
+  BlogStopScrollingStartReadingRoute: BlogStopScrollingStartReadingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

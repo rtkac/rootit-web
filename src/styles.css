@@ -356,6 +356,34 @@
   }
 }
 
+/* A page of the blog's little book coming to rest after it is turned. */
+@keyframes page-turn {
+  from {
+    opacity: 0;
+    transform: rotateY(-55deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.page-turn {
+  animation: page-turn 500ms var(--ease-out-soft) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-turn {
+    animation-name: page-fade;
+  }
+}
+
 /* The blog clip while it is scrolled out of view. Important, because each animation's shorthand sets it to running. */
 .offscreen * {
   animation-play-state: paused !important;

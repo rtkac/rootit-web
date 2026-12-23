@@ -58,7 +58,7 @@ const en: FocusArticle = {
     ],
     note: 'Average time on one screen before switching, as reported by Gloria Mark.',
     after:
-      'This does not mean your brain is broken. It measures how often we switch. Mark also found that about half the time nobody interrupts us. We do it ourselves, with a quick search or a peek at social media. That half is where you can start.',
+      'This does not mean your brain is broken. It measures how often we switch. Mark also found that about half the time nobody interrupts us. We do it ourselves, with a quick search or a peek at social media. That half is where you can start. If a feed is what pulls you away, start with [how to stop doomscrolling](/blog/how-to-stop-doomscrolling).',
   },
   struggles: {
     title: 'Where does your focus go?',
@@ -149,7 +149,7 @@ const en: FocusArticle = {
   },
   swaps: {
     title: 'Replace doomscrolling with something that ends',
-    lead: 'A feed has no last page. Each of these does, so you know when you are done.',
+    lead: 'A feed has no last page. Each of these does, so you know when you are done. A book is a good one, so here is [how to start reading again](/blog/stop-scrolling-start-reading).',
     instead: 'Instead',
     items: [
       ['You wake up and reach for the phone', 'Open the curtains and drink a glass of water first.'],
@@ -242,7 +242,7 @@ const ru: FocusArticle = {
     ],
     note: 'Среднее время на одном экране до переключения, по данным Глории Марк.',
     after:
-      'Это не значит, что с твоей головой что-то не так. Цифра показывает, как часто мы переключаемся. Марк также заметила: примерно в половине случаев нас никто не перебивает: мы отвлекаемся сами, на быстрый поиск или соцсети. С этой половины и можно начать.',
+      'Это не значит, что с твоей головой что-то не так. Цифра показывает, как часто мы переключаемся. Марк также заметила: примерно в половине случаев нас никто не перебивает: мы отвлекаемся сами, на быстрый поиск или соцсети. С этой половины и можно начать. Если отвлекает именно лента, посмотри, [как перестать думскроллить](/blog/how-to-stop-doomscrolling).',
   },
   struggles: {
     title: 'Куда уходит твоё внимание?',
@@ -327,7 +327,7 @@ const ru: FocusArticle = {
   },
   swaps: {
     title: 'Замени думскроллинг тем, что заканчивается',
-    lead: 'У ленты нет последней страницы. У этих дел она есть, и понятно, когда пора остановиться.',
+    lead: 'У ленты нет последней страницы. У этих дел она есть, и понятно, когда пора остановиться. Книга тоже подходит: вот [как снова начать читать](/blog/stop-scrolling-start-reading).',
     instead: 'Вместо этого',
     items: [
       ['Глаза открылись, а рука уже ищет телефон', 'Сначала открой шторы и выпей стакан воды.'],
@@ -420,7 +420,7 @@ const cs: FocusArticle = {
     ],
     note: 'Průměrný čas na jedné obrazovce před přepnutím, jak ho uvádí Gloria Mark.',
     after:
-      'Neznamená to, že je s tebou něco v nepořádku. Číslo ukazuje, jak často přepínáme. Mark si také všimla, že asi v polovině případů se vyrušíme sami, třeba rychlým hledáním nebo nakouknutím na sítě. U téhle poloviny můžeš začít.',
+      'Neznamená to, že je s tebou něco v nepořádku. Číslo ukazuje, jak často přepínáme. Mark si také všimla, že asi v polovině případů se vyrušíme sami, třeba rychlým hledáním nebo nakouknutím na sítě. U téhle poloviny můžeš začít. Pokud tě odvádí hlavně feed, podívej se, [jak přestat s doomscrollingem](/blog/how-to-stop-doomscrolling).',
   },
   struggles: {
     title: 'Kam ti mizí soustředění?',
@@ -502,7 +502,7 @@ const cs: FocusArticle = {
   },
   swaps: {
     title: 'Nahraď doomscrolling něčím, co má konec',
-    lead: 'Feed nemá poslední stránku. Tyhle věci ji mají, takže víš, kdy je hotovo.',
+    lead: 'Feed nemá poslední stránku. Tyhle věci ji mají, takže víš, kdy je hotovo. Dobrá volba je kniha, tady je návod, [jak se vrátit ke čtení](/blog/stop-scrolling-start-reading).',
     instead: 'Místo toho',
     items: [
       ['Probudíš se a saháš po telefonu', 'Nejdřív roztáhni závěsy a vypij sklenici vody.'],

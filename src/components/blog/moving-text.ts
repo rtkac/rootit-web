@@ -229,7 +229,7 @@ const en: MovingArticle = {
   feel: {
     title: 'How to feel better on a bad day',
     body: [
-      'Some days even a walk sounds like too much. Make it smaller. Stand by an open window for a minute, or walk to the end of the street and back.',
+      'Some days even a walk sounds like too much. Make it smaller. Stand by an open window for a minute, or walk to the end of the street and back. On those days [a simple breathing technique](/blog/stop-scrolling-start-breathing) is a fine start too.',
       'Feeling better is rarely a straight line. If you feel low or anxious most days for two weeks or more, talk to a doctor or a therapist. Moving helps, and it works alongside proper care.',
     ],
   },
@@ -421,7 +421,7 @@ const ru: MovingArticle = {
   feel: {
     title: 'Как почувствовать себя лучше в плохой день',
     body: [
-      'Бывает, что даже прогулка кажется непосильной. Сделай её меньше. Постой минуту у открытого окна или дойди до конца улицы и обратно.',
+      'Бывает, что даже прогулка кажется непосильной. Сделай её меньше. Постой минуту у открытого окна или дойди до конца улицы и обратно. В такие дни для начала подойдёт и [простая техника дыхания](/blog/stop-scrolling-start-breathing).',
       'Лучше становится не по прямой. Если две недели или дольше почти каждый день тоскливо или тревожно, поговори с врачом или психологом. Движение помогает вместе с настоящей помощью.',
     ],
   },
@@ -613,7 +613,7 @@ const cs: MovingArticle = {
   feel: {
     title: 'Jak se cítit líp, když je špatný den',
     body: [
-      'Někdy zní i procházka jako moc. Udělej ji menší. Postůj minutu u otevřeného okna nebo dojdi na konec ulice a zpátky.',
+      'Někdy zní i procházka jako moc. Udělej ji menší. Postůj minutu u otevřeného okna nebo dojdi na konec ulice a zpátky. V takové dny je dobrým začátkem i [jednoduché dýchání](/blog/stop-scrolling-start-breathing).',
       'Líp se nedělá po přímce. Jestli je ti dva týdny nebo déle skoro každý den smutno nebo úzko, promluv si s lékařem nebo terapeutem. Pohyb pomáhá spolu s opravdovou péčí.',
     ],
   },

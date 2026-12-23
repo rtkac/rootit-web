@@ -1,11 +1,11 @@
+import { Linked } from '#/components/blog/linked'
+import { RelatedArticles } from '#/components/blog/related-articles'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useRef } from 'react'
 
 import { ACTIVITIES, MORE_ACTIVITIES } from '#/components/blog/app-clip'
-import { ARTICLE } from '#/components/blog/doomscrolling-text'
 import { EarnDemo } from '#/components/blog/earn-demo'
 import { FOCUS, type FocusArticle } from '#/components/blog/focus-text'
-import { MOVING } from '#/components/blog/moving-text'
 import { ScrollPlant } from '#/components/blog/scroll-plant'
 import { StoreQr } from '#/components/blog/store-qr'
 import { icon } from '#/components/demo/data'
@@ -17,7 +17,7 @@ import { pageHead } from '#/lib/head'
 import { useLocale } from '#/lib/locale'
 import { SITE } from '#/lib/site'
 import { m } from '#/paraglide/messages'
-import { getLocale, localizeHref, type Locale } from '#/paraglide/runtime'
+import { getLocale, localizeHref } from '#/paraglide/runtime'
 
 const PATH = '/blog/how-to-focus-and-stop-scrolling'
 const PUBLISHED = '2026-12-20'
@@ -103,7 +103,7 @@ const textLink = 'button-sm text-forest underline underline-offset-4'
 const paragraphs = (body: string[]) =>
   body.map((text) => (
     <p key={text} className={p}>
-      {text}
+      <Linked text={text} />
     </p>
   ))
 
@@ -152,12 +152,6 @@ const AttentionBars = ({ bars, note }: Pick<FocusArticle['attention'], 'bars' | 
   </figure>
 )
 
-const related = (locale: Locale) =>
-  [
-    ['/blog/how-to-stop-doomscrolling', ARTICLE[locale].title, 'winddown'],
-    ['/blog/stop-scrolling-start-moving', MOVING[locale].title, 'walk'],
-  ] as const
-
 function Page() {
   const article = useRef<HTMLElement>(null)
   const locale = useLocale()
@@ -180,7 +174,9 @@ function Page() {
             <h2 className={h2}>{t.attention.title}</h2>
             {paragraphs(t.attention.body)}
             <AttentionBars bars={t.attention.bars} note={t.attention.note} />
-            <p className={p}>{t.attention.after}</p>
+            <p className={p}>
+              <Linked text={t.attention.after} />
+            </p>
           </section>
 
           <section className={section}>
@@ -256,7 +252,9 @@ function Page() {
 
           <section className={section}>
             <h2 className={h2}>{t.swaps.title}</h2>
-            <p className={p}>{t.swaps.lead}</p>
+            <p className={p}>
+              <Linked text={t.swaps.lead} />
+            </p>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
               {t.swaps.items.map(([moment, instead], i) => (
                 <li key={moment} className="flex flex-col items-center rounded-3xl bg-raised p-6 text-center">
@@ -304,22 +302,7 @@ function Page() {
           </section>
         </article>
 
-        <nav aria-label={t.moreTitle} className="mt-16">
-          <h2 className="title-1">{t.moreTitle}</h2>
-          <ul className="mt-4 flex flex-col gap-2">
-            {related(locale).map(([to, title, art]) => (
-              <li key={to}>
-                <Link
-                  to={to}
-                  className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition-colors hover:bg-raised"
-                >
-                  <Art name={art} className="size-10 shrink-0" />
-                  <span className="title-3">{title}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <RelatedArticles current="/blog/how-to-focus-and-stop-scrolling" locale={locale} title={t.moreTitle} />
         <Link to="/" className={`mt-10 inline-block ${textLink}`}>
           {m.back_home()}
         </Link>
