@@ -1,3 +1,5 @@
+import { articleSchema } from '#/lib/schema'
+import { ARTICLE } from '#/components/blog/doomscrolling-text'
 import { Linked } from '#/components/blog/linked'
 import { RelatedArticles } from '#/components/blog/related-articles'
 import { BREATHING } from '#/components/blog/breathing-text'
@@ -16,9 +18,8 @@ import { Nav } from '#/components/site/nav'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '#/components/ui/accordion'
 import { pageHead } from '#/lib/head'
 import { useLocale } from '#/lib/locale'
-import { SITE } from '#/lib/site'
 import { m } from '#/paraglide/messages'
-import { getLocale, localizeHref } from '#/paraglide/runtime'
+import { getLocale } from '#/paraglide/runtime'
 
 const PATH = '/blog/stop-scrolling-start-moving'
 const PUBLISHED = '2026-12-19'
@@ -67,39 +68,28 @@ const WEEK = [
 /** Lifetime earned minutes at which each plant stage starts (rootit: economy/ledger.ts). */
 const STAGE_FROM = [0, 120, 500, 800, 1200]
 
+const SOURCES = [
+  'https://www.who.int/news-room/fact-sheets/detail/physical-activity',
+  'https://www.cdc.gov/physical-activity-basics/benefits/index.html',
+]
+
 export const Route = createFileRoute('/blog/stop-scrolling-start-moving')({
   head: () => {
     const locale = getLocale()
     const t = MOVING[locale]
     const head = pageHead(PATH, `${t.title} | Rootit`, t.description)
-    const url = SITE.url + localizeHref(PATH, { locale })
     return {
       ...head,
       meta: head.meta.map((tag) => ('property' in tag && tag.property === 'og:type' ? { ...tag, content: 'article' } : tag)),
-      scripts: [
-        {
-          type: 'application/ld+json',
-          children: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@graph': [
-              {
-                '@type': 'BlogPosting',
-                headline: t.title,
-                description: t.description,
-                datePublished: PUBLISHED,
-                inLanguage: locale,
-                mainEntityOfPage: url,
-                image: `${SITE.url}/og.png`,
-                author: { '@type': 'Organization', name: 'Rootit', url: SITE.url },
-              },
-              {
-                '@type': 'FAQPage',
-                mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-              },
-            ],
-          }),
-        },
-      ],
+      scripts: articleSchema({
+        path: PATH,
+        title: t.title,
+        description: t.description,
+        published: PUBLISHED,
+        faq: t.faq,
+        sources: SOURCES,
+        trail: [[ARTICLE[locale].title, '/blog/how-to-stop-doomscrolling']],
+      }),
     }
   },
   component: Page,
@@ -351,10 +341,7 @@ function Page() {
           <section className={section}>
             <h2 className="title-1">{t.sourcesTitle}</h2>
             <ul className="mt-3 flex flex-col items-start gap-2">
-              {[
-                'https://www.who.int/news-room/fact-sheets/detail/physical-activity',
-                'https://www.cdc.gov/physical-activity-basics/benefits/index.html',
-              ].map((href, i) => (
+              {SOURCES.map((href, i) => (
                 <li key={href}>
                   <a href={href} target="_blank" rel="noreferrer" className={textLink}>
                     {t.sources[i]}

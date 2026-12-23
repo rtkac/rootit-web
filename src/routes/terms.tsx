@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { Legal, type LegalSection } from '#/components/site/legal'
 import { pageHead } from '#/lib/head'
+import { legalSchema } from '#/lib/schema'
 import { SITE } from '#/lib/site'
 
 // Every statement here is checked against the app's code (rootit repo, commit 7466e87) and this website. Evidence, open
@@ -196,6 +197,9 @@ const SECTIONS: LegalSection[] = [
 ]
 
 export const Route = createFileRoute('/terms')({
-  head: () => pageHead('/terms', 'Terms of Service | Rootit', 'The terms for using Rootit.'),
+  head: () => ({
+    ...pageHead('/terms', 'Terms of Service | Rootit', 'The terms for using Rootit.'),
+    scripts: legalSchema('/terms', 'Terms of Service', 'The terms for using Rootit.'),
+  }),
   component: () => <Legal title="Terms of Service" updated="December 14, 2026" sections={SECTIONS} />,
 })

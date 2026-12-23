@@ -13,6 +13,7 @@ import { StoreButton } from '#/components/site/store-button'
 import { Tagline } from '#/components/site/tagline'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '#/components/ui/accordion'
 import { pageHead } from '#/lib/head'
+import { homeSchema } from '#/lib/schema'
 import { SITE } from '#/lib/site'
 import { m } from '#/paraglide/messages'
 
@@ -33,28 +34,7 @@ const faq = () =>
 export const Route = createFileRoute('/')({
   head: () => ({
     ...pageHead('/'),
-    scripts: [
-      {
-        type: 'application/ld+json',
-        children: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@graph': [
-            {
-              '@type': 'MobileApplication',
-              name: 'Rootit',
-              operatingSystem: 'iOS 18',
-              applicationCategory: 'LifestyleApplication',
-              url: SITE.url,
-              description: m.meta_description(),
-            },
-            {
-              '@type': 'FAQPage',
-              mainEntity: faq().map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-            },
-          ],
-        }),
-      },
-    ],
+    scripts: homeSchema(faq()),
   }),
   component: Home,
 })

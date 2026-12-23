@@ -1,4 +1,4 @@
-// Pre-commit: stops a commit that changes a page's files while its sitemap date in vite.config.ts is not today.
+// Pre-commit: stops a commit that changes a page's files while its sitemap date in src/lib/pages.ts is not today.
 // For a change that does not deserve a new date (spacing, a typo): LEFTHOOK_EXCLUDE=sitemap-date git commit
 import { execFileSync } from 'node:child_process'
 
@@ -17,18 +17,18 @@ const SOURCES: [RegExp, string][] = [
 ]
 
 const staged = git('diff', '--cached', '--name-only').split('\n').filter(Boolean)
-// The config as it will be committed, not as it is on disk.
-const config = git('show', ':vite.config.ts')
+// The dates as they will be committed, not as they are on disk.
+const pages = git('show', ':src/lib/pages.ts')
 const today = new Date().toLocaleDateString('sv') // YYYY-MM-DD in local time
 
 const stale = SOURCES.flatMap(([files, path]) => {
   const changed = staged.filter((file) => files.test(file))
-  if (!changed.length || config.includes(`'${path}': '${today}'`)) return []
+  if (!changed.length || pages.includes(`'${path}': '${today}'`)) return []
   return [`  '${path}': '${today}'   because of ${changed.join(', ')}`]
 })
 
 if (stale.length) {
-  console.error(`Sitemap dates to move in INDEXED_PAGES (vite.config.ts), then stage that file:\n${stale.join('\n')}`)
+  console.error(`Sitemap dates to move in PAGES (src/lib/pages.ts), then stage that file:\n${stale.join('\n')}`)
   console.error('No real change to the page? LEFTHOOK_EXCLUDE=sitemap-date git commit')
   process.exit(1)
 }
