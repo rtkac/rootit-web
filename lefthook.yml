@@ -6,6 +6,8 @@ pre-commit:
     - name: Lint
       run: bun oxlint --fix --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
+    - name: sitemap-date
+      run: bun scripts/check-sitemap-dates.ts
 
 commit-msg:
   commands:
