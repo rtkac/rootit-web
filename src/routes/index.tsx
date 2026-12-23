@@ -20,7 +20,9 @@ import { m } from '#/paraglide/messages'
 const faq = () =>
   [
     [m.q1(), m.a1()],
+    [m.q11(), m.a11()],
     [m.q2(), m.a2()],
+    [m.q12(), m.a12()],
     [m.q3(), m.a3()],
     [m.q4(), m.a4()],
     [m.q5(), m.a5()],

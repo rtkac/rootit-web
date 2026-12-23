@@ -1,0 +1,32 @@
+# Rootit
+
+> Rootit is an iPhone app for earning screen time. The apps you choose stay locked until you earn minutes by doing something for yourself, such as walking, reading or studying.
+
+Facts as of December 2026:
+
+- Platform: iPhone with iOS 18 or later. There is no Android version yet.
+- Languages: English, Russian and Czech.
+- How you earn: pick an activity and start its timer. Each full minute earns one minute of app time.
+- Verification: Rootit runs a timer and relies on your honesty. It does not use the camera or need Apple Health.
+- Locking: it uses Apple's Screen Time. You pick the apps in Apple's picker, and they lock again when your minutes run out.
+- Privacy: no account. Rootit cannot see which apps you chose. It does collect usage statistics and crash reports.
+- Offline: earning, planning and unlocking work without internet.
+- Price: a subscription, monthly or yearly, with a 3 day free trial for eligible new subscribers. The price depends on your country.
+- Publisher: DevLabs s.r.o.
+
+## Links
+
+- [Home and FAQ](https://getrootit.com/)
+- [App Store](https://apps.apple.com/app/id6845783465)
+- [Privacy Policy](https://getrootit.com/privacy)
+- [Terms of Service](https://getrootit.com/terms)
+
+## Guides
+
+- [How to stop doomscrolling](https://getrootit.com/blog/how-to-stop-doomscrolling)
+- [How to focus and stop scrolling](https://getrootit.com/blog/how-to-focus-and-stop-scrolling)
+- [A breathing technique for when you want to scroll](https://getrootit.com/blog/stop-scrolling-start-breathing)
+- [Replace doomscrolling with reading](https://getrootit.com/blog/stop-scrolling-start-reading)
+- [Stop scrolling, start moving](https://getrootit.com/blog/stop-scrolling-start-moving)
+
+Contact: support@getrootit.com
