@@ -1,3 +1,5 @@
+import { Linked } from '#/components/blog/linked'
+import { articleSchema } from '#/lib/schema'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useRef } from 'react'
 
@@ -10,9 +12,8 @@ import { Nav } from '#/components/site/nav'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '#/components/ui/accordion'
 import { pageHead } from '#/lib/head'
 import { useLocale } from '#/lib/locale'
-import { SITE } from '#/lib/site'
 import { m } from '#/paraglide/messages'
-import { getLocale, localizeHref } from '#/paraglide/runtime'
+import { getLocale } from '#/paraglide/runtime'
 
 const PATH = '/blog/how-to-stop-doomscrolling'
 const PUBLISHED = '2026-12-18'
@@ -41,34 +42,17 @@ export const Route = createFileRoute('/blog/how-to-stop-doomscrolling')({
     const locale = getLocale()
     const t = ARTICLE[locale]
     const head = pageHead(PATH, `${t.title} | Rootit`, t.description)
-    const url = SITE.url + localizeHref(PATH, { locale })
     return {
       ...head,
       meta: head.meta.map((tag) => ('property' in tag && tag.property === 'og:type' ? { ...tag, content: 'article' } : tag)),
-      scripts: [
-        {
-          type: 'application/ld+json',
-          children: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@graph': [
-              {
-                '@type': 'BlogPosting',
-                headline: t.title,
-                description: t.description,
-                datePublished: PUBLISHED,
-                inLanguage: locale,
-                mainEntityOfPage: url,
-                image: `${SITE.url}/og.png`,
-                author: { '@type': 'Organization', name: 'Rootit', url: SITE.url },
-              },
-              {
-                '@type': 'FAQPage',
-                mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-              },
-            ],
-          }),
-        },
-      ],
+      scripts: articleSchema({
+        path: PATH,
+        title: t.title,
+        description: t.description,
+        published: PUBLISHED,
+        faq: t.faq,
+        guides: CARDS.flatMap(({ to }, i) => (to ? [[t.ideas[i][0], to]] : [])),
+      }),
     }
   },
   component: Page,
@@ -80,7 +64,7 @@ const p = 'mt-4 title-2 font-normal text-muted'
 const paragraphs = (body: string[]) =>
   body.map((text) => (
     <p key={text} className={p}>
-      {text}
+      <Linked text={text} />
     </p>
   ))
 

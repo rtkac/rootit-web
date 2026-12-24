@@ -1,3 +1,5 @@
+import { articleSchema } from '#/lib/schema'
+import { ARTICLE } from '#/components/blog/doomscrolling-text'
 import { Linked } from '#/components/blog/linked'
 import { RelatedArticles } from '#/components/blog/related-articles'
 import { createFileRoute, Link } from '@tanstack/react-router'
@@ -15,9 +17,8 @@ import { Tagline } from '#/components/site/tagline'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '#/components/ui/accordion'
 import { pageHead } from '#/lib/head'
 import { useLocale } from '#/lib/locale'
-import { SITE } from '#/lib/site'
 import { m } from '#/paraglide/messages'
-import { getLocale, localizeHref } from '#/paraglide/runtime'
+import { getLocale } from '#/paraglide/runtime'
 
 const PATH = '/blog/how-to-focus-and-stop-scrolling'
 const PUBLISHED = '2026-12-20'
@@ -62,34 +63,18 @@ export const Route = createFileRoute('/blog/how-to-focus-and-stop-scrolling')({
     const locale = getLocale()
     const t = FOCUS[locale]
     const head = pageHead(PATH, `${t.title} | Rootit`, t.description)
-    const url = SITE.url + localizeHref(PATH, { locale })
     return {
       ...head,
       meta: head.meta.map((tag) => ('property' in tag && tag.property === 'og:type' ? { ...tag, content: 'article' } : tag)),
-      scripts: [
-        {
-          type: 'application/ld+json',
-          children: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@graph': [
-              {
-                '@type': 'BlogPosting',
-                headline: t.title,
-                description: t.description,
-                datePublished: PUBLISHED,
-                inLanguage: locale,
-                mainEntityOfPage: url,
-                image: `${SITE.url}/og.png`,
-                author: { '@type': 'Organization', name: 'Rootit', url: SITE.url },
-              },
-              {
-                '@type': 'FAQPage',
-                mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-              },
-            ],
-          }),
-        },
-      ],
+      scripts: articleSchema({
+        path: PATH,
+        title: t.title,
+        description: t.description,
+        published: PUBLISHED,
+        faq: t.faq,
+        sources: SOURCES,
+        trail: [[ARTICLE[locale].title, '/blog/how-to-stop-doomscrolling']],
+      }),
     }
   },
   component: Page,

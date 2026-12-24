@@ -130,7 +130,7 @@ Imports use the `#/*` alias for `./src/*`.
 ### Pages and SEO
 
 - Add a route as a file in `src/routes/` and build its head with `pageHead()` from `src/lib/head.ts`.
-- For a page that search engines should index, add its path and last change date to `INDEXED_PAGES` in `vite.config.ts`, and move the date when the page changes.
+- For a page that search engines should index, add its path and last change date to `PAGES` in `src/lib/pages.ts`, and move the date when the page changes.
 - For a blog article, add the route in `src/routes/blog/`, its text in `src/components/blog/`, the sitemap path, and a link from its card in the main article (`IDEAS`).
 
 ### Styling

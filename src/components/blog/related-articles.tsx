@@ -17,7 +17,15 @@ const ALL = [
 ] as const
 
 /** Every other article, under the one being read. */
-export function RelatedArticles({ current, locale, title }: { current: (typeof ALL)[number]['to']; locale: Locale; title: string }) {
+export function RelatedArticles({
+  current,
+  locale,
+  title,
+}: {
+  current: (typeof ALL)[number]['to'] | '/earn-screen-time'
+  locale: Locale
+  title: string
+}) {
   return (
     <nav aria-label={title} className="mt-16">
       <h2 className="title-1">{title}</h2>
