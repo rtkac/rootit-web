@@ -95,7 +95,7 @@ const en: ReadingArticle = {
     title: 'Why can’t I stop scrolling?',
     body: [
       'Mostly because nothing tells you to. A chapter ends and an episode rolls its credits, but a feed just loads the next thing. There are [other ways to stop doomscrolling](/blog/how-to-stop-doomscrolling) too.',
-      'The phone is also close by all day. Picking it up can turn into a habit that starts before you have decided anything. If your hand gets there first, [take one slow breath](/blog/stop-scrolling-start-breathing) before you choose.',
+      'The phone is also close by all day. Picking it up can turn into a habit that starts before you have decided anything. If your hand gets there first, [take one slow breath](/blog/stop-scrolling-start-breathing) before you choose. If it mostly happens in bed, [give your phone a bedtime](/blog/how-to-stop-scrolling-at-night).',
     ],
   },
   check: {
@@ -231,7 +231,7 @@ const ru: ReadingArticle = {
     title: 'Почему не получается перестать листать?',
     body: [
       'В основном потому, что ничто не подсказывает остановиться. Глава заканчивается, в сериале идут титры, а лента просто подгружает следующее. Есть и [другие способы перестать думскроллить](/blog/how-to-stop-doomscrolling).',
-      'К тому же телефон весь день под рукой. Потянуться за ним может стать привычкой, которая срабатывает раньше любого решения. Если рука успевает раньше, [сделай один медленный вдох](/blog/stop-scrolling-start-breathing) и тогда выбирай.',
+      'К тому же телефон весь день под рукой. Потянуться за ним может стать привычкой, которая срабатывает раньше любого решения. Если рука успевает раньше, [сделай один медленный вдох](/blog/stop-scrolling-start-breathing) и тогда выбирай. Если это чаще всего бывает в кровати, [убирай телефон за полчаса до сна](/blog/how-to-stop-scrolling-at-night).',
     ],
   },
   check: {
@@ -369,7 +369,7 @@ const cs: ReadingArticle = {
     title: 'Proč nejde přestat scrollovat?',
     body: [
       'Hlavně proto, že tě nic nezastaví. Kapitola skončí, u seriálu naskočí titulky, ale feed prostě načte další věc. Existují i [další způsoby, jak přestat s doomscrollingem](/blog/how-to-stop-doomscrolling).',
-      'Telefon je navíc celý den po ruce. Sáhnout po něm se může stát zvykem, který se spustí dřív, než se vůbec rozhodneš. Když je ruka rychlejší, [jednou se pomalu nadechni](/blog/stop-scrolling-start-breathing) a teprve pak si vyber.',
+      'Telefon je navíc celý den po ruce. Sáhnout po něm se může stát zvykem, který se spustí dřív, než se vůbec rozhodneš. Když je ruka rychlejší, [jednou se pomalu nadechni](/blog/stop-scrolling-start-breathing) a teprve pak si vyber. Jestli se to děje hlavně v posteli, [odlož telefon půl hodiny před spaním](/blog/how-to-stop-scrolling-at-night).',
     ],
   },
   check: {

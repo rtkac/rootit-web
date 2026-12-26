@@ -5,12 +5,13 @@
  */
 export const PAGES = {
   '/': '2026-12-23',
-  '/earn-screen-time': '2026-12-23',
-  '/blog/how-to-stop-doomscrolling': '2026-12-23',
-  '/blog/stop-scrolling-start-moving': '2026-12-23',
-  '/blog/how-to-focus-and-stop-scrolling': '2026-12-23',
-  '/blog/stop-scrolling-start-breathing': '2026-12-23',
-  '/blog/stop-scrolling-start-reading': '2026-12-23',
+  '/earn-screen-time': '2026-12-26',
+  '/blog/how-to-stop-doomscrolling': '2026-12-26',
+  '/blog/stop-scrolling-start-moving': '2026-12-26',
+  '/blog/how-to-focus-and-stop-scrolling': '2026-12-26',
+  '/blog/stop-scrolling-start-breathing': '2026-12-26',
+  '/blog/stop-scrolling-start-reading': '2026-12-26',
+  '/blog/how-to-stop-scrolling-at-night': '2026-12-26',
   // The "Last updated" date the two legal pages show.
   '/privacy': '2026-12-14',
   '/terms': '2026-12-14',
