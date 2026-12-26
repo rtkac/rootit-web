@@ -27,12 +27,13 @@ const CARDS: {
     | '/blog/how-to-focus-and-stop-scrolling'
     | '/blog/stop-scrolling-start-breathing'
     | '/blog/stop-scrolling-start-reading'
+    | '/blog/how-to-stop-scrolling-at-night'
 }[] = [
   { icon: 'walk', color: 'bg-butter', to: '/blog/stop-scrolling-start-moving' },
   { icon: 'focus', color: 'bg-peach', to: '/blog/how-to-focus-and-stop-scrolling' },
   { icon: 'meditate', color: 'bg-lilac', to: '/blog/stop-scrolling-start-breathing' },
   { icon: 'reading', color: 'bg-sky', to: '/blog/stop-scrolling-start-reading' },
-  { icon: 'winddown', color: 'bg-mint' },
+  { icon: 'winddown', color: 'bg-mint', to: '/blog/how-to-stop-scrolling-at-night' },
   { icon: 'call', color: 'bg-butter' },
   { icon: 'practice', color: 'bg-peach' },
 ]

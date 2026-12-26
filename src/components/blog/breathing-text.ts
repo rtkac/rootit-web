@@ -95,7 +95,7 @@ const en: BreathingArticle = {
   tagline: ['The feed can wait.', 'Take a breath first, then decide.'],
   moments: {
     title: 'How to stop obsessively scrolling: pick your moments',
-    lead: 'It helps to decide ahead of time when you will breathe. Choose one or two of these. If you would rather move, try [a short walk or workout](/blog/stop-scrolling-start-moving).',
+    lead: 'It helps to decide ahead of time when you will breathe. Choose one or two of these. If you would rather move, try [a short walk or workout](/blog/stop-scrolling-start-moving). For the end of the day there is [a 30 minute wind down routine](/blog/how-to-stop-scrolling-at-night).',
     instead: 'Try',
     items: [
       ['You wake up and reach for the phone', 'Three slow breaths before your feet touch the floor.'],
@@ -225,7 +225,7 @@ const ru: BreathingArticle = {
   tagline: ['Лента подождёт.', 'Сначала вдох, потом решение.'],
   moments: {
     title: 'Как перестать навязчиво листать: выбери моменты',
-    lead: 'Проще, когда заранее решено, в какой момент дышать. Выбери один или два. Если хочется подвигаться, попробуй [короткую прогулку или зарядку](/blog/stop-scrolling-start-moving).',
+    lead: 'Проще, когда заранее решено, в какой момент дышать. Выбери один или два. Если хочется подвигаться, попробуй [короткую прогулку или зарядку](/blog/stop-scrolling-start-moving). А для конца дня есть [вечерний ритуал на 30 минут](/blog/how-to-stop-scrolling-at-night).',
     instead: 'Попробуй',
     items: [
       ['Глаза открылись, а рука уже ищет телефон', 'Три медленных вдоха до того, как ноги коснутся пола.'],
@@ -356,7 +356,7 @@ const cs: BreathingArticle = {
   tagline: ['Feed počká.', 'Nejdřív se nadechni, pak se rozhodni.'],
   moments: {
     title: 'Jak přestat nutkavě scrollovat: vyber si chvíle',
-    lead: 'Pomáhá rozhodnout se předem, kdy se budeš věnovat dechu. Vyber si jednu nebo dvě chvíle. Jestli se chceš radši hýbat, zkus [krátkou procházku nebo cvičení](/blog/stop-scrolling-start-moving).',
+    lead: 'Pomáhá rozhodnout se předem, kdy se budeš věnovat dechu. Vyber si jednu nebo dvě chvíle. Jestli se chceš radši hýbat, zkus [krátkou procházku nebo cvičení](/blog/stop-scrolling-start-moving). Na konec dne je tu [večerní rutina na 30 minut](/blog/how-to-stop-scrolling-at-night).',
     instead: 'Zkus',
     items: [
       ['Probudíš se a saháš po telefonu', 'Tři pomalé nádechy, než se nohy dotknou podlahy.'],

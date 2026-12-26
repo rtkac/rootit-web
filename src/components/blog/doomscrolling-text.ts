@@ -113,7 +113,7 @@ const en: Article = {
   week: {
     title: 'A first week you can manage',
     body: [
-      'Keep it small. For the first few days, only move your charger out of the bedroom. Then add one activity at the time of day you scroll most. At the end of the week, keep whatever you liked and drop whatever felt like homework.',
+      'Keep it small. For the first few days, only move your charger out of the bedroom. Then add one activity at the time of day you scroll most. At the end of the week, keep whatever you liked and drop whatever felt like homework. If evenings are the hard part, here is [how to stop scrolling at night](/blog/how-to-stop-scrolling-at-night).',
       'You will still scroll sometimes. That is fine, and you can start again the same evening.',
     ],
   },
@@ -229,7 +229,7 @@ const ru: Article = {
   week: {
     title: 'Первая неделя без подвигов',
     body: [
-      'Начни с малого. Первые несколько дней просто заряжай телефон не в спальне. Потом добавь одно занятие на то время дня, когда листаешь больше всего. В конце недели оставь то, что понравилось, и брось то, что похоже на домашку.',
+      'Начни с малого. Первые несколько дней просто заряжай телефон не в спальне. Потом добавь одно занятие на то время дня, когда листаешь больше всего. В конце недели оставь то, что понравилось, и брось то, что похоже на домашку. Если труднее всего вечером, вот [как перестать сидеть в телефоне перед сном](/blog/how-to-stop-scrolling-at-night).',
       'Иногда ты всё равно будешь листать. Это нормально, и начать заново можно в тот же вечер.',
     ],
   },
@@ -348,7 +348,7 @@ const cs: Article = {
   week: {
     title: 'První týden, který se dá zvládnout',
     body: [
-      'Začni v malém. Prvních pár dní jen nabíjej telefon mimo ložnici. Pak přidej jednu činnost v době, kdy scrolluješ nejvíc. Na konci týdne si nech, co tě bavilo, a zahoď, co připomínalo domácí úkol.',
+      'Začni v malém. Prvních pár dní jen nabíjej telefon mimo ložnici. Pak přidej jednu činnost v době, kdy scrolluješ nejvíc. Na konci týdne si nech, co tě bavilo, a zahoď, co připomínalo domácí úkol. Jestli je nejtěžší večer, podívej se, [jak přestat scrollovat před spaním](/blog/how-to-stop-scrolling-at-night).',
       'Občas budeš scrollovat dál. To nevadí a začít znovu můžeš ještě ten večer.',
     ],
   },

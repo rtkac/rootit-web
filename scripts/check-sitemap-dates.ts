@@ -12,6 +12,7 @@ const SOURCES: [RegExp, string][] = [
   [/^src\/(routes\/blog\/how-to-focus-and-stop-scrolling|components\/blog\/focus-text)/, '/blog/how-to-focus-and-stop-scrolling'],
   [/^src\/(routes\/blog\/stop-scrolling-start-breathing|components\/blog\/breathing-text)/, '/blog/stop-scrolling-start-breathing'],
   [/^src\/(routes\/blog\/stop-scrolling-start-reading|components\/blog\/reading-)/, '/blog/stop-scrolling-start-reading'],
+  [/^src\/(routes\/blog\/how-to-stop-scrolling-at-night|components\/blog\/night-)/, '/blog/how-to-stop-scrolling-at-night'],
   [/^src\/(routes\/earn-screen-time|components\/earn\/)/, '/earn-screen-time'],
   [/^src\/routes\/privacy\.tsx$/, '/privacy'],
   [/^src\/routes\/terms\.tsx$/, '/terms'],

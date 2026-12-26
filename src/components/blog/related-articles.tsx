@@ -6,6 +6,7 @@ import { BREATHING } from './breathing-text'
 import { ARTICLE } from './doomscrolling-text'
 import { FOCUS } from './focus-text'
 import { MOVING } from './moving-text'
+import { NIGHT } from './night-text'
 import { READING } from './reading-text'
 
 const ALL = [
@@ -13,6 +14,7 @@ const ALL = [
   { to: '/blog/how-to-focus-and-stop-scrolling', text: FOCUS, art: 'focus' },
   { to: '/blog/stop-scrolling-start-breathing', text: BREATHING, art: 'breathe' },
   { to: '/blog/stop-scrolling-start-reading', text: READING, art: 'reading' },
+  { to: '/blog/how-to-stop-scrolling-at-night', text: NIGHT, art: 'nap' },
   { to: '/blog/stop-scrolling-start-moving', text: MOVING, art: 'walk' },
 ] as const
 

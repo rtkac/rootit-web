@@ -15,6 +15,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as BlogHowToFocusAndStopScrollingRouteImport } from './routes/blog/how-to-focus-and-stop-scrolling'
 import { Route as BlogHowToStopDoomscrollingRouteImport } from './routes/blog/how-to-stop-doomscrolling'
+import { Route as BlogHowToStopScrollingAtNightRouteImport } from './routes/blog/how-to-stop-scrolling-at-night'
 import { Route as BlogStopScrollingStartBreathingRouteImport } from './routes/blog/stop-scrolling-start-breathing'
 import { Route as BlogStopScrollingStartMovingRouteImport } from './routes/blog/stop-scrolling-start-moving'
 import { Route as BlogStopScrollingStartReadingRouteImport } from './routes/blog/stop-scrolling-start-reading'
@@ -51,6 +52,12 @@ const BlogHowToStopDoomscrollingRoute =
     path: '/blog/how-to-stop-doomscrolling',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogHowToStopScrollingAtNightRoute =
+  BlogHowToStopScrollingAtNightRouteImport.update({
+    id: '/blog/how-to-stop-scrolling-at-night',
+    path: '/blog/how-to-stop-scrolling-at-night',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogStopScrollingStartBreathingRoute =
   BlogStopScrollingStartBreathingRouteImport.update({
     id: '/blog/stop-scrolling-start-breathing',
@@ -77,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/blog/how-to-focus-and-stop-scrolling': typeof BlogHowToFocusAndStopScrollingRoute
   '/blog/how-to-stop-doomscrolling': typeof BlogHowToStopDoomscrollingRoute
+  '/blog/how-to-stop-scrolling-at-night': typeof BlogHowToStopScrollingAtNightRoute
   '/blog/stop-scrolling-start-breathing': typeof BlogStopScrollingStartBreathingRoute
   '/blog/stop-scrolling-start-moving': typeof BlogStopScrollingStartMovingRoute
   '/blog/stop-scrolling-start-reading': typeof BlogStopScrollingStartReadingRoute
@@ -88,6 +96,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/blog/how-to-focus-and-stop-scrolling': typeof BlogHowToFocusAndStopScrollingRoute
   '/blog/how-to-stop-doomscrolling': typeof BlogHowToStopDoomscrollingRoute
+  '/blog/how-to-stop-scrolling-at-night': typeof BlogHowToStopScrollingAtNightRoute
   '/blog/stop-scrolling-start-breathing': typeof BlogStopScrollingStartBreathingRoute
   '/blog/stop-scrolling-start-moving': typeof BlogStopScrollingStartMovingRoute
   '/blog/stop-scrolling-start-reading': typeof BlogStopScrollingStartReadingRoute
@@ -100,6 +109,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/blog/how-to-focus-and-stop-scrolling': typeof BlogHowToFocusAndStopScrollingRoute
   '/blog/how-to-stop-doomscrolling': typeof BlogHowToStopDoomscrollingRoute
+  '/blog/how-to-stop-scrolling-at-night': typeof BlogHowToStopScrollingAtNightRoute
   '/blog/stop-scrolling-start-breathing': typeof BlogStopScrollingStartBreathingRoute
   '/blog/stop-scrolling-start-moving': typeof BlogStopScrollingStartMovingRoute
   '/blog/stop-scrolling-start-reading': typeof BlogStopScrollingStartReadingRoute
@@ -113,6 +123,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/blog/how-to-focus-and-stop-scrolling'
     | '/blog/how-to-stop-doomscrolling'
+    | '/blog/how-to-stop-scrolling-at-night'
     | '/blog/stop-scrolling-start-breathing'
     | '/blog/stop-scrolling-start-moving'
     | '/blog/stop-scrolling-start-reading'
@@ -124,6 +135,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/blog/how-to-focus-and-stop-scrolling'
     | '/blog/how-to-stop-doomscrolling'
+    | '/blog/how-to-stop-scrolling-at-night'
     | '/blog/stop-scrolling-start-breathing'
     | '/blog/stop-scrolling-start-moving'
     | '/blog/stop-scrolling-start-reading'
@@ -135,6 +147,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/blog/how-to-focus-and-stop-scrolling'
     | '/blog/how-to-stop-doomscrolling'
+    | '/blog/how-to-stop-scrolling-at-night'
     | '/blog/stop-scrolling-start-breathing'
     | '/blog/stop-scrolling-start-moving'
     | '/blog/stop-scrolling-start-reading'
@@ -147,6 +160,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   BlogHowToFocusAndStopScrollingRoute: typeof BlogHowToFocusAndStopScrollingRoute
   BlogHowToStopDoomscrollingRoute: typeof BlogHowToStopDoomscrollingRoute
+  BlogHowToStopScrollingAtNightRoute: typeof BlogHowToStopScrollingAtNightRoute
   BlogStopScrollingStartBreathingRoute: typeof BlogStopScrollingStartBreathingRoute
   BlogStopScrollingStartMovingRoute: typeof BlogStopScrollingStartMovingRoute
   BlogStopScrollingStartReadingRoute: typeof BlogStopScrollingStartReadingRoute
@@ -196,6 +210,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogHowToStopDoomscrollingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/how-to-stop-scrolling-at-night': {
+      id: '/blog/how-to-stop-scrolling-at-night'
+      path: '/blog/how-to-stop-scrolling-at-night'
+      fullPath: '/blog/how-to-stop-scrolling-at-night'
+      preLoaderRoute: typeof BlogHowToStopScrollingAtNightRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/stop-scrolling-start-breathing': {
       id: '/blog/stop-scrolling-start-breathing'
       path: '/blog/stop-scrolling-start-breathing'
@@ -227,6 +248,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   BlogHowToFocusAndStopScrollingRoute: BlogHowToFocusAndStopScrollingRoute,
   BlogHowToStopDoomscrollingRoute: BlogHowToStopDoomscrollingRoute,
+  BlogHowToStopScrollingAtNightRoute: BlogHowToStopScrollingAtNightRoute,
   BlogStopScrollingStartBreathingRoute: BlogStopScrollingStartBreathingRoute,
   BlogStopScrollingStartMovingRoute: BlogStopScrollingStartMovingRoute,
   BlogStopScrollingStartReadingRoute: BlogStopScrollingStartReadingRoute,
