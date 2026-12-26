@@ -1,7 +1,7 @@
 import { useRouterState } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 
-const SECTIONS = ['how', 'demo', 'faq']
+const SECTIONS = ['how', 'faq']
 
 /** The menu item for where the visitor is: the blog, or the home page section that is being read. */
 export function useActiveLink() {

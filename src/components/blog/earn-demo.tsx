@@ -13,7 +13,7 @@ const START_BALANCE = 30
 /** Every timer takes this long here, whatever length is picked, so nobody has to wait. */
 const RUN_MS = 4000
 /** How long the sheet takes to slide down, as in its animation classes. */
-const CLOSE_MS = 400
+const CLOSE_MS = 220
 
 export type DemoText = {
   label: string
@@ -69,6 +69,10 @@ export function EarnDemo({ locale, text, groups }: { locale: Locale; text: DemoT
   const [minutes, setMinutes] = useState(15)
   const [earned, setEarned] = useState(0)
   const [part, setPart] = useState(0)
+  const [paused, setPaused] = useState(false)
+  // The whole minutes done when the timer was finished early, as in the app.
+  const [early, setEarly] = useState<number>()
+  const ran = useRef(0)
   // The How long sheet stays mounted while it slides away.
   const [closing, setClosing] = useState(false)
   const [scale, setScale] = useState(0.8)
@@ -83,17 +87,18 @@ export function EarnDemo({ locale, text, groups }: { locale: Locale; text: DemoT
   }, [])
 
   useEffect(() => {
-    if (step !== 'timer') return
-    const startedAt = Date.now()
+    if (step !== 'timer' || paused) return
+    const startedAt = Date.now() - ran.current
     const tick = setInterval(() => {
-      const done = (Date.now() - startedAt) / RUN_MS
+      ran.current = Date.now() - startedAt
+      const done = ran.current / RUN_MS
       setPart(Math.min(1, done))
       if (done < 1) return
       setEarned((total) => total + minutes)
       setStep('done')
     }, 50)
     return () => clearInterval(tick)
-  }, [step, minutes])
+  }, [step, minutes, paused])
 
   useEffect(() => {
     if (!closing) return
@@ -117,8 +122,9 @@ export function EarnDemo({ locale, text, groups }: { locale: Locale; text: DemoT
         <div ref={frame} className="absolute top-[1.826%] left-[4.48%] h-[96.35%] w-[91.04%] overflow-hidden rounded-[14%/6.4%] bg-black">
           <div className="app app-bg absolute top-0 left-0 h-[850px] w-[390px] origin-top-left" style={{ transform: `scale(${scale})` }}>
             <StatusBar />
-            {(step === 'pick' || step === 'length') && (
-              <div inert={step === 'length'} className="absolute inset-0">
+            {/* The Earn screen and the sheet stay under the timer while it slides up. */}
+            {(step === 'pick' || step === 'length' || step === 'timer') && (
+              <div inert={step !== 'pick'} className="absolute inset-0">
                 <Earn
                   t={t}
                   activities={shown.activities}
@@ -129,40 +135,56 @@ export function EarnDemo({ locale, text, groups }: { locale: Locale; text: DemoT
                 />
               </div>
             )}
-            {step === 'length' && (
-              <Length
-                t={t}
-                art={art}
-                name={t.activities[id]}
-                question={text.questions[id]!}
-                picked={minutes}
-                max={MAX[id]}
-                closing={closing}
-                onPick={setMinutes}
-                onStart={() => {
-                  setPart(0)
-                  setStep('timer')
-                }}
-                onClose={() => setClosing(true)}
-              />
-            )}
-            {(step === 'timer' || step === 'done') && (
-              <Timer
-                t={t}
-                art={art}
-                name={t.activities[id]}
-                minutes={minutes}
-                earnedToday={DONE_TODAY + earned}
-                part={part}
-                done={step === 'done'}
-                closing={false}
-                onFinish={() => setStep('today')}
-              />
+            {(step === 'length' || step === 'timer') && (
+              <div inert={step === 'timer'}>
+                <Length
+                  t={t}
+                  art={art}
+                  name={t.activities[id]}
+                  question={text.questions[id]!}
+                  picked={minutes}
+                  max={MAX[id]}
+                  closing={closing}
+                  onPick={setMinutes}
+                  onStart={() => {
+                    setPart(0)
+                    ran.current = 0
+                    setPaused(false)
+                    setEarly(undefined)
+                    setStep('timer')
+                  }}
+                  onClose={() => setClosing(true)}
+                />
+              </div>
             )}
             {step === 'today' && (
               <div inert className="absolute inset-0 isolate">
                 <Today ready={START_BALANCE + earned} later={0} />
-                <TabBar tab="today" progress={1} />
+                <TabBar />
+              </div>
+            )}
+            {(step === 'timer' || step === 'done' || step === 'today') && (
+              <div inert={step === 'today'}>
+                <Timer
+                  t={t}
+                  art={art}
+                  name={t.activities[id]}
+                  minutes={minutes}
+                  earnedToday={DONE_TODAY + earned}
+                  part={part}
+                  done={step !== 'timer' && early === undefined}
+                  paused={paused}
+                  early={early}
+                  onPause={() => setPaused(!paused)}
+                  onEarly={() => {
+                    const whole = Math.floor(part * minutes)
+                    setEarly(whole)
+                    setEarned((total) => total + whole)
+                    setStep('done')
+                  }}
+                  closing={step === 'today'}
+                  onFinish={() => setStep('today')}
+                />
               </div>
             )}
           </div>
@@ -183,7 +205,8 @@ export function EarnDemo({ locale, text, groups }: { locale: Locale; text: DemoT
           <ArrowCounterClockwiseIcon weight="bold" aria-hidden />
         </button>
         <span aria-live="polite" className="body-5 text-muted">
-          {text.captions[step]}
+          {/* Finished early, the app's button says Done instead of Finish. */}
+          {step === 'done' && early !== undefined ? text.captions.done.replace(t.finish, t.done) : text.captions[step]}
         </span>
       </figcaption>
     </figure>

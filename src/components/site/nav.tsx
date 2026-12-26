@@ -14,7 +14,6 @@ export function Nav() {
   const active = useActiveLink()
   const links = [
     { id: 'how', to: '/', hash: 'how', label: m.nav_how() },
-    { id: 'demo', to: '/', hash: 'demo', label: m.nav_demo() },
     { id: 'faq', to: '/', hash: 'faq', label: m.nav_faq() },
     { id: 'blog', to: '/blog/how-to-stop-doomscrolling', hash: undefined, label: m.nav_blog() },
   ] as const

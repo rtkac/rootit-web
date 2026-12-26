@@ -54,7 +54,14 @@
     "wellDone1": "Well ",
     "wellDone2": "done.",
     "finish": "Finish",
-    "todayTotal": "{{time}} earned today"
+    "todayTotal": "{{time}} earned today",
+    "finishedEarly": "finished early",
+    "paused": "paused",
+    "pause": "Pause",
+    "resume": "Resume",
+    "holding": "Keep holding…",
+    "holdA11y": "Press and hold to finish early",
+    "done": "Done"
   },
   "ru": {
     "earnTitle": "Заработай время.",
@@ -111,7 +118,14 @@
     "wellDone1": "Отличная ",
     "wellDone2": "работа.",
     "finish": "Завершить",
-    "todayTotal": "Сегодня получено: {{time}}"
+    "todayTotal": "Сегодня получено: {{time}}",
+    "finishedEarly": "завершено раньше",
+    "paused": "пауза",
+    "pause": "Пауза",
+    "resume": "Продолжить",
+    "holding": "Продолжай удерживать…",
+    "holdA11y": "Нажми и удерживай, чтобы завершить раньше",
+    "done": "Готово"
   },
   "cs": {
     "earnTitle": "Vydělej čas.",
@@ -168,6 +182,13 @@
     "wellDone1": "Skvělá ",
     "wellDone2": "práce.",
     "finish": "Dokončit",
-    "todayTotal": "Dnes vyděláno: {{time}}"
+    "todayTotal": "Dnes vyděláno: {{time}}",
+    "finishedEarly": "dokončeno dřív",
+    "paused": "pozastaveno",
+    "pause": "Pozastavit",
+    "resume": "Pokračovat",
+    "holding": "Drž dál…",
+    "holdA11y": "Stiskni a podrž pro dřívější dokončení",
+    "done": "Hotovo"
   }
 }

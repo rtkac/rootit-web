@@ -78,13 +78,3 @@ export function DayBar({ parts }: { parts: DayPart[] }) {
     </div>
   )
 }
-
-/** A day's total, as the app's CapCard: a label and the time, with no bar. */
-export function CapCard({ label, minutes }: { label: string; minutes: number }) {
-  return (
-    <div className={cn(glass, 'flex items-baseline justify-between gap-2 rounded-[22px] px-[16px] py-[12px] text-[13px]')}>
-      <span className={muted}>{label}</span>
-      <span className="font-semibold tabular-nums">{duration(minutes)}</span>
-    </div>
-  )
-}
