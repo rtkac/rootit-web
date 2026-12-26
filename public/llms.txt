@@ -9,6 +9,7 @@ Facts as of December 2026:
 - How you earn: pick an activity and start its timer. Each full minute earns one minute of app time.
 - Verification: Rootit runs a timer and relies on your honesty. It does not use the camera or need Apple Health.
 - Locking: it uses Apple's Screen Time. You pick the apps in Apple's picker, and they lock again when your minutes run out.
+- Time left: a Live Activity shows the countdown on the Lock Screen, and in the Dynamic Island on iPhones that have one, both while earning and while spending.
 - Privacy: no account. Rootit cannot see which apps you chose. It does collect usage statistics and crash reports.
 - Offline: earning, planning and unlocking work without internet.
 - Price: a subscription, monthly or yearly, with a 3 day free trial for eligible new subscribers. The price depends on your country.

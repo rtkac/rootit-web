@@ -3,11 +3,11 @@ import { useSyncExternalStore } from 'react'
 import { cn } from '#/lib/utils'
 import { m } from '#/paraglide/messages'
 import { getLocale } from '#/paraglide/runtime'
-import { LATER, PLANT_STAGE, READY, SPENT, TODAY, TOMORROW, icon, type Entry } from './data'
+import { LATER, PLANT_STAGE, READY, SPENT, TODAY, icon, type Entry } from './data'
 import { Plant, type PlantStage } from './plant'
-import { Button, CapCard, DayBar, Duration, Svg, duration, glass, muted } from './ui'
+import { Button, DayBar, Duration, Svg, duration, glass, muted } from './ui'
 
-// Pictures of the app's Today and Plan screens (rootit: app/(tabs)/today.tsx and plan.tsx). Their buttons are drawn, not clickable.
+// A picture of the app's Today screen (rootit: app/(tabs)/today.tsx). Its buttons are drawn, not clickable.
 const scroll = 'phone-scroll absolute inset-0 px-[24px] pt-[62px] pb-[130px]'
 const ACCENT = 'text-[#8dffb8]'
 
@@ -25,13 +25,6 @@ function useNow<T>(read: (now: Date) => T, prerendered: T) {
 function useGreeting() {
   const hour = useNow((now) => now.getHours(), 9)
   return hour < 12 ? m.d_morning() : hour < 18 ? m.d_afternoon() : m.d_greeting()
-}
-
-function useTomorrowDate() {
-  return useNow((day) => {
-    day.setDate(day.getDate() + 1)
-    return new Intl.DateTimeFormat(getLocale(), { weekday: 'short', month: 'short', day: 'numeric' }).format(day)
-  }, '')
 }
 
 // The sample times on a 24 hour clock, written as iOS does in the screenshots: 08:00 in English and Russian, 8:00 in
@@ -163,34 +156,6 @@ export function Today({ ready = READY, later = LATER, stage = PLANT_STAGE }: { r
                 {m.d_start()}
               </span>
             )}
-          </Row>
-        ))}
-      </ul>
-      <AddPlan />
-    </div>
-  )
-}
-
-export function Plan() {
-  const tomorrow = useTomorrowDate()
-  const total = TOMORROW.reduce((sum, e) => sum + e.minutes, 0)
-  return (
-    <div className={scroll}>
-      <h2 className="mx-[4px] text-[36px] leading-[39px] font-light tracking-[-1.1px]">{m.d_plan_title()}</h2>
-      <p className="mx-[4px] mt-[8px] text-[15px] leading-[21px] text-[#f2f7f3]/[.72]">{m.d_plan_sub()}</p>
-      <div className="mt-[18px]">
-        <CapCard label={m.d_planned()} minutes={total} />
-      </div>
-      <Section title={m.d_tomorrow()} summary={[tomorrow, m.d_activities({ n: TOMORROW.length })].filter(Boolean).join(' · ')} />
-      <ul className="flex flex-col gap-[10px]">
-        {TOMORROW.map((e) => (
-          <Row key={e.id} entry={e}>
-            <span
-              aria-hidden
-              className="flex size-[40px] shrink-0 items-center justify-center rounded-full border border-[#fff]/[.14] bg-[#fff]/[.07]"
-            >
-              <Svg d="M4 20h4L18.5 9.5a2.12 2.12 0 0 0-3-3L5 17v3zM13.5 6.5l3 3" size={17} width={1.9} />
-            </span>
           </Row>
         ))}
       </ul>

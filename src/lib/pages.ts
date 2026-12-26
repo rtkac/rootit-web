@@ -4,7 +4,7 @@
  * the day of the build.
  */
 export const PAGES = {
-  '/': '2026-12-23',
+  '/': '2026-12-26',
   '/earn-screen-time': '2026-12-26',
   '/blog/how-to-stop-doomscrolling': '2026-12-26',
   '/blog/stop-scrolling-start-moving': '2026-12-26',

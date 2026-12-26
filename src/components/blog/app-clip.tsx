@@ -2,11 +2,13 @@ import { PauseIcon, PlayIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 import { icon, TODAY } from '#/components/demo/data'
+import { useDial, useSwipeDown } from '#/components/demo/motion'
 import { Today } from '#/components/demo/screens'
 import { StatusBar } from '#/components/demo/status-bar'
 import { TabBar } from '#/components/demo/tab-bar'
 import { duration, Duration, Svg } from '#/components/demo/ui'
 import { cn } from '#/lib/utils'
+import { m } from '#/paraglide/messages'
 import type { Locale } from '#/paraglide/runtime'
 import CLIP from './clip-text.json'
 
@@ -33,6 +35,8 @@ export type ClipText = (typeof CLIP)['en']
 const fill = (text: string, values: Record<string, string>) => text.replace(/{{(\w+)}}/g, (_, key) => values[key])
 
 const amber = 'bg-linear-135 from-[#ffc15e] to-[#ff8a5b] text-[#1b1006] shadow-[0_10px_32px_rgba(255,150,80,0.32)]'
+/** A main button while it is held. */
+const pressed = 'active:scale-[.97] active:from-[#d9a24f] active:to-[#d9724a]'
 const round = 'flex shrink-0 items-center justify-center rounded-full border'
 
 /** A finger tapping the screen, shortly before the next one opens. */
@@ -122,7 +126,7 @@ export function Earn({
   }, [])
 
   return (
-    <div className="app-bg absolute inset-0 animate-in overflow-hidden px-[24px] pt-[63px] duration-[350ms] slide-in-from-right">
+    <div className="app-bg absolute inset-0 animate-in overflow-hidden px-[24px] pt-[63px] duration-500 ease-app-sheet slide-in-from-right motion-reduce:animate-none">
       <span className={cn(round, 'size-[44px] border-[#fff]/[.14] bg-[#fff]/[.07]')}>
         <Svg d="M15 5l-7 7 7 7" />
       </span>
@@ -139,7 +143,7 @@ export function Earn({
               aria-pressed={id === selected}
               onClick={() => onCategory?.(id)}
               className={cn(
-                'flex h-[44px] shrink-0 items-center gap-[8px] rounded-[22px] px-[16px] text-[14px] disabled:opacity-40',
+                'flex h-[44px] shrink-0 items-center gap-[8px] rounded-[22px] px-[16px] text-[14px] active:opacity-[.72] disabled:opacity-40',
                 id === selected
                   ? 'border-[1.5px] border-[#8dffb8] bg-[#8dffb8]/[.16] font-semibold'
                   : 'border border-[#fff]/[.14] bg-[#fff]/[.07] font-medium',
@@ -164,7 +168,7 @@ export function Earn({
             type="button"
             key={id}
             onClick={() => onPick?.(id)}
-            className="flex h-[128px] flex-col items-center justify-between rounded-[24px] border border-[#fff]/[.11] bg-[#fff]/[.06] px-[6px] pt-[12px] pb-[10px]"
+            className="flex h-[128px] flex-col items-center justify-between rounded-[24px] border border-[#fff]/[.11] bg-[#fff]/[.06] px-[6px] pt-[12px] pb-[10px] active:opacity-[.72]"
           >
             <span className={cn(round, tint, 'size-[60px] border-[#fff]/[.12]')}>
               <img src={icon(art)} alt="" width={38} height={38} />
@@ -179,34 +183,16 @@ export function Earn({
   )
 }
 
-/** Follows the target in `ms`, easing out: the dial wheel turning to a picked length. */
-export function useTween(target: number, ms: number) {
-  const [value, setValue] = useState(target)
-  const shown = useRef(target)
-
-  useEffect(() => {
-    const from = shown.current
-    if (from === target) return
-    const start = performance.now()
-    let frame = requestAnimationFrame(function tick(now) {
-      const part = Math.min(1, Math.max(0, (now - start) / ms))
-      shown.current = from + (target - from) * (1 - (1 - part) ** 3)
-      setValue(shown.current)
-      if (part < 1) frame = requestAnimationFrame(tick)
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [target, ms])
-
-  return value
-}
-
 // The dial: a 700 pt wheel whose top edge shows, 1.2 degrees per minute.
-const TICKS = Array.from({ length: 61 }, (_, i) => i)
+const TICKS = Array.from({ length: 121 }, (_, i) => i)
+
+/** A length for a quick chip or a tick: "45", "1h", "1h30". */
+const short = (n: number) => (n < 60 ? `${n}` : `${Math.floor(n / 60)}${m.d_h()}${n % 60 || ''}`)
 
 /** `value` may be between two minutes while the wheel turns. */
-function Dial({ value }: { value: number }) {
+function Dial({ value, max, ...handlers }: { value: number; max: number } & React.ComponentProps<'div'>) {
   return (
-    <div className="absolute inset-x-0 top-[403px] h-[220px]">
+    <div {...handlers} className="absolute inset-x-0 top-[403px] h-[220px] touch-pan-y select-none">
       <div
         className="absolute top-[40px] left-[-155px] size-[700px] rounded-full border border-[#8dffb8]/[.22] shadow-[0_-8px_34px_rgba(53,208,127,0.22)]"
         style={{ background: 'radial-gradient(circle at 50% 0%, #12221a 0%, #0a140f 30%, #050a07 100%)' }}
@@ -215,7 +201,7 @@ function Dial({ value }: { value: number }) {
         const major = n % 30 === 0
         const mid = !major && n % 15 === 0
         const five = !major && !mid && n % 5 === 0
-        const near = Math.max(0.18, 1 - Math.abs(n - value) / 45) * (major || mid || five ? 1 : 0.5)
+        const near = (n <= max ? Math.max(0.18, 1 - Math.abs(n - value) / 45) : 0.1) * (major || mid || five ? 1 : 0.5)
         return (
           <span key={n} className="absolute top-[390px] left-[195px] size-0" style={{ rotate: `${(n - value) * 1.2}deg` }}>
             <span
@@ -230,7 +216,7 @@ function Dial({ value }: { value: number }) {
             />
             {major && (
               <span className="absolute left-[-30px] w-[60px] text-center text-[12px] font-semibold" style={{ top: -306, opacity: near }}>
-                {n}
+                {short(n)}
               </span>
             )}
           </span>
@@ -287,45 +273,56 @@ export function Length({
   onStart?: () => void
   onClose?: () => void
 }) {
-  const wheel = useTween(picked, 380)
+  const dial = useDial(picked, max, onPick)
+  const { drag, dragging, handlers } = useSwipeDown(onClose)
 
   return (
     <>
       <div
         className={cn(
-          'absolute inset-0 animate-in bg-[#000]/60 duration-300 fade-in-0',
-          closing && 'animate-out fade-out-0 fill-mode-forwards',
+          'absolute inset-0 bg-[#000]/[.62] motion-reduce:animate-none',
+          closing
+            ? 'animate-out duration-[220ms] ease-app-out fade-out-0 fill-mode-forwards'
+            : 'animate-in duration-300 ease-app-sheet fade-in-0',
         )}
+        style={{ opacity: 1 - Math.min(1, drag / 785) }}
+        onClick={onClose}
       />
       <div
         className={cn(
-          'absolute inset-x-0 top-[65px] bottom-0 animate-in overflow-hidden rounded-t-[32px] border border-[#fff]/[.12] duration-500 slide-in-from-bottom',
-          closing && 'animate-out duration-[400ms] fill-mode-forwards slide-out-to-bottom',
+          'absolute inset-x-0 top-[65px] bottom-0 overflow-hidden rounded-t-[32px] border border-[#fff]/[.12] shadow-[0_-14px_40px_rgba(0,0,0,0.45)] motion-reduce:animate-none',
+          closing
+            ? 'animate-out duration-[220ms] ease-app-out fill-mode-forwards slide-out-to-bottom'
+            : 'animate-in duration-300 ease-app-sheet slide-in-from-bottom',
+          !dragging && 'transition-[translate]',
         )}
-        style={{ background: 'linear-gradient(180deg, #132219 0%, #0e1813 45%)' }}
+        style={{ background: 'linear-gradient(180deg, #132219 0%, #0e1813 45%)', translate: `0 ${drag}px` }}
       >
         <div
           className="absolute -inset-x-[60px] top-[200px] h-[420px]"
           style={{ background: 'radial-gradient(closest-side at 50% 58%, #35d07f6b, #35d07f29 50%, transparent)' }}
         />
         <span className="absolute top-[9px] left-[173px] h-[5px] w-[44px] rounded-full bg-[#fff]/40" />
-        <div className="absolute inset-x-[16px] top-[24px] flex h-[44px] items-center justify-center gap-[8px] text-[15px] font-medium">
-          <span className={cn(round, 'size-[28px] border-[#8dffb8]/35 bg-[#8dffb8]/[.12]')}>
-            <img src={icon(art)} alt="" width={18} height={18} />
-          </span>
-          {name}
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={t.notNow}
-            className={cn(round, 'absolute top-0 right-0 size-[44px] border-[#fff]/[.16] bg-[#fff]/[.08]')}
-          >
-            <Svg d="M6 6l12 12M18 6L6 18" size={16} width={2.2} />
-          </button>
+        {/* The top area, which swipes the drawer down */}
+        <div {...handlers} className="absolute inset-x-0 top-0 h-[190px] touch-none select-none">
+          <div className="absolute inset-x-[16px] top-[24px] flex h-[44px] items-center justify-center gap-[8px] text-[15px] font-medium">
+            <span className={cn(round, 'size-[28px] border-[#8dffb8]/35 bg-[#8dffb8]/[.12]')}>
+              <img src={icon(art)} alt="" width={18} height={18} />
+            </span>
+            {name}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={t.notNow}
+              className={cn(round, 'absolute top-0 right-0 size-[44px] border-[#fff]/[.16] bg-[#fff]/[.08] active:bg-[#fff]/[.16]')}
+            >
+              <Svg d="M6 6l12 12M18 6L6 18" size={16} width={2.2} />
+            </button>
+          </div>
+          <p className="absolute inset-x-[32px] top-[96px] text-center text-[29px] leading-[34px] font-medium tracking-[-0.6px]">
+            {question}
+          </p>
         </div>
-        <p className="absolute inset-x-[32px] top-[96px] text-center text-[29px] leading-[34px] font-medium tracking-[-0.6px]">
-          {question}
-        </p>
         <div className="absolute inset-x-0 top-[200px] flex justify-center">
           <div className="flex gap-[2px] rounded-[24px] border border-[#fff]/10 bg-[#fff]/[.06] p-[4px]">
             {LENGTHS.filter((n) => n <= max).map((n) => (
@@ -335,13 +332,13 @@ export function Length({
                 onClick={() => onPick?.(n)}
                 aria-pressed={n === picked}
                 className={cn(
-                  'flex h-[38px] min-w-[52px] items-center justify-center rounded-[19px] border text-[14px]',
+                  'flex h-[38px] min-w-[52px] items-center justify-center rounded-[19px] border text-[14px] active:opacity-[.72]',
                   n === picked
                     ? 'border-[#fff]/[.16] bg-[#f2f7f3]/[.14] font-semibold'
                     : 'border-transparent font-medium text-[#f2f7f3]/60',
                 )}
               >
-                {n}
+                {short(n)}
               </button>
             ))}
           </div>
@@ -353,8 +350,12 @@ export function Length({
             unit="text-[22px] text-[#f2f7f3]/[.78]"
           />
         </p>
-        <p className="absolute inset-x-0 top-[382px] text-center text-[14px] text-[#f2f7f3]/60">{fill(t.upTo, { time: duration(max) })}</p>
-        <Dial value={wheel} />
+        {max < 120 && (
+          <p className="absolute inset-x-0 top-[382px] text-center text-[14px] text-[#f2f7f3]/60">
+            {fill(t.upTo, { time: duration(max) })}
+          </p>
+        )}
+        <Dial value={dial.value} max={max} {...dial.handlers} />
         <div className="absolute inset-x-0 top-[572px] flex justify-center">
           <span className="flex h-[44px] items-center gap-[8px] rounded-[22px] border border-[#ffc15e]/30 bg-[#ffc15e]/[.08] px-[18px] text-[14px] whitespace-pre text-[#f2f7f3]/[.82]">
             <img src={icon('coin')} alt="" width={18} height={18} />
@@ -369,7 +370,7 @@ export function Length({
           <button
             type="button"
             onClick={onStart}
-            className={cn(amber, 'flex h-[56px] items-center gap-[10px] rounded-full px-[26px] text-[17px] font-semibold')}
+            className={cn(amber, pressed, 'flex h-[56px] items-center gap-[10px] rounded-full px-[26px] text-[17px] font-semibold')}
           >
             {t.startTimer}
             <Svg d="M5 12h14M13 6l6 6-6 6" size={18} width={2.2} />
@@ -377,7 +378,7 @@ export function Length({
           <button
             type="button"
             onClick={onClose}
-            className="mt-[12px] flex h-[38px] items-center text-[15px] font-medium text-[#f2f7f3]/[.72]"
+            className="mt-[12px] flex h-[38px] items-center text-[15px] font-medium text-[#f2f7f3]/[.72] active:opacity-[.72]"
           >
             {t.notNow}
           </button>
@@ -386,6 +387,10 @@ export function Length({
     </>
   )
 }
+
+/** The app's FadeUp, for the lines of the finished timer. */
+const fadeUp =
+  'animate-in duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] fill-mode-backwards fade-in-0 slide-in-from-bottom-[18px] motion-reduce:animate-none'
 
 const R = 128
 const CIRC = 2 * Math.PI * R
@@ -404,6 +409,48 @@ const SPARKS = Array.from({ length: 18 }, (_, i) => {
   }
 })
 
+/** Fills while it is held for a second, then finishes the timer early. Let go sooner and it drains (the app's HoldButton). */
+function HoldButton({ t, onComplete }: { t: ClipText; onComplete?: () => void }) {
+  const [holding, setHolding] = useState(false)
+  const release = () => setHolding(false)
+  const isPress = (e: React.KeyboardEvent) => e.key === ' ' || e.key === 'Enter'
+  return (
+    <button
+      type="button"
+      aria-label={t.holdA11y}
+      onPointerDown={(e) => e.button === 0 && setHolding(true)}
+      onPointerUp={release}
+      onPointerLeave={release}
+      onPointerCancel={release}
+      onContextMenu={(e) => e.preventDefault()}
+      onKeyDown={(e) => {
+        if (!isPress(e)) return
+        e.preventDefault()
+        setHolding(true)
+      }}
+      onKeyUp={(e) => {
+        if (!isPress(e)) return
+        e.preventDefault()
+        release()
+      }}
+      onBlur={release}
+      // A click without a pointer or a key comes from a screen reader, which cannot hold.
+      onClick={(e) => e.detail === 0 && onComplete?.()}
+      className="relative flex h-[56px] flex-1 touch-none items-center justify-center overflow-hidden rounded-[28px] border border-[#fff]/20 bg-[#fff]/[.06] px-[18px] text-[16px] font-semibold select-none"
+    >
+      <span
+        aria-hidden
+        onTransitionEnd={() => holding && onComplete?.()}
+        className={cn(
+          'absolute inset-0 origin-left bg-linear-to-r from-[#ffc15e]/55 to-[#ff8a5b]/65 transition-transform',
+          holding ? 'duration-1000 ease-linear' : 'scale-x-0 duration-500 ease-[cubic-bezier(0.45,0,0.55,1)]',
+        )}
+      />
+      <span className="relative">{holding ? t.holding : t.hold}</span>
+    </button>
+  )
+}
+
 export function Timer({
   t,
   art = 'walk',
@@ -413,6 +460,10 @@ export function Timer({
   part,
   done,
   closing,
+  paused = false,
+  early,
+  onPause,
+  onEarly,
   onFinish,
 }: {
   t: ClipText
@@ -423,12 +474,22 @@ export function Timer({
   part: number
   done: boolean
   closing: boolean
+  paused?: boolean
+  /** The minutes earned when it was finished early. */
+  early?: number
+  onPause?: () => void
+  onEarly?: () => void
   onFinish?: () => void
 }) {
   const left = Math.ceil((1 - part) * minutes * 60)
   const dash = { strokeDasharray: CIRC, strokeDashoffset: CIRC * (1 - part), strokeLinecap: 'round' as const }
   return (
-    <div className={cn('app-bg absolute inset-0', closing && 'animate-out duration-[400ms] fill-mode-forwards slide-out-to-bottom')}>
+    <div
+      className={cn(
+        'app-bg absolute inset-0 duration-500 ease-[cubic-bezier(0.42,0,0.58,1)] motion-reduce:animate-none',
+        closing ? 'animate-out fill-mode-forwards slide-out-to-bottom motion-reduce:hidden' : 'animate-in slide-in-from-bottom',
+      )}
+    >
       <div className="absolute inset-x-0 top-[75px] flex justify-center">
         <span className="flex h-[36px] items-center gap-[8px] rounded-[18px] border border-[#fff]/[.14] bg-[#fff]/[.08] pr-[14px] pl-[6px] text-[13px]">
           <span className={cn(round, 'size-[26px] border-[#8dffb8]/35 bg-[#8dffb8]/[.12]')}>
@@ -477,17 +538,24 @@ export function Timer({
             <span className="absolute inset-x-0 top-[94px] text-center text-[64px] leading-[70px] font-light tracking-[-2.5px] tabular-nums">
               {String(Math.floor(left / 60)).padStart(2, '0')}:{String(left % 60).padStart(2, '0')}
             </span>
-            <span className="absolute inset-x-0 top-[168px] text-center text-[18px] font-medium text-[#f2f7f3]/[.74]">{t.left}</span>
+            <span className="absolute inset-x-0 top-[168px] text-center text-[18px] font-medium text-[#f2f7f3]/[.74]">
+              {early !== undefined ? t.finishedEarly : paused ? t.paused : t.left}
+            </span>
           </>
         )}
       </div>
       {done ? (
         <>
-          <p className="absolute inset-x-[24px] top-[463px] animate-in text-center text-[36px] leading-[40px] font-light tracking-[-1.1px] duration-500 fade-in-0 slide-in-from-bottom-4">
+          <p
+            className={cn(
+              'absolute inset-x-[24px] top-[463px] text-center text-[36px] leading-[40px] font-light tracking-[-1.1px]',
+              fadeUp,
+            )}
+          >
             {t.wellDone1}
             <span className="font-semibold text-[#8dffb8]">{t.wellDone2}</span>
           </p>
-          <div className="absolute inset-x-0 top-[535px] flex animate-in justify-center duration-500 fade-in-0 slide-in-from-bottom-4">
+          <div className={cn('absolute inset-x-0 top-[535px] flex justify-center delay-[120ms]', fadeUp)}>
             <span className="flex h-[52px] items-center gap-[10px] rounded-[26px] border border-[#ffc15e]/45 bg-[#ffc15e]/[.12] px-[22px] text-[16px] whitespace-pre text-[#f2f7f3]/[.86] shadow-[0_0_28px_rgba(255,193,94,0.18)]">
               <img src={icon('coin')} alt="" width={24} height={24} />
               <span>
@@ -496,7 +564,7 @@ export function Timer({
               </span>
             </span>
           </div>
-          <p className="absolute inset-x-[24px] top-[599px] text-center text-[14px] text-[#f2f7f3]/[.74]">
+          <p className={cn('absolute inset-x-[24px] top-[599px] text-center text-[14px] text-[#f2f7f3]/[.74] delay-[220ms]', fadeUp)}>
             {fill(t.todayTotal, { time: duration(earnedToday) })}
           </p>
           <button
@@ -504,6 +572,7 @@ export function Timer({
             onClick={onFinish}
             className={cn(
               amber,
+              pressed,
               'absolute inset-x-[24px] bottom-[56px] flex h-[56px] items-center justify-center rounded-full text-[17px] font-semibold',
             )}
           >
@@ -516,21 +585,53 @@ export function Timer({
             <span className="flex h-[44px] items-center gap-[8px] rounded-[22px] border border-[#ffc15e]/30 bg-[#ffc15e]/[.08] px-[18px] text-[14px] text-[#f2f7f3]/[.82]">
               <img src={icon('coin')} alt="" width={18} height={18} />
               <span className="font-semibold text-[#ffc15e]">
-                {fill(t.earnedOf, { earned: duration(Math.floor(part * minutes)), total: duration(minutes) })}
+                {early !== undefined
+                  ? `+${duration(early)}`
+                  : fill(t.earnedOf, { earned: duration(Math.floor(part * minutes)), total: duration(minutes) })}
               </span>
-              {t.earned}
+              {early !== undefined ? t.added.trim() : t.earned}
             </span>
           </div>
-          <p className="absolute inset-x-[32px] bottom-[132px] flex items-center justify-center gap-[8px] text-center text-[14px] text-[#f2f7f3]/[.74]">
-            <Svg d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3" size={14} width={2} />
-            {t.locked}
-          </p>
-          <div className="absolute inset-x-[24px] bottom-[56px] flex gap-[12px]">
-            <span className={cn(round, 'size-[56px] border-[#fff]/20 bg-[#fff]/[.08]')}>
-              <Svg d="M8 6v12M16 6v12" size={22} width={3.6} />
-            </span>
-            <span className={cn(round, 'h-[56px] flex-1 border-[#fff]/20 bg-[#fff]/[.08] text-[17px] font-semibold')}>{t.hold}</span>
-          </div>
+          {early === undefined ? (
+            <>
+              <p className="absolute inset-x-[32px] bottom-[132px] flex items-center justify-center gap-[8px] text-center text-[14px] text-[#f2f7f3]/[.74]">
+                <Svg d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3" size={14} width={2} />
+                {t.locked}
+              </p>
+              <div className="absolute inset-x-[24px] bottom-[56px] flex gap-[12px]">
+                <button
+                  type="button"
+                  aria-label={paused ? t.resume : t.pause}
+                  onClick={onPause}
+                  className={cn(round, 'size-[56px] border-[#fff]/20 bg-[#fff]/[.08]')}
+                >
+                  <svg aria-hidden width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    {paused ? (
+                      <path d="M7 5l12 7-12 7z" />
+                    ) : (
+                      <>
+                        <rect x="6" y="5" width="4" height="14" rx="1.5" />
+                        <rect x="14" y="5" width="4" height="14" rx="1.5" />
+                      </>
+                    )}
+                  </svg>
+                </button>
+                <HoldButton t={t} onComplete={onEarly} />
+              </div>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={onFinish}
+              className={cn(
+                amber,
+                pressed,
+                'absolute inset-x-[24px] bottom-[56px] flex h-[56px] items-center justify-center rounded-full text-[17px] font-semibold',
+              )}
+            >
+              {t.done}
+            </button>
+          )}
         </>
       )}
     </div>
@@ -575,7 +676,8 @@ export function AppClip({
   const t: ClipText = CLIP[locale]
   // Already updated behind the timer, so Today is right the moment it shows. The loop starts over at the old number.
   const ready = id === 'done' || id === 'after' ? BEFORE + EARNED : BEFORE
-  const pushed = id === 'earn' || id === 'length'
+  // Both stay under the timer while it slides up.
+  const pushed = id === 'earn' || id === 'length' || id === 'timer'
   useEffect(() => {
     const fit = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / WIDTH))
     fit.observe(frame.current!)
@@ -612,12 +714,14 @@ export function AppClip({
           >
             <StatusBar />
             {/* Stays mounted under the other screens, so the plant keeps swaying and the loop has no restart. */}
-            <div className={cn('absolute inset-0 isolate', pushed && '-translate-x-[30%] transition-[translate] duration-[350ms]')}>
+            <div
+              className={cn('absolute inset-0 isolate', pushed && '-translate-x-[30%] transition-[translate] duration-500 ease-app-sheet')}
+            >
               <Today ready={ready} later={0} />
-              <TabBar tab="today" progress={1} />
+              <TabBar />
             </div>
             {pushed && <Earn t={t} />}
-            {id === 'length' && <ClipLength t={t} playing={running} />}
+            {(id === 'length' || id === 'timer') && <ClipLength t={t} playing={running && id === 'length'} />}
             {/* One element from the running timer until it has slid away after Finish. */}
             {(id === 'timer' || id === 'done' || id === 'after') && (
               <Timer t={t} part={id === 'timer' ? part : 1} done={id !== 'timer'} closing={id === 'after'} />

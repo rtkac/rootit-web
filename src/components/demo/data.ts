@@ -17,11 +17,3 @@ export const TODAY: Entry[] = [
   { id: 'workout', name: m.d_a_workout, time: '18:00', minutes: 30 },
   { id: 'reading', name: m.d_a_reading, time: '21:30', minutes: 20 },
 ]
-
-export const TOMORROW: Entry[] = [
-  { id: 'yoga', name: m.d_a_yoga, time: '7:15', minutes: 20 },
-  { id: 'language', name: m.d_a_language, time: '12:30', minutes: 15 },
-  { id: 'outside', name: m.d_a_outside, time: '16:30', minutes: 45 },
-  { id: 'call', name: m.d_a_call, time: '19:30', minutes: 5 },
-  { id: 'journal', name: m.d_a_journal, time: '22:00', minutes: 10 },
-]

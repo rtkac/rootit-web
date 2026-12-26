@@ -1,6 +1,5 @@
 import { ArrowRightIcon } from '@phosphor-icons/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { Demo } from '#/components/demo/demo'
 import { Footer } from '#/components/site/footer'
 import { Garden } from '#/components/site/garden'
 import { HeroVisual } from '#/components/site/hero-visual'
@@ -13,6 +12,7 @@ import { StoreButton } from '#/components/site/store-button'
 import { Tagline } from '#/components/site/tagline'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '#/components/ui/accordion'
 import { pageHead } from '#/lib/head'
+import { useLocale } from '#/lib/locale'
 import { homeSchema } from '#/lib/schema'
 import { SITE } from '#/lib/site'
 import { m } from '#/paraglide/messages'
@@ -26,6 +26,7 @@ const faq = () =>
     [m.q3(), m.a3()],
     [m.q4(), m.a4()],
     [m.q5(), m.a5()],
+    [m.q13(), m.a13()],
     [m.q6(), m.a6()],
     [m.q10(), m.a10()],
     [m.q7(), m.a7()],
@@ -44,19 +45,48 @@ export const Route = createFileRoute('/')({
 const title = 'heading-3 mx-auto max-w-[680px] text-center md:heading-2'
 const card = 'rounded-3xl p-6 transition-transform duration-500 hover:-translate-y-1 hover:rotate-0'
 const section = 'mx-auto max-w-5xl px-6 py-16 md:py-24'
-const TILTS = ['md:-rotate-1', 'md:rotate-1', 'md:-rotate-1']
+const TILTS = ['md:-rotate-1', 'md:rotate-1']
+
+/** The countdown as the Dynamic Island shows it over other apps (rootit: src/live/timer-layout.tsx), a bit larger than life. */
+function DynamicIsland() {
+  return (
+    <div aria-hidden className="mt-2 flex h-14 w-full max-w-[320px] items-center justify-between rounded-full bg-[#000] pr-6 pl-2.5">
+      <span className="relative flex size-9 items-center justify-center">
+        <svg viewBox="0 0 36 36" fill="none" strokeWidth="4" className="absolute inset-0 -rotate-90 text-amber">
+          <circle cx="18" cy="18" r="16" stroke="currentColor" opacity="0.25" />
+          <circle cx="18" cy="18" r="16" stroke="currentColor" strokeLinecap="round" pathLength="100" strokeDasharray="61 100" />
+        </svg>
+        <img src="/img/icons/unlock.svg" alt="" width={20} height={20} loading="lazy" />
+      </span>
+      <span className="heading-6 text-amber tabular-nums">18:24</span>
+    </div>
+  )
+}
 
 function Home() {
+  const locale = useLocale()
   const benefits = [
     { icon: '/img/icons/coin.svg', color: 'bg-butter', title: m.b1_title(), body: m.b1_body() },
     { icon: '/img/icons/focus.svg', color: 'bg-peach', title: m.b2_title(), body: m.b2_body() },
     { icon: '/img/rootit_plant_stage_5.png', color: 'bg-mint', title: m.b3_title(), body: m.b3_body() },
     { icon: '/img/icons/sunrise.svg', color: 'bg-lilac', title: m.b4_title(), body: m.b4_body() },
   ]
+  // The phones run off the edge of their card: the first two off the bottom, the last one off the top.
   const steps = [
-    { icon: 'lock', color: 'bg-sky', title: m.s1_title(), body: m.s1_body() },
-    { icon: 'walk', color: 'bg-butter', title: m.s2_title(), body: m.s2_body() },
-    { icon: 'unlock', color: 'bg-mint', title: m.s3_title(), body: m.s3_body() },
+    { image: 'block', color: 'bg-sky', at: 'self-end', title: m.s1_title(), body: m.s1_body(), alt: m.s1_alt() },
+    { image: 'earn', color: 'bg-butter', at: 'self-end md:order-first', title: m.s2_title(), body: m.s2_body(), alt: m.s2_alt() },
+    {
+      image: 'spend',
+      color: 'bg-mint',
+      at: 'order-first self-start md:order-none',
+      title: m.s3_title(),
+      body: m.s3_body(),
+      alt: m.s3_alt(),
+    },
+  ]
+  const live = [
+    { image: 'earn', label: m.live_earn(), alt: m.live_earn_alt() },
+    { image: 'spend', label: m.live_spend(), alt: m.live_spend_alt() },
   ]
   const trial = [
     [m.today(), m.today_body()],
@@ -83,6 +113,67 @@ function Home() {
           <Tagline />
         </div>
 
+        <section id="how" className="mx-auto max-w-5xl px-2 py-16 sm:px-6 md:py-24">
+          <Reveal className="mb-10 flex flex-col items-center gap-4 px-4">
+            <h2 className={title}>{m.how_title()}</h2>
+            <p className="max-w-[560px] text-center title-2 text-muted">{m.how_body()}</p>
+          </Reveal>
+          <ol className="flex flex-col gap-4">
+            {steps.map((step, i) => (
+              <li key={step.image}>
+                <Reveal className={`grid overflow-hidden rounded-4xl md:grid-cols-2 md:items-center ${step.color}`}>
+                  <div className="px-6 py-10 md:p-12">
+                    <span aria-hidden className="flex size-12 items-center justify-center rounded-full bg-surface heading-5">
+                      {i + 1}
+                    </span>
+                    <h3 className="mt-6 heading-4">{step.title}</h3>
+                    <p className="mt-4 body-3 text-muted">{step.body}</p>
+                  </div>
+                  <img
+                    src={`/img/how-${step.image}-${locale}-1040.webp`}
+                    srcSet={`/img/how-${step.image}-${locale}-520.webp 520w, /img/how-${step.image}-${locale}-1040.webp 1040w`}
+                    sizes="(min-width: 1024px) 488px, (min-width: 768px) 50vw, 100vw"
+                    alt={step.alt}
+                    width={1040}
+                    height={920}
+                    loading="lazy"
+                    className={`h-auto w-full ${step.at}`}
+                  />
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+          {/* One card on a wide screen. On a phone the second iPhone gets its own, so both run off the bottom of a card. */}
+          <Reveal className="mt-4 grid overflow-hidden rounded-4xl md:grid-cols-2">
+            <div className="flex flex-col items-center gap-4 bg-lilac px-6 pt-10 pb-8 text-center md:col-span-2 md:pt-12">
+              <h3 className="heading-4 text-balance">{m.live_title()}</h3>
+              <p className="max-w-[560px] body-3 text-pretty text-muted">{m.live_body()}</p>
+              <DynamicIsland />
+            </div>
+            {live.map((phone) => (
+              <figure
+                key={phone.image}
+                className="flex flex-col items-center gap-4 overflow-hidden rounded-b-4xl bg-lilac last:mt-4 last:rounded-t-4xl last:pt-10 md:rounded-none md:last:mt-0 md:last:rounded-none md:last:pt-0"
+              >
+                <figcaption className="title-4 rounded-full bg-surface px-4 py-2">{phone.label}</figcaption>
+                <img
+                  src={`/img/live-${phone.image}-${locale}-1040.webp`}
+                  srcSet={`/img/live-${phone.image}-${locale}-520.webp 520w, /img/live-${phone.image}-${locale}-1040.webp 1040w`}
+                  sizes="(min-width: 1024px) 488px, (min-width: 768px) 50vw, 100vw"
+                  alt={phone.alt}
+                  width={1040}
+                  height={780}
+                  loading="lazy"
+                  className="h-auto w-full"
+                />
+              </figure>
+            ))}
+          </Reveal>
+          <div className="mt-10 flex justify-center">
+            <StoreButton />
+          </div>
+        </section>
+
         <section className={section}>
           <Reveal className="flex flex-col items-center gap-10">
             <div className="flex flex-col items-center gap-4">
@@ -99,38 +190,6 @@ function Home() {
                 </li>
               ))}
             </ul>
-          </Reveal>
-        </section>
-
-        <section id="how" className={section}>
-          <Reveal className="flex flex-col gap-10">
-            <h2 className={title}>{m.how_title()}</h2>
-            <ol className="grid gap-4 md:grid-cols-3">
-              {steps.map((step, i) => (
-                <li key={step.title} className={`${card} ${step.color} ${TILTS[i]}`}>
-                  <div className="flex items-center justify-between">
-                    <img src={`/img/icons/${step.icon}.svg`} alt="" width={80} height={80} loading="lazy" className="size-20" />
-                    <span aria-hidden className="flex size-12 items-center justify-center rounded-full bg-surface heading-5">
-                      {i + 1}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 heading-5">{step.title}</h3>
-                  <p className="mt-2 body-3 text-muted">{step.body}</p>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
-        </section>
-
-        <section id="demo" className="mx-auto max-w-5xl px-2 py-16 sm:px-6">
-          <Reveal className="flex flex-col items-center gap-10 rounded-4xl bg-mint px-2 py-12 sm:px-6">
-            <div className="flex flex-col items-center gap-4 px-4">
-              <h2 className={title}>{m.demo_title()}</h2>
-              <p className="max-w-[560px] text-center body-3 text-muted">{m.demo_body()}</p>
-            </div>
-            <div className="w-full">
-              <Demo />
-            </div>
           </Reveal>
         </section>
 
