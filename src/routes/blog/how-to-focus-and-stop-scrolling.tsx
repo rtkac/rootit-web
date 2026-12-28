@@ -1,5 +1,5 @@
 import { articleSchema } from '#/lib/schema'
-import { ARTICLE } from '#/components/blog/doomscrolling-text'
+import { ArticleDate, BlogCrumb, Byline } from '#/components/blog/article-parts'
 import { Linked } from '#/components/blog/linked'
 import { RelatedArticles } from '#/components/blog/related-articles'
 import { createFileRoute, Link } from '@tanstack/react-router'
@@ -8,6 +8,7 @@ import { useRef } from 'react'
 import { ACTIVITIES, MORE_ACTIVITIES } from '#/components/blog/app-clip'
 import { EarnDemo } from '#/components/blog/earn-demo'
 import { FOCUS, type FocusArticle } from '#/components/blog/focus-text'
+import { readMinutes } from '#/components/blog/read-minutes'
 import { ScrollPlant } from '#/components/blog/scroll-plant'
 import { StoreQr } from '#/components/blog/store-qr'
 import { icon } from '#/components/demo/data'
@@ -22,6 +23,8 @@ import { getLocale } from '#/paraglide/runtime'
 
 const PATH = '/blog/how-to-focus-and-stop-scrolling'
 const PUBLISHED = '2026-12-20'
+/** The last real change to the content: facts, sources, advice. */
+const UPDATED = '2026-12-28'
 
 /** The demo offers the app's Mind and Learn categories. */
 const GROUPS = [
@@ -50,14 +53,6 @@ const SOURCES = [
   'https://pmc.ncbi.nlm.nih.gov/articles/PMC11834938/',
 ]
 
-/** Minutes at about 200 words a minute, counted from everything the page shows. */
-const readMinutes = (t: FocusArticle) => {
-  const words = (value: unknown): number =>
-    typeof value === 'string' ? value.split(/\s+/).length : Object.values(value as object).reduce((sum: number, v) => sum + words(v), 0)
-  const { description: _, demo, sources: __, ...shown } = t
-  return Math.ceil(words([shown, demo.title, demo.lead]) / 200)
-}
-
 export const Route = createFileRoute('/blog/how-to-focus-and-stop-scrolling')({
   head: () => {
     const locale = getLocale()
@@ -71,9 +66,9 @@ export const Route = createFileRoute('/blog/how-to-focus-and-stop-scrolling')({
         title: t.title,
         description: t.description,
         published: PUBLISHED,
+        updated: UPDATED,
         faq: t.faq,
         sources: SOURCES,
-        trail: [[ARTICLE[locale].title, '/blog/how-to-stop-doomscrolling']],
       }),
     }
   },
@@ -141,17 +136,16 @@ function Page() {
   const article = useRef<HTMLElement>(null)
   const locale = useLocale()
   const t = FOCUS[locale]
-  const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(PUBLISHED))
 
   return (
     <>
       <Nav />
       <main id="main" className="mx-auto max-w-[680px] px-6 pt-32 pb-16">
+        <BlogCrumb />
         <article ref={article}>
           <h1 className="heading-3 text-balance sm:heading-2">{t.title}</h1>
-          <p className="mt-4 body-6 text-muted">
-            <time dateTime={PUBLISHED}>{date}</time> · {readMinutes(t)} {t.readTime}
-          </p>
+          <ArticleDate published={PUBLISHED} updated={UPDATED} readTime={`${readMinutes(t)} ${t.readTime}`} />
+          <Byline />
           <HeroPicture />
           {paragraphs(t.intro)}
 

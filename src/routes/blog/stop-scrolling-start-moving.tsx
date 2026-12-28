@@ -1,5 +1,5 @@
 import { articleSchema } from '#/lib/schema'
-import { ARTICLE } from '#/components/blog/doomscrolling-text'
+import { ArticleDate, BlogCrumb, Byline } from '#/components/blog/article-parts'
 import { Linked } from '#/components/blog/linked'
 import { RelatedArticles } from '#/components/blog/related-articles'
 import { BREATHING } from '#/components/blog/breathing-text'
@@ -88,7 +88,6 @@ export const Route = createFileRoute('/blog/stop-scrolling-start-moving')({
         published: PUBLISHED,
         faq: t.faq,
         sources: SOURCES,
-        trail: [[ARTICLE[locale].title, '/blog/how-to-stop-doomscrolling']],
       }),
     }
   },
@@ -126,17 +125,16 @@ function Page() {
   const article = useRef<HTMLElement>(null)
   const locale = useLocale()
   const t = MOVING[locale]
-  const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(PUBLISHED))
 
   return (
     <>
       <Nav />
       <main id="main" className="mx-auto max-w-[680px] px-6 pt-32 pb-16">
+        <BlogCrumb />
         <article ref={article}>
           <h1 className="heading-3 sm:heading-2">{t.title}</h1>
-          <p className="mt-4 body-6 text-muted">
-            <time dateTime={PUBLISHED}>{date}</time> · {t.readTime}
-          </p>
+          <ArticleDate published={PUBLISHED} readTime={t.readTime} />
+          <Byline />
           {/* The plant on white for contrast, with two activities on each side of it. */}
           <div aria-hidden className="mt-8 flex items-center justify-center gap-4 rounded-4xl bg-mint py-8 sm:gap-12 sm:py-12">
             <HeroColumn names={HERO[0]} />

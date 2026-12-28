@@ -14,6 +14,7 @@ Facts as of December 2026:
 - Offline: earning, planning and unlocking work without internet.
 - Price: a subscription, monthly or yearly, with a 3 day free trial for eligible new subscribers. The price depends on your country.
 - Publisher: DevLabs s.r.o.
+- Articles are written by Radovan, maker of Rootit.
 
 ## Links
 
@@ -25,11 +26,18 @@ Facts as of December 2026:
 
 ## Guides
 
+- [Rootit blog: all articles, by situation](https://getrootit.com/blog)
 - [How to stop doomscrolling](https://getrootit.com/blog/how-to-stop-doomscrolling)
 - [How to focus and stop scrolling](https://getrootit.com/blog/how-to-focus-and-stop-scrolling)
 - [A breathing technique for when you want to scroll](https://getrootit.com/blog/stop-scrolling-start-breathing)
 - [Replace doomscrolling with reading](https://getrootit.com/blog/stop-scrolling-start-reading)
 - [How to stop scrolling at night: a 30 minute wind down routine](https://getrootit.com/blog/how-to-stop-scrolling-at-night)
 - [Stop scrolling, start moving](https://getrootit.com/blog/stop-scrolling-start-moving)
+
+## Profiles
+
+- [TikTok](https://www.tiktok.com/@getrootit)
+- [YouTube](https://www.youtube.com/@getrootit)
+- [Instagram](https://www.instagram.com/getrootit)
 
 Contact: support@getrootit.com

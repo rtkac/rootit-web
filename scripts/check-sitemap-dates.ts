@@ -7,6 +7,7 @@ const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8' 
 /** The files a page's content and links come from. */
 const SOURCES: [RegExp, string][] = [
   [/^(src\/routes\/index\.tsx|messages\/.+\.json|src\/components\/(site|demo)\/|src\/lib\/site\.ts)/, '/'],
+  [/^src\/(routes\/blog\/index|components\/blog\/(articles|blog-text))/, '/blog'],
   [/^src\/(routes\/blog\/how-to-stop-doomscrolling|components\/blog\/doomscrolling-text)/, '/blog/how-to-stop-doomscrolling'],
   [/^src\/(routes\/blog\/stop-scrolling-start-moving|components\/blog\/moving-text)/, '/blog/stop-scrolling-start-moving'],
   [/^src\/(routes\/blog\/how-to-focus-and-stop-scrolling|components\/blog\/focus-text)/, '/blog/how-to-focus-and-stop-scrolling'],

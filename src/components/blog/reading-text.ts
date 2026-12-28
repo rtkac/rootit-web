@@ -9,8 +9,8 @@ import type { DemoText } from './earn-demo'
 export type Forms = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string }
 
 export type ReadingArticle = {
+  /** The title on the page, on Google and in every list of articles. */
   title: string
-  metaTitle: string
   description: string
   progress: string
   /** Unit after the number of minutes it takes to read. */
@@ -63,8 +63,7 @@ export type ReadingArticle = {
 }
 
 const en: ReadingArticle = {
-  title: 'Can’t stop scrolling? Start reading',
-  metaTitle: 'Replace doomscrolling with reading: how to start',
+  title: 'Replace doomscrolling with reading: how to start',
   description:
     'Can’t stop scrolling? How to quit doomscrolling by reading instead with a one page plan, a few small steps and what research says.',
   progress: 'Reading progress',
@@ -199,8 +198,7 @@ const en: ReadingArticle = {
 }
 
 const ru: ReadingArticle = {
-  title: 'Не можешь перестать листать? Начни читать',
-  metaTitle: 'Чтение вместо думскроллинга: как начать',
+  title: 'Чтение вместо думскроллинга: как начать',
   description:
     'Не получается перестать листать? Как заменить думскроллинг чтением: план на одну страницу, несколько простых шагов и что говорят исследования.',
   progress: 'Сколько прочитано',
@@ -338,8 +336,7 @@ const ru: ReadingArticle = {
 }
 
 const cs: ReadingArticle = {
-  title: 'Nejde přestat scrollovat? Začni číst',
-  metaTitle: 'Čtení místo doomscrollingu: jak začít',
+  title: 'Čtení místo doomscrollingu: jak začít',
   description: 'Nejde ti přestat scrollovat? Jak nahradit doomscrolling čtením: plán na jednu stránku, pár malých kroků a co říká výzkum.',
   progress: 'Kolik máš přečteno',
   readTime: 'min čtení',

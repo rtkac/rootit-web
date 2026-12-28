@@ -8,6 +8,7 @@ export type MoveId = 'walk' | 'run' | 'workout' | 'stretch' | 'dog-walk' | 'cycl
 type Block = { title: string; lead: string }
 
 export type MovingArticle = {
+  /** The title on the page, on Google and in every list of articles. */
   title: string
   description: string
   readTime: string
@@ -47,7 +48,7 @@ export type MovingArticle = {
 }
 
 const en: MovingArticle = {
-  title: 'Stop scrolling, start moving: how walks and workouts help you feel better',
+  title: 'Stop scrolling, start moving: a 10 minute routine',
   description:
     'How to stop doomscrolling and start moving: simple walks and workouts that help you feel better, with a 10 minute routine and a 7 day plan.',
   readTime: '8 min read',
@@ -261,7 +262,7 @@ const en: MovingArticle = {
 }
 
 const ru: MovingArticle = {
-  title: 'Хватит листать, пора двигаться: как прогулки и тренировки помогают чувствовать себя лучше',
+  title: 'Хватит листать, пора двигаться: зарядка на 10 минут',
   description:
     'Как перестать думскроллить и начать двигаться: простые прогулки и тренировки, чтобы чувствовать себя лучше, зарядка на 10 минут и план на 7 дней.',
   readTime: '8 мин чтения',
@@ -453,7 +454,7 @@ const ru: MovingArticle = {
 }
 
 const cs: MovingArticle = {
-  title: 'Přestaň scrollovat, začni se hýbat: jak ti procházky a cvičení pomůžou cítit se líp',
+  title: 'Nech scrollování a hýbej se: rozcvička na 10 minut',
   description:
     'Jak přestat s doomscrollingem a začít se hýbat: jednoduché procházky a cvičení, po kterých se budeš cítit líp, rozcvička na 10 minut a plán na 7 dní.',
   readTime: '8 min čtení',

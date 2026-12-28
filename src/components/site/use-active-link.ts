@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 
 const SECTIONS = ['how', 'faq']
 
-/** The menu item for where the visitor is: the blog, or the home page section that is being read. */
+/** The menu item for where the visitor is: the blog (its list or an article), the home page section that is being read, or the home page itself. */
 export function useActiveLink() {
   const path = useRouterState({ select: (s) => s.location.pathname })
   const [section, setSection] = useState<string>()
@@ -30,6 +30,6 @@ export function useActiveLink() {
     }
   }, [path])
 
-  if (path.includes('/blog/')) return 'blog'
-  return path === '/' ? section : undefined
+  if (/\/blog(\/|$)/.test(path)) return 'blog'
+  return path === '/' ? (section ?? 'home') : undefined
 }

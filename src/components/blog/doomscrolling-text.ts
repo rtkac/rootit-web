@@ -3,6 +3,7 @@ import type { Scene } from './app-clip'
 
 // The article "how to stop doomscrolling" in every language of the site. English is the source.
 export type Article = {
+  /** The title on the page, on Google and in every list of articles. */
   title: string
   description: string
   readTime: string
@@ -19,11 +20,14 @@ export type Article = {
   week: { title: string; body: string[] }
   faqTitle: string
   faq: [string, string][]
+  sourcesTitle: string
+  sources: [string, string, string]
 }
 
 const en: Article = {
-  title: 'Stop scrolling, start living: how to stop doomscrolling',
-  description: 'Simple ways to stop doomscrolling, and ideas for what to do with the time you get back.',
+  title: 'How to stop doomscrolling and start living',
+  description:
+    'How to stop doomscrolling: five small changes to try tonight, why feeds are so hard to put down, and seven things to do with the time you get back.',
   readTime: '5 min read',
   progress: 'Reading progress',
   intro: [
@@ -33,7 +37,7 @@ const en: Article = {
   what: {
     title: 'What is doomscrolling?',
     body: [
-      'Doomscrolling is when you keep scrolling through bad news or an endless feed long after it stopped being useful or fun. People now use the word for any scrolling they cannot seem to end.',
+      'Cleveland Clinic describes doomscrolling as the habit of endlessly scrolling through upsetting or negative content, even when it makes you feel worse. We use the word more loosely here, for any scrolling you cannot seem to end.',
     ],
   },
   why: {
@@ -47,10 +51,10 @@ const en: Article = {
     title: 'How to stop doomscrolling',
     lead: 'Try one of these tonight. One is plenty to start with.',
     tips: [
-      'Charge your phone in another room.',
+      'Charge your phone in another room. Cleveland Clinic gives the same advice: out of reach, you cannot grab it without thinking.',
       'Move the apps you lose time in off your home screen, or log out of them.',
-      'Turn your screen gray. On iPhone, go to Settings, Accessibility, Display & Text Size, Color Filters and choose Grayscale.',
-      'Set a daily limit under Settings, Screen Time, App Limits (called Time Allowances on iOS 27).',
+      'Turn your screen gray. On iPhone, go to Settings, Accessibility, Display & Text Size, Color Filters and choose Grayscale. In a study of 84 people, daily screen time was 20 minutes lower during a gray week. They still unlocked their phones just as often.',
+      'Set a daily limit under Settings, Screen Time, App Limits (or Time Allowances on some iPhones with iOS 27).',
       'Decide what you will do instead before you feel like scrolling.',
     ],
     after:
@@ -121,7 +125,7 @@ const en: Article = {
   faq: [
     [
       'How do I stop doomscrolling at night?',
-      'Charge your phone outside the bedroom. If you use it as an alarm, a cheap alarm clock solves that. Put a book or anything else you like where the phone used to be.',
+      'Charge your phone outside the bedroom. If you use it as an alarm, a cheap alarm clock solves that; the Mental Health Foundation suggests the same swap. Put a book or anything else you like where the phone used to be.',
     ],
     [
       'Do I have to delete social media?',
@@ -145,11 +149,18 @@ const en: Article = {
       'An iPhone with iOS 18 or later, Screen Time permission and a subscription. The price and any free trial are shown before you confirm.',
     ],
   ],
+  sourcesTitle: 'Sources',
+  sources: [
+    'Cleveland Clinic: what doomscrolling is and how to stop',
+    'Mental Health Foundation: tips for healthier news consumption',
+    'University of Amsterdam: a grayscale smartphone study (2024)',
+  ],
 }
 
 const ru: Article = {
-  title: 'Хватит листать, пора жить: как перестать думскроллить',
-  description: 'Простые способы перестать думскроллить и идеи, чем занять освободившееся время.',
+  title: 'Как перестать думскроллить и начать жить',
+  description:
+    'Как перестать думскроллить: пять простых шагов на сегодняшний вечер, почему от ленты так трудно оторваться и семь занятий для свободного времени.',
   readTime: '5 мин чтения',
   progress: 'Сколько прочитано',
   intro: [
@@ -159,7 +170,7 @@ const ru: Article = {
   what: {
     title: 'Что такое думскроллинг?',
     body: [
-      'Думскроллинг это когда листаешь плохие новости или бесконечную ленту, хотя пользы и удовольствия в этом давно нет. Сейчас так называют любое листание, которое никак не получается закончить.',
+      'Кливлендская клиника описывает думскроллинг как привычку без конца листать тревожный или негативный контент, даже если от него становится хуже. Здесь мы понимаем слово шире: это любое листание, которое никак не получается закончить.',
     ],
   },
   why: {
@@ -173,10 +184,10 @@ const ru: Article = {
     title: 'Как перестать думскроллить',
     lead: 'Попробуй что-то из этого уже сегодня вечером. Для начала хватит одного пункта.',
     tips: [
-      'Заряжай телефон в другой комнате.',
+      'Заряжай телефон в другой комнате. То же советует Кливлендская клиника: если до телефона не дотянуться, не схватишь его машинально.',
       'Убери приложения, в которых пропадает время, с главного экрана или выйди из аккаунтов.',
-      'Сделай экран серым. На iPhone: Настройки, Универсальный доступ, Дисплей и размер текста, Светофильтры, затем «Оттенки серого».',
-      'Поставь дневной лимит: Настройки, Экранное время, Лимиты приложений (в iOS 27 «Лимиты времени»).',
+      'Сделай экран серым. На iPhone: Настройки, Универсальный доступ, Дисплей и размер текста, Светофильтры, затем «Оттенки серого». В исследовании с 84 участниками за неделю с серым экраном экранное время снизилось на 20 минут в день. Но брали телефон они так же часто.',
+      'Поставь дневной лимит: Настройки, Экранное время, Лимиты приложений (или «Лимиты времени» на некоторых iPhone с iOS 27).',
       'Реши, чем займёшься вместо ленты, ещё до того, как потянет листать.',
     ],
     after: 'Последний пункт для нас самый важный. Если просто убрать телефон, ты остаёшься на диване без дела, а телефон всё ещё рядом.',
@@ -237,7 +248,7 @@ const ru: Article = {
   faq: [
     [
       'Как перестать думскроллить по ночам?',
-      'Заряжай телефон вне спальни. Если он у тебя вместо будильника, выручит недорогой будильник. А туда, где лежал телефон, положи книгу или что-то другое приятное.',
+      'Заряжай телефон вне спальни. Если он у тебя вместо будильника, выручит недорогой будильник: такую замену советует и британский фонд Mental Health Foundation. А туда, где лежал телефон, положи книгу или что-то другое приятное.',
     ],
     [
       'Нужно ли удалять соцсети?',
@@ -261,11 +272,18 @@ const ru: Article = {
       'iPhone с iOS 18 или новее, разрешение на «Экранное время» и подписка. Цена и бесплатный пробный период, если он есть, видны до подтверждения.',
     ],
   ],
+  sourcesTitle: 'Источники',
+  sources: [
+    'Кливлендская клиника: что такое думскроллинг и как перестать (на английском)',
+    'Mental Health Foundation: как читать новости без вреда для себя (на английском)',
+    'Амстердамский университет: исследование о сером экране, 2024 (на английском)',
+  ],
 }
 
 const cs: Article = {
-  title: 'Přestaň scrollovat, začni žít: jak skoncovat s doomscrollingem',
-  description: 'Jednoduché způsoby, jak přestat s doomscrollingem, a nápady, co s časem, který tím získáš.',
+  title: 'Jak přestat s doomscrollingem a začít žít',
+  description:
+    'Jak přestat s doomscrollingem: pět malých změn na dnešní večer, proč je tak těžké feed odložit a sedm nápadů, co dělat s časem, který tím získáš.',
   readTime: '5 min čtení',
   progress: 'Kolik je přečteno',
   intro: [
@@ -275,7 +293,7 @@ const cs: Article = {
   what: {
     title: 'Co je doomscrolling?',
     body: [
-      'Doomscrolling znamená projíždět špatné zprávy nebo nekonečný feed, i když už to dávno k ničemu není a ani to nebaví. Dnes se tak říká každému scrollování, které nejde ukončit.',
+      'Cleveland Clinic popisuje doomscrolling jako zvyk donekonečna projíždět znepokojivý nebo negativní obsah, i když se po něm cítíš hůř. My tu to slovo bereme volněji: jako každé scrollování, které nejde ukončit.',
     ],
   },
   why: {
@@ -289,10 +307,10 @@ const cs: Article = {
     title: 'Jak přestat s doomscrollingem',
     lead: 'Zkus něco z toho už dnes večer. Na začátek bohatě stačí jedna věc.',
     tips: [
-      'Nabíjej telefon v jiné místnosti.',
+      'Nabíjej telefon v jiné místnosti. Totéž radí Cleveland Clinic: když není po ruce, nesáhneš po něm bezmyšlenkovitě.',
       'Aplikace, ve kterých ti mizí čas, přesuň z plochy nebo se z nich odhlas.',
-      'Přepni obrazovku do šedé. Na iPhonu: Nastavení, Zpřístupnění, Zobrazení a velikost textu, Filtry barev a zvol Odstíny šedi.',
-      'Nastav si denní limit: Nastavení, Čas u obrazovky, Limity pro aplikace (v iOS 27 Vymezený čas).',
+      'Přepni obrazovku do šedé. Na iPhonu: Nastavení, Zpřístupnění, Zobrazení a velikost textu, Filtry barev a zvol Odstíny šedi. Ve studii s 84 lidmi klesl za týden se šedou obrazovkou denní čas u obrazovky o 20 minut. Telefon ale odemykali stejně často.',
+      'Nastav si denní limit: Nastavení, Čas u obrazovky, Limity pro aplikace (nebo Vymezený čas na některých iPhonech s iOS 27).',
       'Rozhodni se, co budeš dělat místo scrollování, ještě než na něj dostaneš chuť.',
     ],
     after: 'Poslední bod je pro nás nejdůležitější. Když jen odložíš telefon, sedíš na gauči bez programu a telefon je pořád hned vedle.',
@@ -356,7 +374,7 @@ const cs: Article = {
   faq: [
     [
       'Jak přestat s doomscrollingem v noci?',
-      'Nabíjej telefon mimo ložnici. Jestli ho používáš jako budík, pomůže levný obyčejný budík. Na místo telefonu dej knihu nebo cokoli jiného, co máš v oblibě.',
+      'Nabíjej telefon mimo ložnici. Jestli ho používáš jako budík, pomůže levný obyčejný budík, stejnou výměnu radí i britská Mental Health Foundation. Na místo telefonu dej knihu nebo cokoli jiného, co máš v oblibě.',
     ],
     [
       'Je potřeba smazat sociální sítě?',
@@ -379,6 +397,12 @@ const cs: Article = {
       'Co k Rootitu potřebuju?',
       'iPhone s iOS 18 nebo novějším, povolení pro Čas u obrazovky a předplatné. Cenu a případnou zkušební dobu zdarma uvidíš před potvrzením.',
     ],
+  ],
+  sourcesTitle: 'Zdroje',
+  sources: [
+    'Cleveland Clinic: co je doomscrolling a jak přestat (anglicky)',
+    'Mental Health Foundation: jak zdravěji sledovat zprávy (anglicky)',
+    'Amsterdamská univerzita: studie o šedé obrazovce, 2024 (anglicky)',
   ],
 }
 

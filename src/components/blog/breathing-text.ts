@@ -6,8 +6,8 @@ import type { DemoText } from './earn-demo'
 // Keep every claim no stronger than those, and give no medical advice.
 
 export type BreathingArticle = {
+  /** The title on the page, on Google and in every list of articles. */
   title: string
-  metaTitle: string
   description: string
   progress: string
   /** Unit after the number of minutes it takes to read. */
@@ -34,8 +34,7 @@ export type BreathingArticle = {
 }
 
 const en: BreathingArticle = {
-  title: 'Still scrolling? Take a breath',
-  metaTitle: 'How to stop scrolling: 5 minute breathing technique',
+  title: 'How to stop scrolling: 5 minute breathing technique',
   description:
     'How to stop obsessively scrolling with a pause you can take anywhere: a simple breathing technique, a 5 minute breathwork plan and ways to replace doomscrolling.',
   progress: 'Reading progress',
@@ -161,8 +160,7 @@ const en: BreathingArticle = {
 }
 
 const ru: BreathingArticle = {
-  title: 'Всё ещё листаешь? Сделай вдох',
-  metaTitle: 'Как перестать листать ленту: дыхание за 5 минут',
+  title: 'Как перестать листать ленту: дыхание за 5 минут',
   description:
     'Как перестать навязчиво листать ленту: простая техника дыхания, план дыхательной практики на 5 минут и способы заменить думскроллинг.',
   progress: 'Сколько прочитано',
@@ -295,8 +293,7 @@ const ru: BreathingArticle = {
 }
 
 const cs: BreathingArticle = {
-  title: 'Pořád scrolluješ? Nadechni se',
-  metaTitle: 'Jak přestat scrollovat: 5 minut dechového cvičení',
+  title: 'Jak přestat scrollovat: 5 minut dechového cvičení',
   description:
     'Jak přestat nutkavě scrollovat: jednoduchá dechová technika, plán dechového cvičení na 5 minut a způsoby, jak nahradit doomscrolling.',
   progress: 'Kolik máš přečteno',

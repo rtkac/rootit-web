@@ -1,5 +1,5 @@
 import { articleSchema } from '#/lib/schema'
-import { ARTICLE } from '#/components/blog/doomscrolling-text'
+import { ArticleDate, BlogCrumb, Byline } from '#/components/blog/article-parts'
 import { Linked } from '#/components/blog/linked'
 import { RelatedArticles } from '#/components/blog/related-articles'
 import { createFileRoute, Link } from '@tanstack/react-router'
@@ -7,8 +7,9 @@ import { useRef } from 'react'
 
 import { MORE_ACTIVITIES } from '#/components/blog/app-clip'
 import { EarnDemo } from '#/components/blog/earn-demo'
-import { READING, type ReadingArticle } from '#/components/blog/reading-text'
+import { READING } from '#/components/blog/reading-text'
 import { PageTurner, PlanBuilder, ReadingCalculator, SelfCheck } from '#/components/blog/reading-widgets'
+import { readMinutes } from '#/components/blog/read-minutes'
 import { ScrollPlant } from '#/components/blog/scroll-plant'
 import { StoreQr } from '#/components/blog/store-qr'
 import { StoreButton } from '#/components/site/store-button'
@@ -34,19 +35,11 @@ const SOURCES = [
   'https://psycnet.apa.org/record/2007-19538-002',
 ]
 
-/** Minutes at about 200 words a minute, counted from everything the page shows. */
-const readMinutes = (t: ReadingArticle) => {
-  const words = (value: unknown): number =>
-    typeof value === 'string' ? value.split(/\s+/).length : Object.values(value as object).reduce((sum: number, v) => sum + words(v), 0)
-  const { metaTitle: _, description: __, demo, sources: ___, ...shown } = t
-  return Math.ceil(words([shown, demo.title, demo.lead]) / 200)
-}
-
 export const Route = createFileRoute('/blog/stop-scrolling-start-reading')({
   head: () => {
     const locale = getLocale()
     const t = READING[locale]
-    const head = pageHead(PATH, `${t.metaTitle} | Rootit`, t.description)
+    const head = pageHead(PATH, `${t.title} | Rootit`, t.description)
     return {
       ...head,
       meta: head.meta.map((tag) => ('property' in tag && tag.property === 'og:type' ? { ...tag, content: 'article' } : tag)),
@@ -57,7 +50,6 @@ export const Route = createFileRoute('/blog/stop-scrolling-start-reading')({
         published: PUBLISHED,
         faq: t.faq,
         sources: SOURCES,
-        trail: [[ARTICLE[locale].title, '/blog/how-to-stop-doomscrolling']],
       }),
     }
   },
@@ -84,18 +76,17 @@ function Page() {
   const article = useRef<HTMLElement>(null)
   const locale = useLocale()
   const t = READING[locale]
-  const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(PUBLISHED))
 
   return (
     <>
       <Nav />
       <main id="main" className="mx-auto max-w-[680px] px-6 pt-28 pb-16">
+        <BlogCrumb />
         <article ref={article}>
           {/* Keyed, so the book and the ticks start over in another language. */}
           <PageTurner key={locale} title={t.title} text={t.book} />
-          <p className="mt-4 body-6 text-muted">
-            <time dateTime={PUBLISHED}>{date}</time> · {readMinutes(t)} {t.readTime}
-          </p>
+          <ArticleDate published={PUBLISHED} readTime={`${readMinutes(t)} ${t.readTime}`} />
+          <Byline />
           {paragraphs(t.intro)}
 
           {/* What the app does, before the long read starts. */}

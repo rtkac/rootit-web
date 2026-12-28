@@ -124,7 +124,7 @@ const en: FocusArticle = {
       [
         'Set a daily limit',
         'Settings, Screen Time, App Limits',
-        'Called Time Allowances on iOS 27. Start with the one app that takes the most.',
+        'On some iPhones with iOS 27 it is called Time Allowances. Start with the one app that takes the most.',
       ],
       [
         'Clear the home screen',
@@ -302,7 +302,7 @@ const ru: FocusArticle = {
       [
         'Поставь дневной лимит',
         'Настройки, Экранное время, Лимиты приложений',
-        'В iOS 27 называется «Лимиты времени». Начни с самого прожорливого приложения.',
+        'На некоторых iPhone с iOS 27 называется «Лимиты времени». Начни с самого прожорливого приложения.',
       ],
       [
         'Разгрузи главный экран',
@@ -481,7 +481,7 @@ const cs: FocusArticle = {
       [
         'Nastav denní limit',
         'Nastavení, Čas u obrazovky, Limity pro aplikace',
-        'V iOS 27 se jmenuje Vymezený čas. Začni aplikací, která bere nejvíc.',
+        'Na některých iPhonech s iOS 27 se jmenuje Vymezený čas. Začni aplikací, která bere nejvíc.',
       ],
       ['Ukliď plochu', 'Podrž ikonu, Odstranit aplikaci, Odebrat z plochy', 'Aplikace zůstane v knihovně. Jen ti přestane být na očích.'],
     ],

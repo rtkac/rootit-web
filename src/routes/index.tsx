@@ -253,6 +253,12 @@ function Home() {
                 </span>
               </div>
             </Link>
+            <Link
+              to="/blog"
+              className="mx-auto mt-4 flex min-h-11 w-fit items-center rounded-lg px-2 button-sm text-forest underline underline-offset-4"
+            >
+              {m.guide_all()}
+            </Link>
           </Reveal>
         </section>
 
