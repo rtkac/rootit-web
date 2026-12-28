@@ -1,5 +1,5 @@
 import { articleSchema } from '#/lib/schema'
-import { ARTICLE } from '#/components/blog/doomscrolling-text'
+import { ArticleDate, BlogCrumb, Byline } from '#/components/blog/article-parts'
 import { Linked } from '#/components/blog/linked'
 import { RelatedArticles } from '#/components/blog/related-articles'
 import { PauseIcon, PlayIcon } from '@phosphor-icons/react'
@@ -9,6 +9,7 @@ import { useRef, useState } from 'react'
 import { ACTIVITIES, MORE_ACTIVITIES, REST_ACTIVITIES } from '#/components/blog/app-clip'
 import { BREATHING, type BreathingArticle } from '#/components/blog/breathing-text'
 import { EarnDemo } from '#/components/blog/earn-demo'
+import { readMinutes } from '#/components/blog/read-minutes'
 import { ScrollPlant } from '#/components/blog/scroll-plant'
 import { StoreQr } from '#/components/blog/store-qr'
 import { icon } from '#/components/demo/data'
@@ -38,19 +39,11 @@ const SOURCES = [
   'https://med.stanford.edu/news/insights/2023/02/cyclic-sighing-can-help-breathe-away-anxiety.html',
 ]
 
-/** Minutes at about 200 words a minute, counted from everything the page shows. */
-const readMinutes = (t: BreathingArticle) => {
-  const words = (value: unknown): number =>
-    typeof value === 'string' ? value.split(/\s+/).length : Object.values(value as object).reduce((sum: number, v) => sum + words(v), 0)
-  const { metaTitle: _, description: __, demo, sources: ___, ...shown } = t
-  return Math.ceil(words([shown, demo.title, demo.lead]) / 200)
-}
-
 export const Route = createFileRoute('/blog/stop-scrolling-start-breathing')({
   head: () => {
     const locale = getLocale()
     const t = BREATHING[locale]
-    const head = pageHead(PATH, `${t.metaTitle} | Rootit`, t.description)
+    const head = pageHead(PATH, `${t.title} | Rootit`, t.description)
     return {
       ...head,
       meta: head.meta.map((tag) => ('property' in tag && tag.property === 'og:type' ? { ...tag, content: 'article' } : tag)),
@@ -61,7 +54,6 @@ export const Route = createFileRoute('/blog/stop-scrolling-start-breathing')({
         published: PUBLISHED,
         faq: t.faq,
         sources: SOURCES,
-        trail: [[ARTICLE[locale].title, '/blog/how-to-stop-doomscrolling']],
       }),
     }
   },
@@ -121,17 +113,16 @@ function Page() {
   const article = useRef<HTMLElement>(null)
   const locale = useLocale()
   const t = BREATHING[locale]
-  const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(PUBLISHED))
 
   return (
     <>
       <Nav />
       <main id="main" className="mx-auto max-w-[680px] px-6 pt-28 pb-16">
+        <BlogCrumb />
         <article ref={article}>
           <Banner title={t.title} text={t.banner} />
-          <p className="mt-4 body-6 text-muted">
-            <time dateTime={PUBLISHED}>{date}</time> · {readMinutes(t)} {t.readTime}
-          </p>
+          <ArticleDate published={PUBLISHED} readTime={`${readMinutes(t)} ${t.readTime}`} />
+          <Byline />
           {paragraphs(t.intro)}
 
           <section className={section}>

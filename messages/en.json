@@ -4,6 +4,7 @@
   "meta_description": "Rootit is an iPhone app to earn screen time: your chosen apps stay locked until you run, read or study. Each minute you do earns one back.",
   "skip": "Skip to content",
   "nav_label": "Main",
+  "nav_home": "Home",
   "nav_how": "How it works",
   "nav_faq": "FAQ",
   "menu_open": "Open menu",
@@ -154,5 +155,14 @@
   "qr_scan": "Point your camera at the code to open it in the App Store.",
   "qr_soon": "The app is not in the App Store yet. For now the code opens getrootit.com.",
   "qr_label_store": "QR code for Rootit on the App Store",
-  "qr_label_site": "QR code for getrootit.com"
+  "qr_label_site": "QR code for getrootit.com",
+  "guide_all": "All articles",
+  "breadcrumb": "You are here",
+  "footer_profile": "Rootit on {name}",
+  "author_name": "Radovan",
+  "author_role": "maker of Rootit",
+  "author_line": "Written by {name}, {role}",
+  "author_bio": "I'm a developer who kept opening YouTube without thinking. So I built Rootit, and it helps me do something good for myself first.",
+  "date_published": "Published {date}",
+  "date_updated": "Updated {date}"
 }

@@ -4,6 +4,7 @@
   "meta_description": "Rootit: приложение для iPhone, где время в приложениях нужно заработать. Бегай, читай или учись: каждая минута дела даёт минуту взамен.",
   "skip": "Перейти к содержанию",
   "nav_label": "Главное меню",
+  "nav_home": "Главная",
   "nav_how": "Как это работает",
   "nav_faq": "Вопросы",
   "menu_open": "Открыть меню",
@@ -154,5 +155,14 @@
   "qr_scan": "Наведи камеру на код, чтобы открыть приложение в App Store.",
   "qr_soon": "Приложения пока нет в App Store. Сейчас код открывает getrootit.com.",
   "qr_label_store": "QR-код на Rootit в App Store",
-  "qr_label_site": "QR-код на getrootit.com"
+  "qr_label_site": "QR-код на getrootit.com",
+  "guide_all": "Все статьи",
+  "breadcrumb": "Где ты сейчас",
+  "footer_profile": "Rootit в {name}",
+  "author_name": "Радован",
+  "author_role": "создатель Rootit",
+  "author_line": "Автор: {name}, {role}",
+  "author_bio": "Я разработчик, и мне это знакомо: берёшь телефон и, не задумываясь, открываешь YouTube. Поэтому появился Rootit. Он помогает мне сначала сделать что-то хорошее для себя.",
+  "date_published": "Опубликовано {date}",
+  "date_updated": "Обновлено {date}"
 }

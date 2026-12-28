@@ -7,8 +7,8 @@ import type { Forms } from './reading-text'
 // Rootit has no bedtime schedule: the chosen apps are locked at any hour until minutes are spent. Do not promise a night mode.
 
 export type NightArticle = {
+  /** The title on the page, on Google and in every list of articles. */
   title: string
-  metaTitle: string
   description: string
   progress: string
   /** Unit after the number of minutes it takes to read. */
@@ -44,8 +44,7 @@ export type NightArticle = {
 }
 
 const en: NightArticle = {
-  title: 'Can’t stop scrolling at night? Start winding down',
-  metaTitle: 'How to stop scrolling at night: a 30 minute plan',
+  title: 'How to stop scrolling at night: a 30 minute plan',
   description:
     'Tired, in bed and still scrolling? Here is how to stop scrolling at night, why you do it, and a 30 minute wind down routine you can set to your own bedtime.',
   progress: 'Reading progress',
@@ -165,7 +164,7 @@ const en: NightArticle = {
     ],
     [
       'Can I block apps at night on iPhone?',
-      'Yes. Go to Settings, Screen Time and set up Downtime, which iOS 27 calls Screen Time Schedule. Rootit works differently: the apps you pick are locked at any hour, and you open them with minutes you have earned.',
+      'Yes. Go to Settings, Screen Time and set up Downtime (or Screen Time Schedule on some iPhones with iOS 27). Rootit works differently: the apps you pick are locked at any hour, and you open them with minutes you have earned.',
     ],
     [
       'Does winding down earn time in Rootit?',
@@ -182,8 +181,7 @@ const en: NightArticle = {
 }
 
 const ru: NightArticle = {
-  title: 'Не можешь перестать листать ночью? Начни замедляться',
-  metaTitle: 'Как перестать сидеть в телефоне перед сном: план',
+  title: 'Как перестать сидеть в телефоне перед сном: план',
   description:
     'Глаза слипаются, а палец всё листает? Как перестать сидеть в телефоне перед сном, почему так выходит и вечерний план на 30 минут под твоё время.',
   progress: 'Сколько прочитано',
@@ -303,7 +301,7 @@ const ru: NightArticle = {
     ],
     [
       'Можно ли блокировать приложения на ночь на iPhone?',
-      'Да. Открой Настройки, Экранное время и настрой режим «В покое». В iOS 27 его заменило расписание Экранного времени. Rootit устроен иначе: выбранные приложения заблокированы в любое время суток, а открываешь их за заработанные минуты.',
+      'Да. Открой Настройки, Экранное время и настрой режим «В покое» (или расписание Экранного времени на некоторых iPhone с iOS 27). Rootit устроен иначе: выбранные приложения заблокированы в любое время суток, а открываешь их за заработанные минуты.',
     ],
     [
       'Можно ли заработать время в Rootit, пока готовишься ко сну?',
@@ -320,8 +318,7 @@ const ru: NightArticle = {
 }
 
 const cs: NightArticle = {
-  title: 'Nemůžeš v noci přestat scrollovat? Začni zpomalovat',
-  metaTitle: 'Jak přestat scrollovat v posteli: plán na 30 minut',
+  title: 'Jak přestat scrollovat v posteli: plán na 30 minut',
   description:
     'Oči se zavírají, ale palec jede dál? Jak přestat scrollovat před spaním, proč se to děje a večerní rutina na 30 minut podle toho, kdy chceš spát.',
   progress: 'Kolik máš přečteno',
@@ -441,7 +438,7 @@ const cs: NightArticle = {
     ],
     [
       'Jde na iPhonu blokovat aplikace na noc?',
-      'Ano. Otevři Nastavení, Čas u obrazovky a nastav Klidový čas. V iOS 27 ho nahradil rozvrh Času u obrazovky. Rootit funguje jinak: vybrané aplikace jsou zamčené ve dne i v noci a otevřeš je za vydělané minuty.',
+      'Ano. Otevři Nastavení, Čas u obrazovky a nastav Klidový čas (nebo rozvrh Času u obrazovky na některých iPhonech s iOS 27). Rootit funguje jinak: vybrané aplikace jsou zamčené ve dne i v noci a otevřeš je za vydělané minuty.',
     ],
     [
       'Vydělám si v Rootitu čas i zklidněním před spaním?',

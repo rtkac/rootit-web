@@ -4,6 +4,7 @@
   "meta_description": "Rootit je aplikace pro iPhone, ve které si čas u obrazovky vyděláš. Běhej, čti nebo se uč: za každou minutu činnosti máš minutu zpátky.",
   "skip": "Přejít na obsah",
   "nav_label": "Hlavní menu",
+  "nav_home": "Domů",
   "nav_how": "Jak to funguje",
   "nav_faq": "Otázky",
   "menu_open": "Otevřít menu",
@@ -154,5 +155,14 @@
   "qr_scan": "Namiř fotoaparát na kód a otevře se App Store.",
   "qr_soon": "Aplikace zatím v App Store není. Kód teď otevře getrootit.com.",
   "qr_label_store": "QR kód na Rootit v App Store",
-  "qr_label_site": "QR kód na getrootit.com"
+  "qr_label_site": "QR kód na getrootit.com",
+  "guide_all": "Všechny články",
+  "breadcrumb": "Kde jsi",
+  "footer_profile": "Rootit na {name}",
+  "author_name": "Radovan",
+  "author_role": "tvůrce Rootitu",
+  "author_line": "Autor: {name}, {role}",
+  "author_bio": "Jsem vývojář a dobře to znám: vezmeš telefon a bez přemýšlení otevřeš YouTube. Proto vznikl Rootit. Pomáhá mi udělat nejdřív něco dobrého pro sebe.",
+  "date_published": "Publikováno {date}",
+  "date_updated": "Aktualizováno {date}"
 }

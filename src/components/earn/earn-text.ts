@@ -56,7 +56,7 @@ const en: EarnPage = {
   limits: {
     title: 'Is this different from Screen Time limits?',
     body: [
-      'Yes. Apple’s App Limits stop you after you have already been scrolling. You can set a Screen Time passcode so the limit is harder to skip, which works best when someone else keeps the code.',
+      'Yes. Apple’s App Limits (or Time Allowances on some iPhones with iOS 27) stop you after you have already been scrolling. You can set a Screen Time passcode so the limit is harder to skip, which works best when someone else keeps the code.',
       'Earning moves the effort to the start: you do the thing first, then open the app.',
     ],
   },
@@ -89,7 +89,7 @@ const en: EarnPage = {
     ],
     [
       'Can I earn screen time without an app?',
-      'You can make it a rule for yourself, for example ten minutes of reading before any feed. Your iPhone can help: set App Limits in Settings, Screen Time, and ask someone you trust to choose the Screen Time passcode.',
+      'You can make it a rule for yourself, for example ten minutes of reading before any feed. Your iPhone can help: set App Limits (or Time Allowances on some iPhones with iOS 27) in Settings, Screen Time, and ask someone you trust to choose the Screen Time passcode.',
     ],
     [
       'Can I earn screen time by reading or studying?',
@@ -141,7 +141,7 @@ const ru: EarnPage = {
   limits: {
     title: 'Чем это отличается от лимитов Экранного времени?',
     body: [
-      'Лимиты программ от Apple останавливают тебя, когда ты уже листаешь. Можно задать код-пароль Экранного времени, чтобы лимит было сложнее обойти. Надёжнее всего, если код хранит другой человек.',
+      'Лимиты приложений от Apple (или «Лимиты времени» на некоторых iPhone с iOS 27) останавливают тебя, когда ты уже листаешь. Можно задать код-пароль Экранного времени, чтобы лимит было сложнее обойти. Надёжнее всего, если код хранит другой человек.',
       'Когда время нужно заработать, усилие переносится в начало: сначала дело, потом приложение.',
     ],
   },
@@ -174,7 +174,7 @@ const ru: EarnPage = {
     ],
     [
       'Можно ли зарабатывать экранное время без приложения?',
-      'Можно ввести правило для себя: например, десять минут чтения перед любой лентой. Поможет сам iPhone: задай лимиты программ в разделе «Настройки» → «Экранное время», а код-пароль Экранного времени пусть придумает человек, которому ты доверяешь.',
+      'Можно ввести правило для себя: например, десять минут чтения перед любой лентой. Поможет сам iPhone: задай лимиты приложений (или «Лимиты времени» на некоторых iPhone с iOS 27) в разделе «Настройки» → «Экранное время», а код-пароль Экранного времени пусть придумает человек, которому ты доверяешь.',
     ],
     [
       'Можно ли заработать время чтением или учёбой?',
@@ -226,7 +226,7 @@ const cs: EarnPage = {
   limits: {
     title: 'Čím se to liší od limitů Času u obrazovky?',
     body: [
-      'Limity aplikací od Applu tě zastaví, až když už scrolluješ. Můžeš nastavit přístupový kód Času u obrazovky, aby šel limit hůř obejít. Nejlíp to funguje, když kód zná jen někdo jiný.',
+      'Limity pro aplikace od Applu (nebo Vymezený čas na některých iPhonech s iOS 27) tě zastaví, až když už scrolluješ. Můžeš nastavit přístupový kód Času u obrazovky, aby šel limit hůř obejít. Nejlíp to funguje, když kód zná jen někdo jiný.',
       'Když si čas vyděláváš, námaha se přesune na začátek: nejdřív věc, potom aplikace.',
     ],
   },
@@ -259,7 +259,7 @@ const cs: EarnPage = {
     ],
     [
       'Jde si čas vydělávat i bez aplikace?',
-      'Můžeš si dát pravidlo, třeba deset minut čtení před jakýmkoli feedem. Pomůže ti samotný iPhone: v Nastavení v sekci Čas u obrazovky nastav limity aplikací a přístupový kód k Času u obrazovky ať vymyslí někdo, komu věříš.',
+      'Můžeš si dát pravidlo, třeba deset minut čtení před jakýmkoli feedem. Pomůže ti samotný iPhone: v Nastavení v sekci Čas u obrazovky nastav Limity pro aplikace (nebo Vymezený čas na některých iPhonech s iOS 27) a přístupový kód k Času u obrazovky ať vymyslí někdo, komu věříš.',
     ],
     [
       'Můžu si čas vydělat čtením nebo učením?',

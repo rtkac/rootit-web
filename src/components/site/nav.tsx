@@ -1,5 +1,5 @@
 import { GlobeIcon } from '@phosphor-icons/react'
-import { Link } from '@tanstack/react-router'
+import { Link, useRouterState } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 
 import { cn } from '#/lib/utils'
@@ -12,10 +12,18 @@ import { useActiveLink } from './use-active-link'
 export function Nav() {
   const [open, setOpen] = useState(false)
   const active = useActiveLink()
+  const onHome = useRouterState({ select: (s) => s.location.pathname === '/' && !s.location.hash })
+  // On the home page itself, a link to it goes back to the top. The router would open the same address and restore the old scroll position.
+  const toTop = (e: React.MouseEvent) => {
+    if (!onHome || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    window.scrollTo({ top: 0 })
+  }
   const links = [
+    { id: 'home', to: '/', hash: undefined, label: m.nav_home() },
     { id: 'how', to: '/', hash: 'how', label: m.nav_how() },
     { id: 'faq', to: '/', hash: 'faq', label: m.nav_faq() },
-    { id: 'blog', to: '/blog/how-to-stop-doomscrolling', hash: undefined, label: m.nav_blog() },
+    { id: 'blog', to: '/blog', hash: undefined, label: m.nav_blog() },
   ] as const
 
   useEffect(() => {
@@ -42,7 +50,12 @@ export function Nav() {
         >
           {/* Logo and actions take equal room on wide screens, which keeps the links in the middle. */}
           <div className="mr-auto flex lg:mr-0 lg:flex-1">
-            <Link to="/" activeOptions={{ includeHash: true }} className="flex items-center gap-2 rounded-full pr-2 button-md">
+            <Link
+              to="/"
+              activeOptions={{ includeHash: true }}
+              onClick={toTop}
+              className="flex items-center gap-2 rounded-full pr-2 button-md"
+            >
               <img src="/img/logo.png" alt="" width={32} height={32} className="size-8 rounded-full sm:size-10" />
               {/* On the narrowest phones the logo stands alone, so the name is never cut off. */}
               <span className="max-[359px]:sr-only">Rootit</span>
@@ -54,9 +67,12 @@ export function Nav() {
                 <Link
                   to={l.to}
                   hash={l.hash}
-                  activeOptions={{ includeHash: true }}
+                  activeOptions={{ includeHash: true, exact: true }}
                   aria-current={active === l.id ? 'true' : undefined}
-                  className="block rounded-full px-4 py-2 button-sm whitespace-nowrap text-muted transition-colors hover:bg-raised hover:text-foreground aria-[current]:bg-mint aria-[current]:text-forest"
+                  // The highlight has its own attribute: the router marks every link to the current address with aria-current.
+                  data-active={active === l.id || undefined}
+                  onClick={l.id === 'home' ? toTop : undefined}
+                  className="block rounded-full px-4 py-2 button-sm whitespace-nowrap text-muted transition-colors hover:bg-raised hover:text-foreground data-active:bg-mint data-active:text-forest"
                 >
                   {l.label}
                 </Link>
@@ -99,11 +115,15 @@ export function Nav() {
             key={l.id}
             to={l.to}
             hash={l.hash}
-            activeOptions={{ includeHash: true }}
+            activeOptions={{ includeHash: true, exact: true }}
             aria-current={active === l.id ? 'true' : undefined}
-            onClick={() => setOpen(false)}
+            data-active={active === l.id || undefined}
+            onClick={(e) => {
+              setOpen(false)
+              if (l.id === 'home') toTop(e)
+            }}
             className={cn(
-              'rounded-2xl px-4 py-3 heading-5 transition-[opacity,translate] duration-500 aria-[current]:bg-mint aria-[current]:text-forest',
+              'rounded-2xl px-4 py-3 heading-5 transition-[opacity,translate] duration-500 data-active:bg-mint data-active:text-forest',
               !open && 'translate-y-6 opacity-0 motion-reduce:translate-y-0',
             )}
             style={{ transitionDelay: open ? `${i * 60}ms` : '0ms' }}
