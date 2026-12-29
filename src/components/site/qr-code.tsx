@@ -1,13 +1,15 @@
 import qrcode from 'qrcode-generator'
 
 import { SITE } from '#/lib/site'
+import { useStoreUrl } from '#/lib/store-url'
 import { cn } from '#/lib/utils'
 import { m } from '#/paraglide/messages'
 
 /** QR code for the App Store. Until SITE.appStoreUrl is set, it opens the website. */
 export function QrCode({ className }: { className?: string }) {
+  const storeUrl = useStoreUrl()
   const qr = qrcode(0, 'M')
-  qr.addData(SITE.appStoreUrl || SITE.url)
+  qr.addData(storeUrl || SITE.url)
   qr.make()
   const size = qr.getModuleCount()
   let path = ''
@@ -22,7 +24,7 @@ export function QrCode({ className }: { className?: string }) {
       viewBox={`-2 -2 ${size + 4} ${size + 4}`}
       shapeRendering="crispEdges"
       role="img"
-      aria-label={SITE.appStoreUrl ? m.qr_label_store() : m.qr_label_site()}
+      aria-label={storeUrl ? m.qr_label_store() : m.qr_label_site()}
       className={cn('shrink-0 rounded-2xl bg-surface text-foreground', className)}
     >
       <path d={path} fill="currentColor" />
