@@ -1,6 +1,6 @@
 import { AppleLogoIcon } from '@phosphor-icons/react'
 
-import { SITE } from '#/lib/site'
+import { useStoreUrl } from '#/lib/store-url'
 import { cn } from '#/lib/utils'
 import { m } from '#/paraglide/messages'
 
@@ -9,6 +9,7 @@ const base =
 
 /** The one primary action of the page. Until SITE.appStoreUrl is set, it is a plain "Coming soon" label, not a button. */
 export function StoreButton({ compact, className }: { compact?: boolean; className?: string }) {
+  const storeUrl = useStoreUrl()
   const label = compact ? m.download_short() : m.download()
   const classes = cn(base, compact ? 'button-sm whitespace-nowrap' : 'button-md', className)
   const content = (
@@ -18,9 +19,9 @@ export function StoreButton({ compact, className }: { compact?: boolean; classNa
     </>
   )
 
-  if (SITE.appStoreUrl) {
+  if (storeUrl) {
     return (
-      <a href={SITE.appStoreUrl} className={classes}>
+      <a href={storeUrl} className={classes}>
         {content}
       </a>
     )
